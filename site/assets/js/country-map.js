@@ -1,6 +1,6 @@
 // Lazy-loaded Leaflet map for country and city pages: Köppen overlay, optional
 // Natural Earth outline, optional pin, bounds fitted to the precomputed view.
-import { BASE, hardinessZone, hardinessLine, zoneIndex, esc } from "./common.js";
+import { BASE, hardinessZone, hardinessLine, zoneIndex } from "./common.js";
 import { viewFor } from "./map-view.js";
 import { attachClimateOverlay } from "./climate-overlay.js";
 
@@ -171,8 +171,8 @@ async function fillPlaceHardiness() {
       const note = document.createElement("span");
       note.className = "badge out-zone-note";
       note.textContent = z < lo
-        ? `Recorded range ${esc(card.dataset.hzMin)}–${esc(max)} is warmer than derived zone ${esc(h.zone)}`
-        : `Recorded range ${esc(card.dataset.hzMin)}–${esc(max)} is colder than derived zone ${esc(h.zone)}`;
+        ? `Recorded range ${card.dataset.hzMin}–${max} is warmer than derived zone ${h.zone}`
+        : `Recorded range ${card.dataset.hzMin}–${max} is colder than derived zone ${h.zone}`;
       badges.append(note);
     });
   } catch {

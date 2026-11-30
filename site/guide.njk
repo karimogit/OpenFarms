@@ -22,7 +22,7 @@ eleventyComputed:
   <article class="col-main guide" data-pagefind-body>
     <div class="title-row"><h1>{{ g.title }}</h1>
       <span class="title-actions" data-pagefind-ignore><button type="button" class="fav" data-fav="guide:{{ g.favId }}" data-label aria-pressed="false">{% set icon = "heart" %}{% include "icon.njk" %} <span>Favourite</span></button>
-      <button type="button" class="grow" data-grow="{{ g.crop }}">＋ I'm growing this</button></span></div>
+      <button type="button" class="grow" data-grow="{{ g.crop }}{% if g.variety %}/{{ g.variety }}{% endif %}">＋ I'm growing this</button></span></div>
     <p class="sci-line"><a href="{{ ('/crops/' + g.crop + '/') | url }}">{{ g.cropName }}</a> · <em>{{ g.scientific_name }}</em> · {{ g.family }}</p>
     <p class="your-climate-line" data-your-climate-line hidden></p>
     <p><a class="chip" href="{{ ('/regions/' + g.region + '/') | url }}"><span class="swatch sm" style="background:{{ g.regionColor }}"></span>{{ g.regionName }}</a></p>
@@ -31,7 +31,7 @@ eleventyComputed:
     {% endif %}
     {% if g.alsoRegions.length %}<p class="small">Also used for: {% for r in g.alsoRegions %}<a href="{{ ('/regions/' + r.slug + '/') | url }}">{{ r.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
     
-    <h2>Calendar <small>({{ g.hemisphere }}ern hemisphere{% if g.hemisphere == "any" %} – not tied to hemisphere{% endif %}; checked against {{ g.reference_location }})</small></h2>
+    <h2>Calendar <small>({% if g.hemisphere == "any" %}not tied to hemisphere{% else %}{{ g.hemisphere }}ern hemisphere{% endif %}; checked against {{ g.reference_location }})</small></h2>
     {% set cal = g.calendar %}{% include "calendar.njk" %}
 
     <div class="body">{{ g.html | safe }}</div>

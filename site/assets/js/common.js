@@ -165,7 +165,11 @@ export function exportProfile() {
 }
 // CSV: one row per favourite or growing-list entry, for spreadsheets.
 export function profileCSV(p = loadProfile()) {
-  const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const q = (s) => {
+    const str = String(s ?? "");
+    const safe = /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
   const rows = [["list", "kind", "crop", "variety", "region", "status", "sown", "planted", "bed", "quantity", "notes", "url"]];
   for (const g of p.growing) rows.push(["growing", g.variety ? "variety" : "crop", g.crop, g.variety || "", "", growStatus(g), g.sown || "", g.planted || "", g.bed || "", g.quantity || "", g.notes || "",
     location.origin + BASE + (g.variety ? `crops/${g.crop}/${g.variety}/` : `crops/${g.crop}/`)]);
@@ -275,7 +279,7 @@ export function matchGuides(symbol, lat, onlyCrop = null) {
   const region = regionOf(symbol);
   const south = lat < 0, tropical = symbol[0] === "A";
   const byCrop = {};
-  for (const g of INDEX.guides) if (!onlyCrop || g.crop === onlyCrop) (byCrop[g.crop] ||= []).push(g);
+  for (const g of INDEX.guides) if (!g.variety && (!onlyCrop || g.crop === onlyCrop)) (byCrop[g.crop] ||= []).push(g);
   const out = [];
   for (const list of Object.values(byCrop)) {
     let g = list.find((x) => x.koppen.includes(symbol)), kind = "exact", via = region;
@@ -352,18 +356,8 @@ export const thumbHTML = (img, cls = "thumb") => img
 export const swatch = (r) => `<span class="swatch sm" style="background:${r.color}"></span>`;
 const place = (loc) => esc((loc.label || "").split(",")[0] || `${loc.lat}, ${loc.lon}`);
 
-// ---- header chip ----
-function renderHere(loc) {
-  const a = $("[data-here]"); if (!a) return;
-  if (!loc) { a.hidden = true; return; }
-  const r = REGION_BY[loc.region];
-  a.hidden = false;
-  a.innerHTML = `${place(loc)}${r ? ` · ${swatch(r)}${esc(r.name)}` : ""}`;
-  a.title = "Your saved location – click for your climate region";
-  if (r) a.href = `${BASE}regions/${r.slug}/`;
-}
-
 // ---- weather (Open-Meteo, free, no key) ----
+let weatherSeq = 0;
 async function forecast(lat, lon) {
   const key = `openfarm.wx.${lat.toFixed(2)},${lon.toFixed(2)}`;
   try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < 3600e3) return c.d; } catch {}
@@ -377,10 +371,19 @@ async function forecast(lat, lon) {
 const ICON = (c) => (c === 0 ? "☀️" : c <= 3 ? "⛅" : c <= 48 ? "🌫️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌦️" : c <= 86 ? "🌨️" : "⛈️");
 async function renderWeather(loc) {
   const boxes = document.querySelectorAll("[data-weather]");
-  if (!boxes.length || !loc) return;
+  if (!boxes.length) return;
+  const seq = ++weatherSeq;
+  if (!loc) {
+    boxes.forEach((b) => {
+      const body = b.querySelector("[data-weather-body]");
+      if (body) body.innerHTML = `Pick a location on the <a href="${BASE}#where">home page</a> to see a 7-day forecast, frost risk, soil temperature and rain.`;
+    });
+    return;
+  }
   let html;
   try {
     const d = await forecast(loc.lat, loc.lon);
+    if (seq !== weatherSeq) return;
     const days = d.daily.time.map((t, i) => {
       const soil = d.hourly.soil_temperature_6cm.slice(i * 24, i * 24 + 24).filter((x) => x !== null);
       return { t, max: d.daily.temperature_2m_max[i], min: d.daily.temperature_2m_min[i], rain: d.daily.precipitation_sum[i] || 0,
@@ -401,6 +404,7 @@ async function renderWeather(loc) {
       </tbody></table>
       <p class="small muted">Use soil temperature and frost risk alongside the sowing months – e.g. wait for warm soil before planting out frost-tender crops.</p>`;
   } catch {
+    if (seq !== weatherSeq) return;
     html = `<p class="small muted">Weather is unavailable right now.</p>`;
   }
   boxes.forEach((b) => { const body = b.querySelector("[data-weather-body]"); if (body) body.innerHTML = html; });
@@ -475,14 +479,15 @@ function renderCropGuides(loc, crop) {
 }
 
 // Variety pages without a region recommendation: point to the guide for the visitor's region, if any.
-(function varietyRegionHint() {
-  const el = $("[data-your-region-variety]"); const loc = getLocation(); if (!el || !loc?.symbol) return;
+function renderVarietyRegionHint(loc) {
+  const el = $("[data-your-region-variety]"); if (!el) return;
+  if (!loc?.symbol) { el.innerHTML = ""; return; }
   const region = regionOf(loc.symbol); const [m] = matchGuides(loc.symbol, loc.lat, el.dataset.crop);
-  if (!region) return;
+  if (!region) { el.innerHTML = ""; return; }
   el.innerHTML = m && m.kind !== "similar"
     ? `For your region (${swatch(region)}${esc(region.name)}): <a href="${guideHref(m.g)}">${esc(m.g.title)}</a>.`
     : `No guide for ${swatch(region)}${esc(region.name)} yet – <a href="${addGuideUrl(el.dataset.crop, region.slug)}" target="_blank" rel="noopener noreferrer">write one<span class="visually-hidden"> (opens in new tab)</span></a>.`;
-})();
+}
 
 // ---- seed sources: put the ones serving your country first ----
 function renderSeedSources(loc) {
@@ -554,6 +559,7 @@ function renderProfileBits() {
   const n = p.favourites.crops.length + p.favourites.varieties.length + p.favourites.guides.length + p.favourites.tools.length;
   document.querySelectorAll("[data-profile-counts]").forEach((el) => {
     if (n || p.growing.length) el.innerHTML = `<a href="${BASE}profile/">${n} favourite${n === 1 ? "" : "s"} · ${p.growing.length} growing</a>`;
+    else el.textContent = "No favourites yet — use the heart on any crop, variety, guide or tool.";
   });
 }
 document.addEventListener("click", (e) => {
@@ -623,7 +629,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideCalTip(); });
 window.addEventListener("scroll", () => { if (!calPop.hidden) hideCalTip(); }, true);
 
-function renderAll(loc) { renderWeather(loc); renderYourRegion(loc); renderSeedSources(loc); renderYourClimate(loc); ensureClimate(loc); }
+let hardinessSeq = 0, climateSeq = 0;
+function renderAll(loc) { renderWeather(loc); renderYourRegion(loc); renderVarietyRegionHint(loc); renderSeedSources(loc); renderYourClimate(loc); renderHardinessWarning(loc); ensureClimate(loc); }
 document.addEventListener("openfarm:location", (e) => renderAll(e.detail));
 renderAll(getLocation());
 
@@ -663,7 +670,7 @@ renderAll(getLocation());
         const page = it.slug && INDEX.placePages?.[it.slug];
         const pageHref = page ? `${BASE}${String(page).replace(/^\//, "")}` : "";
         return opt(`${flagImg(it.cc, BASE, placesData?.countries?.[it.cc]?.[0] || it.cc)} ${esc(label)}`,
-          `data-lat="${it.lat}" data-lon="${it.lon}" data-label="${esc(label)}" data-cc="${esc(it.cc || "")}"${it.slug ? ` data-place="${esc(it.slug)}"` : ""}${pageHref ? ` data-href="${esc(pageHref)}"` : ""}`);
+          `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(label)}" data-cc="${esc(it.cc || "")}"${it.slug ? ` data-place="${esc(it.slug)}"` : ""}${pageHref ? ` data-href="${esc(pageHref)}"` : ""}`);
       }).join("");
       h += `<div class="sg-note">Places: GeoNames, CC BY 4.0</div>`;
     } else if (q.length >= 2) {
@@ -671,7 +678,7 @@ renderAll(getLocation());
     }
     if (extra && extra.q === q) {
       h += extra.items.length ? extra.items.map((it) => opt(`${flagImg(it.address?.country_code, BASE)} ${esc(it.display_name)}`,
-        `data-lat="${it.lat}" data-lon="${it.lon}" data-label="${esc(it.display_name)}" data-cc="${esc(it.address?.country_code?.toUpperCase() || "")}"`)).join("")
+        `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(it.display_name)}" data-cc="${esc(it.address?.country_code?.toUpperCase() || "")}"`)).join("")
         : `<div class="sg-note">No extra places found.</div>`;
       h += `<div class="sg-note">Extra places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, Nominatim</div>`;
     } else if (q.length >= 3) {
@@ -900,11 +907,14 @@ export const hardinessLine = (h) => h
   : "";
 
 // Crop / variety pages: warn when the saved location is outside the plant's hardiness range.
-(async function hardinessWarning() {
-  const el = document.querySelector("[data-hardiness]"); const loc = getLocation();
-  if (!el || !loc) return;
+async function renderHardinessWarning(loc) {
+  const el = document.querySelector("[data-hardiness]");
+  if (!el) return;
+  const seq = ++hardinessSeq;
+  if (!loc) { el.innerHTML = ""; return; }
   try {
-    const h = await hardinessZone(loc.lat, loc.lon); if (!h) return;
+    const h = await hardinessZone(loc.lat, loc.lon);
+    if (seq !== hardinessSeq || !h) return;
     const z = zoneIndex(h.zone), lo = zoneIndex(el.dataset.min), hi = zoneIndex((el.dataset.max || "") + (/[ab]$/.test(el.dataset.max || "") ? "" : "b"));
     if (z == null || lo == null || hi == null) {
       el.innerHTML = `<p class="small">Your zone is ${esc(h.zone)}. This plant's recorded range could not be compared.</p>`;
@@ -917,7 +927,7 @@ export const hardinessLine = (h) => h
     else if (z > hi) msg = `Your zone (${h.zone}) is warmer than this plant's range (${el.dataset.min}–${el.dataset.max}): winters may be too mild (e.g. too little chilling) for it to thrive.`;
     el.innerHTML = msg ? `<p class="warn small">⚠ ${esc(msg)}</p>` : `<p class="small ok">✓ Your zone (${esc(h.zone)}) is within its range.</p>`;
   } catch { /* offline or API limit: show nothing */ }
-})();
+}
 
 // ---- Filters & labels panel (crop and guide card lists); remembered in localStorage ----
 (function cardFilters() {
@@ -962,6 +972,7 @@ export const hardinessLine = (h) => h
 async function renderYourClimate(loc) {
   const boxes = document.querySelectorAll("[data-your-climate-body]");
   const lines = document.querySelectorAll("[data-your-climate-line]");
+  const seq = ++climateSeq;
   const setLine = (html, show) => lines.forEach((el) => { el.hidden = !show; if (show) el.innerHTML = html; });
   if (!loc || !loc.symbol) {
     const prompt = `<p>Set your location to see your climate region and hardiness zone.</p>
@@ -988,12 +999,14 @@ async function renderYourClimate(loc) {
   setLine(lineBase + " · Hardiness zone: working it out…", true);
   try {
     const h = await hardinessZone(loc.lat, loc.lon);
+    if (seq !== climateSeq) return;
     const hz = h ? `Hardiness zone ${esc(h.zone)}` : "";
     document.querySelectorAll("[data-hz-live]").forEach((el) => {
       el.innerHTML = h ? hardinessLine(h) : `<p class="small muted">Hardiness zone unavailable right now.</p>`;
     });
     setLine(hz ? `${lineBase} · ${hz}` : lineBase, true);
   } catch {
+    if (seq !== climateSeq) return;
     document.querySelectorAll("[data-hz-live]").forEach((el) => { el.innerHTML = `<p class="small muted">Hardiness zone unavailable right now.</p>`; });
     setLine(lineBase, true);
   }

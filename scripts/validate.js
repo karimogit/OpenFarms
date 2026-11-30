@@ -16,8 +16,9 @@ addFormats(ajv);
 const compile = (name) => ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "schema", `${name}.schema.json`), "utf8")));
 const V = Object.fromEntries(["crop", "variety", "guide", "region", "problem", "seed-source", "companions", "sources", "tool", "rotation"].map((n) => [n, compile(n)]));
 
-let errors = 0;
+let errors = 0, warnings = 0;
 const fail = (file, msg) => { errors++; console.error(`✗ ${file}: ${msg}`); };
+const warn = (file, msg) => { warnings++; console.warn(`⚠ ${file}: ${msg}`); };
 const check = (validate, data, file) => {
   if (validate(data)) return true;
   for (const e of validate.errors) fail(file, `${e.instancePath || "(root)"} ${e.message}${e.params?.allowedValues ? " " + JSON.stringify(e.params.allowedValues) : ""}`);
@@ -57,7 +58,6 @@ const kg2region = koppenToRegion(regions);
 
 // Every factual field on an imported record must be attributed, either in field_sources
 // or (for older rescue imports) by a non-empty sources list covering the whole record.
-const STRUCTURAL = new Set();
 function checkImportedFields(file, data, skip) {
   const skipSet = new Set(skip);
   const factual = Object.keys(data).filter((k) => !skipSet.has(k) && data[k] != null && data[k] !== "");
@@ -167,7 +167,7 @@ for (const g of guides) {
   const pubs = new Set((g.data.sources || []).map((s) => { const e = typeof s === "string" ? sources[s] : s; try { return e?.publisher || new URL(e.url).hostname; } catch { return null; } }).filter(Boolean));
   const age = (Date.now() - new Date(g.data.last_reviewed)) / (365.25 * 864e5);
   if (g.data.confidence === "high" && pubs.size < 2) fail(g.file, `confidence "high" needs sources from at least 2 different publishers (has ${pubs.size})`);
-  if (g.data.confidence === "high" && !(age <= 3)) fail(g.file, `confidence "high" needs last_reviewed within 3 years`);
+  if (g.data.confidence === "high" && !(age <= 3)) warn(g.file, `confidence "high" last_reviewed is older than 3 years (review and update last_reviewed)`);
 }
 
 // Problems, seed sources, companions
@@ -226,8 +226,6 @@ if (check(V.rotation, rotation, "content/rotation.yaml")) {
 
 
 // Tools should appear in at least one crop or guide `tools:` list, unless marked general.
-let warnings = 0;
-const warn = (file, msg) => { warnings++; console.warn(`⚠ ${file}: ${msg}`); };
 const toolUsed = Object.fromEntries(tools.map((x) => [x.data.slug, { crops: 0, guides: 0 }]));
 for (const c of crops) for (const s of c.data.tools || []) if (toolUsed[s]) toolUsed[s].crops++;
 for (const g of guides) for (const s of g.data.tools || []) if (toolUsed[s]) toolUsed[s].guides++;

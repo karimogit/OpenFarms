@@ -37,7 +37,9 @@ globalThis.CustomEvent = class CustomEvent { constructor(type, init = {}) { this
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
-const { completeLocation, zoneIndex } = await import("../site/assets/js/common.js");
+const { completeLocation, zoneIndex, matchGuides, profileCSV } = await import("../site/assets/js/common.js");
+const { flagImg } = await import("../site/assets/js/icons.js");
+const { default: buildDb } = await import("../site/_data/db.js");
 
 let failed = 0;
 function ok(cond, msg) { if (!cond) { failed++; console.error("FAIL:", msg); } else console.log("ok:", msg); }
@@ -61,6 +63,26 @@ ok(zoneIndex("7b") != null && zoneIndex("8a") === zoneIndex("7b") + 1, "half-zon
 ok(zoneIndex("b") == null && zoneIndex("") == null && zoneIndex("undefinedb") == null,
   "a missing hardiness bound is not a zone index");
 
+// Explicit-crop rotation groups (roots, flexible) must attach to their crops in db.js.
+const db = buildDb();
+ok(db.cropBy.carrot?.rotationGroup?.slug === "roots", "carrot gets the roots rotation group from rotation.yaml");
+ok(db.cropBy.cucumber?.rotationGroup?.slug === "flexible", "cucumber gets the flexible rotation group from rotation.yaml");
+ok((db.cropBy.carrot?.rotationRules || []).length > 0, "carrot inherits rotation rules for the roots group");
+
+// flagImg validates codes and escapes title attributes.
+ok(flagImg('nl" onerror="alert(1)', "/", "NL") === "", "flagImg rejects invalid country codes");
+ok(flagImg("nl", "/", 'A "quote" & <tag>').includes('title="A &quot;quote&quot; &amp; &lt;tag&gt;"'), "flagImg escapes title attribute");
+
+// profileCSV neutralizes spreadsheet formula prefixes.
+globalThis.location = { origin: "https://example.test" };
+const csv = profileCSV({
+  version: 1,
+  location: null,
+  favourites: { crops: [], varieties: [], guides: [], tools: [] },
+  growing: [{ id: "x1", crop: "tomato", variety: null, sown: "", planted: "", bed: "=SUM(A1)", quantity: "+1", status: "planned", notes: "@cmd" }],
+});
+ok(csv.includes("\"'=SUM(A1)\"") && csv.includes("\"'+1\"") && csv.includes("\"'@cmd\""), "profileCSV neutralizes formula prefixes");
+
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const common = read("site/assets/js/common.js");
 const pick = common.slice(common.indexOf("async function pick"), common.indexOf("input.addEventListener(\"input\""));
@@ -68,12 +90,21 @@ ok(pick.includes("lookup(") && pick.includes("completeLocation("), "header place
 ok(!/setLocation\(\{\s*lat:/.test(pick), "header place picks do not save a coordinate-only location");
 ok(common.includes("icon(x.icon)") && !common.includes(">${x.icon}<"), "reminder rows render an icon, not the icon name");
 ok(common.includes("z == null || lo == null || hi == null"), "hardiness warning skips the comparison when a bound is missing");
+ok(!common.includes("function renderHere"), "unused renderHere dead code removed");
+ok(common.includes("!g.variety") && typeof matchGuides === "function", "matchGuides skips variety-specific guides");
+ok(common.includes('data-lat="${esc(it.lat)}"'), "Nominatim coordinates are escaped in header search attributes");
 
 const base = read("site/_includes/base.njk");
 ok(base.includes('u.indexOf("/places/") == 0'), "place pages count as the Region section in the header");
 ok(read("site/_includes/guide-tile.njk").includes('data-fav="guide:{{ g.favId }}"'), "guide cards favourite the guide's own id");
-ok(read("site/assets/js/home.js").includes("if (!kg?.region)"), "home map does not assume every land class has a region");
+const home = read("site/assets/js/home.js");
+ok(home.includes("if (!kg?.region)"), "home map does not assume every land class has a region");
+ok(home.includes("Number.isFinite(latN)") && home.includes("chooseSeq"), "home map validates coordinates and guards async choose()");
 ok(read("site/assets/js/profile.js").includes("regionOf(loc.symbol)"), "profile uses the Köppen class when the stored region slug is missing");
+ok(!read("site/assets/js/country-map.js").includes("esc(card.dataset.hzMin)"), "country-map does not double-escape textContent");
+const guideTpl = read("site/guide.njk");
+ok(!guideTpl.includes("{{ g.hemisphere }}ern hemisphere{% if"), "guide.njk does not render 'anyern hemisphere'");
+ok(guideTpl.includes("{% if g.variety %}/{{ g.variety }}{% endif %}"), "guide.njk includes variety in data-grow");
 
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");

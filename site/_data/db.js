@@ -177,7 +177,11 @@ export default function () {
   const familyToGroup = {};
   for (const g of rotationGroups) for (const f of g.families || []) familyToGroup[f] = g;
   const cropToGroup = {};
-  for (const g of rotationGroups) for (const s of g.crops || []) cropToGroup[s] = g;
+  for (const raw of rotationRaw.groups || []) {
+    const g = rotationGroupBy[raw.slug];
+    if (!g) continue;
+    for (const s of raw.crops || []) cropToGroup[s] = g;
+  }
   for (const c of crops) {
     const g = cropToGroup[c.slug] || (c.family && familyToGroup[c.family]) || null;
     if (!g) continue;
