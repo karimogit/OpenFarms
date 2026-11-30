@@ -132,11 +132,13 @@ export default function (eleventyConfig) {
     if (!Array.isArray(r)) return `${r}${unit}`;
     return r[0] === r[1] ? `${r[0]}${unit}` : `${r[0]}–${r[1]}${unit}`;
   });
+  const isZim = process.env.ZIM_BUILD === "1";
+  eleventyConfig.addGlobalData("isZim", isZim);
   // A Köppen code as a link to its climate region (or a help anchor), with the full class name as tooltip.
   eleventyConfig.addFilter("kgLink", function (code, classes, kgToRegion, toHelp = false) {
     const name = (classes.find((c) => c && c[0] === code) || [code, code])[1];
     const href = !toHelp && kgToRegion[code] ? `regions/${kgToRegion[code]}/` : `help/#koppen`;
-    const prefix = process.env.PATH_PREFIX || "/OpenFarms/";
+    const prefix = isZim ? "/" : (process.env.PATH_PREFIX || "/OpenFarms/");
     return `<a class="kg" href="${prefix}${href}" title="Köppen ${code}: ${name}">${code}<span class="visually-hidden"> (Köppen: ${name})</span></a>`;
   });
   eleventyConfig.addFilter("kgName", (classes, code) => (classes.find((c) => c && c[0] === code) || [code, code])[1]);
@@ -148,7 +150,7 @@ export default function (eleventyConfig) {
     const value = `---\ncrop: ${crop}\nregion: ${region}\ntitle: \nkoppen: []\nhemisphere: north\nreference_location: \ncalendar:\n  harvest: []\nsun: full\nwater: moderate\nconfidence: medium\nuncertainty: \nsources:\n  - title: \n    url: https://\nlicense: CC-BY-SA-4.0\nauthors: []\nlast_reviewed: ${new Date().toISOString().slice(0, 10)}\n---\n\n## Summary\n\n`;
     return `${site.repo}/new/${site.branch}/content/guides/${crop}?filename=${region}.md&value=${encodeURIComponent(value)}`;
   });
-  if (process.env.ZIM_BUILD === "1") {
+  if (isZim) {
     const outDir = "_site_zim";
     eleventyConfig.addTransform("zim-relative-urls", function (html) {
       const out = this.page.outputPath || "";
@@ -166,13 +168,18 @@ export default function (eleventyConfig) {
       };
       return html
         .replace(/<link\s+rel="manifest"[^>]*>\s*/gi, "")
-        .replace(/(href|src)="(\/(?!\/)[^"]*)"/g, (_, attr, p) => `${attr}="${toRel(p)}"`)
+        .replace(/(href|src|action)="(\/(?!\/)[^"]*)"/g, (_, attr, p) => `${attr}="${toRel(p)}"`)
+        .replace(/content="(\d+;\s*url=)(\/(?!\/)[^"]*)"/gi, (_, pre, p) => {
+          const clean = p.replace(/^\/+/, "").replace(/[?#].*$/, "");
+          let target = clean;
+          if (target === "" || target.endsWith("/")) target += "index.html";
+          return `content="${pre}${prefix}${target}"`;
+        })
         .replace(/window\.OPENFARM_BASE\s*=\s*"\/";/, `window.OPENFARM_BASE = new URL("${prefix || "./"}", document.baseURI).pathname;`);
     });
   }
   eleventyConfig.addWatchTarget("content/");
   eleventyConfig.addWatchTarget("data/");
-  const isZim = process.env.ZIM_BUILD === "1";
   return {
     // GitHub Pages project site lives under /OpenFarms/. Override with PATH_PREFIX=/ for a custom domain (e.g. openfarm.cc).
     pathPrefix: isZim ? "/" : (process.env.PATH_PREFIX || "/OpenFarms/"),
