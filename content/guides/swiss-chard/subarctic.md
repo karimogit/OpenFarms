@@ -52,6 +52,8 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - slugs
 ---
 ## Timing
 

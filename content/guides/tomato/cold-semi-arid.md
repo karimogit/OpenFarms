@@ -25,7 +25,10 @@ varieties:
   - big-beef
   - celebrity
 problems:
+  - aphids
   - blossom-end-rot
+  - damping-off
+  - late-blight
 confidence: high
 uncertainty: >-
   Based on Colorado guidance (average frosts 15 May and 15 October along the Front Range). Other cold steppe
@@ -59,6 +62,13 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 45
+    - 60
+  between_rows_cm:
+    - 90
+    - 120
 ---
 ## Summary
 

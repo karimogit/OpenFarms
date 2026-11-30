@@ -78,8 +78,8 @@ if (!fs.existsSync(siteDir)) {
 } else {
   for (const g of guides) {
     const url = g.variety
-      ? `/crops/${g.data.crop}/${g.variety}/${g.data.region}/`
-      : `/crops/${g.data.crop}/${g.data.region}/`;
+      ? `/crops/${g.data.crop}/${g.variety}/${g.slug}/`
+      : `/crops/${g.data.crop}/${g.slug}/`;
     const html = readBuilt(url);
     if (!html) {
       fail(`built page missing for ${g.file} (${url})`);

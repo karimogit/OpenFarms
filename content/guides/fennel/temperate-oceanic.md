@@ -46,6 +46,18 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Rich, moisture-retentive, well-drained soil in full sun.'
+watering_note: Water consistently as bulbs swell; drought checks trigger bolting.
+days_to_maturity:
+  - 70
+  - 90
+problems:
+  - carrot-fly
 ---
 ## Summary
 

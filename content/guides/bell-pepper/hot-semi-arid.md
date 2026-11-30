@@ -51,6 +51,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Warm, fertile, well-drained soil with compost.'
+watering_note: Water consistently at the base to prevent blossom-end rot.
+sowing_depth_cm:
+  - 0.5
+  - 1
+days_to_maturity:
+  - 65
+  - 85
 ---
 ## Summary
 

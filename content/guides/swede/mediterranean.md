@@ -46,6 +46,15 @@ tools:
   - garden-line
   - dibber
   - garden-fork
+spacing:
+  in_row_cm:
+    - 20
+    - 25
+  between_rows_cm:
+    - 40
+    - 45
+problems:
+  - cabbage-caterpillars
 ---
 ## Summary
 

@@ -56,6 +56,16 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Light, moist, fertile soil in partial shade.'
+watering_note: Keep soil cool and moist to delay bolting.
+days_to_maturity:
+  - 40
+  - 60
 ---
 ## Summary
 

@@ -45,6 +45,15 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 75
+    - 100
+  between_rows_cm:
+    - 120
+    - 180
+problems:
+  - powdery-mildew
 ---
 ## Timing
 

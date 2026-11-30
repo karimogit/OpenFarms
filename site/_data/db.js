@@ -134,12 +134,13 @@ export default function () {
   const guides = loadGuides().map((g) => {
     const d = g.data; const crop = cropBy[d.crop]; const region = regionBy[d.region];
     const varietySlug = g.variety || d.variety || null;
-    const url = varietySlug ? `/crops/${d.crop}/${varietySlug}/${d.region}/` : `/crops/${d.crop}/${d.region}/`;
-    const legacyUrl = varietySlug ? `/guides/${d.crop}/${varietySlug}/${d.region}/` : `/guides/${d.crop}/${d.region}/`;
+    const fileSlug = g.slug;
+    const url = varietySlug ? `/crops/${d.crop}/${varietySlug}/${fileSlug}/` : `/crops/${d.crop}/${fileSlug}/`;
+    const legacyUrl = varietySlug ? `/guides/${d.crop}/${varietySlug}/${fileSlug}/` : `/guides/${d.crop}/${fileSlug}/`;
     return {
-      ...d, variety: varietySlug, file: g.file, html: md.render(g.body), cropName: crop.name, scientific_name: crop.scientific_name, family: crop.family,
+      ...d, slug: fileSlug, variety: varietySlug, file: g.file, html: md.render(g.body), cropName: crop.name, scientific_name: crop.scientific_name, family: crop.family,
       regionName: region.name, regionColor: region.color, url, legacyUrl,
-      favId: varietySlug ? `${d.crop}/${varietySlug}/${d.region}` : `${d.crop}/${d.region}`,
+      favId: varietySlug ? `${d.crop}/${varietySlug}/${fileSlug}` : `${d.crop}/${fileSlug}`,
       examplePlaces: region.examplePlaces, exampleCountries: exampleCountriesOf(region.examplePlaces), examplesText: region.examples,
       sources: resolveSources(d.sources, registry),
       varietyList: (d.varieties || []).map((s) => varieties.find((v) => v.crop === d.crop && v.slug === s)),
@@ -147,7 +148,7 @@ export default function () {
       // Other climate regions this guide's Köppen classes reach into.
       alsoRegions: [...new Set(d.koppen.map((k) => kg2region[k]).filter((r) => r !== d.region))].map((r) => regionBy[r]),
     };
-  }).sort((a, b) => a.cropName.localeCompare(b.cropName) || regionBy[a.region].order - regionBy[b.region].order);
+  }).sort((a, b) => a.cropName.localeCompare(b.cropName) || regionBy[a.region].order - regionBy[b.region].order || (a.hemisphere === "south" ? 1 : 0) - (b.hemisphere === "south" ? 1 : 0));
   const guideRedirects = guides.map((g) => ({ from: g.legacyUrl, to: g.url, name: g.title || `${g.cropName} in ${g.regionName}` }));
 
   const varietyByKey = Object.fromEntries(varieties.map((v) => [`${v.crop}/${v.slug}`, v]));
@@ -334,12 +335,15 @@ export default function () {
   const outlinesPack = loadOutlines();
   const koppenLookup = loadKoppenLookup();
 
-  const growsWellFor = (regionShares) => {
+  const growsWellFor = (regionShares, south = false) => {
     const groups = [];
     for (const r of regionShares) {
       const items = [];
       for (const crop of crops) {
-        const g = (crop.guides || []).find((x) => x.region === r.slug && !x.variety && (x.sources || []).length);
+        const matches = (crop.guides || []).filter((x) => x.region === r.slug && !x.variety && (x.sources || []).length);
+        const g = south
+          ? (matches.find((x) => x.hemisphere === "south" || x.hemisphere === "any") || matches[0])
+          : (matches.find((x) => x.hemisphere !== "south") || matches[0]);
         if (!g) continue;
         items.push({
           slug: crop.slug, name: crop.name, scientific_name: crop.scientific_name || null, type: crop.type,
@@ -396,7 +400,7 @@ export default function () {
   }).sort((a, b) => a.name.localeCompare(b.name));
   for (const c of countries) {
     c.svgPath = svgPathForOutline(c.outline, c.mapView);
-    c.growsWell = growsWellFor(c.regionShares);
+    c.growsWell = growsWellFor(c.regionShares, (c.lat ?? 0) < 0);
   }
   const countryBy = Object.fromEntries(countries.map((c) => [c.iso2, c]));
   for (const r of regions) {
@@ -417,8 +421,8 @@ export default function () {
     const kg = (c.lat != null && c.lon != null) ? koppenLookup(c.lat, c.lon) : null;
     const region = kg?.symbol ? regionBy[kg2region[kg.symbol]] : null;
     const regionShares = region ? [{ slug: region.slug, name: region.name, color: region.color, share: null, url: `/regions/${region.slug}/` }] : [];
-    const growsWell = growsWellFor(regionShares);
     const south = c.lat < 0, tropical = !!(kg?.symbol && kg.symbol[0] === "A");
+    const growsWell = growsWellFor(regionShares, south);
     const calendarRows = [];
     let calendarShifted = false;
     for (const group of growsWell) {

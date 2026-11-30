@@ -47,6 +47,10 @@ soil:
 tools:
   - trowel
   - harvest-knife
+watering_note: Keep soil evenly moist during dry spring and summer spells as fruit swells.
+problems:
+  - aphids
+  - powdery-mildew
 ---
 ## Summary
 

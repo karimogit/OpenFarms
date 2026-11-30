@@ -44,6 +44,7 @@ soil:
 tools:
   - trowel
   - harvest-knife
+watering_note: Water with rainwater in dry spells; tap water raises pH over time.
 ---
 ## Summary
 

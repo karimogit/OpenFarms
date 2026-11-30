@@ -59,6 +59,9 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Timing
 

@@ -26,7 +26,9 @@ calendar:
 sun: full
 water: moderate
 problems:
+  - aphids
   - apple-scab
+  - powdery-mildew
 confidence: medium
 uncertainty: >-
   Planting and pruning follow RHS advice (plant while dormant, autumn to spring; prune free-standing trees in
@@ -47,6 +49,14 @@ tools:
   - trowel
   - pruning-shears
   - harvest-knife
+watering_note: Water young trees thoroughly in dry spells during their first 2–3 years and during fruit swell.
+spacing:
+  in_row_cm:
+    - 250
+    - 450
+  between_rows_cm:
+    - 350
+    - 500
 ---
 ## Summary
 

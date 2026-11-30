@@ -53,6 +53,17 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 30
+    - 45
+  between_rows_cm:
+    - 90
+    - 150
+problems:
+  - damping-off
+  - powdery-mildew
+  - slugs
 ---
 ## Summary
 

@@ -52,6 +52,9 @@ watering_note: Water regularly through dry summer weather to keep stems thickeni
 tools:
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Timing
 

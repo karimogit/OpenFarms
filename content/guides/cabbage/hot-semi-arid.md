@@ -60,7 +60,12 @@ days_to_maturity:
   - 70
   - 100
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - damping-off
+  - downy-mildew
+  - slugs
 tools:
   - garden-line
   - dibber

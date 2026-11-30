@@ -51,6 +51,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive, well-drained soil.'
+watering_note: Water regularly in dry weather to keep leaves tender.
+sowing_depth_cm:
+  - 0.5
+  - 1
+days_to_maturity:
+  - 60
+  - 80
 ---
 ## Summary
 

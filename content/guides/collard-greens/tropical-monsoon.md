@@ -56,6 +56,7 @@ soil:
   notes: 'Fertile, well-prepared soil with compost.'
 watering_note: Water regularly in dry weather for tender leaves.
 problems:
+  - cabbage-caterpillars
   - club-root
 tools:
   - trowel

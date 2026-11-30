@@ -65,6 +65,10 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - carrot-fly
+  - damping-off
+  - slugs
 ---
 ## Timing
 

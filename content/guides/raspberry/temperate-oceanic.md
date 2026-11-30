@@ -44,6 +44,13 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 5.5
+    - 6.5
+  notes: 'Fertile, slightly acidic, moisture-retentive but free-draining soil.'
+watering_note: Water deeply during flowering and fruiting; avoid waterlogged winter ground.
 ---
 ## Summary
 

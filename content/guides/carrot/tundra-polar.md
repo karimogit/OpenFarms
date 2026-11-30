@@ -49,6 +49,9 @@ spacing:
   in_row_cm:
     - 5
     - 5
+problems:
+  - carrot-fly
+  - downy-mildew
 ---
 ## Summary
 

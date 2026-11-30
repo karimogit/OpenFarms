@@ -49,6 +49,13 @@ soil:
 tools:
   - trowel
   - harvest-knife
+watering_note: 'Keep soil evenly moist, especially in pots.'
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 60
+  - 75
 ---
 ## Summary
 

@@ -61,6 +61,8 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - powdery-mildew
 ---
 ## Timing
 

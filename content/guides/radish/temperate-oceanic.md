@@ -64,7 +64,9 @@ days_to_maturity:
   - 22
   - 35
 problems:
+  - cabbage-caterpillars
   - club-root
+  - downy-mildew
 tools:
   - garden-line
   - dibber

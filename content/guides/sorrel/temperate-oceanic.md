@@ -58,6 +58,16 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 5.5
+    - 6.8
+  notes: 'Fertile, moisture-retentive soil in sun or part shade.'
+watering_note: Water regularly in dry spells to encourage fresh leaves and delay flowering.
+days_to_maturity:
+  - 55
+  - 70
 ---
 ## Summary
 

@@ -36,6 +36,13 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 5.5
+    - 6.5
+  notes: 'Fertile, free-draining, slightly acidic soil on a strong pergola or trellis.'
+watering_note: Keep soil evenly moist through summer; vines wilt quickly in dry spells.
 ---
 ## Summary
 

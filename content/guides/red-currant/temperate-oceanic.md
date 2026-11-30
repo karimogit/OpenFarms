@@ -38,6 +38,15 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil enriched with compost.'
+watering_note: Water in dry spells as berries swell; mulch in spring.
+problems:
+  - aphids
 ---
 ## Summary
 

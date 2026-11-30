@@ -63,6 +63,8 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - aphids
 ---
 ## Summary
 

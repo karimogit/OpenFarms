@@ -687,3 +687,40 @@ h1, h2, h3 { letter-spacing: -.015em; }
   }
 }
 
+/* ---- Home "This month" action strip ---- */
+.this-month {
+  background: var(--green-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .85rem 1rem;
+  margin: .6rem 0 1rem;
+}
+.this-month h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.tm-list { margin: 0; display: grid; gap: .45rem; }
+.tm-list > div { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem .6rem; align-items: baseline; }
+.tm-list dt { font-size: .85rem; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: .35rem; }
+.tm-list dt i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; flex: none; }
+.tm-list dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.tm-list .chip { font-size: .82rem; padding: .12rem .5rem; }
+@media (max-width: 600px) { .tm-list > div { grid-template-columns: 1fr; } }
+
+.unit-toggle { font-size: inherit; color: var(--green); text-decoration: underline; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* ---- Print cheat sheet (guides, crops, profile calendar) ---- */
+@media print {
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .top, .crumbs, .title-actions, .edit-btn, .weather, .foot, #save-status,
+  .growing-toolbar, .export-menu, .other-guides, .your-region, #details-panel,
+  .card-fav, .raw-data, .top-search, button, dialog { display: none !important; }
+  main { max-width: none; padding: 0; margin: 0; }
+  .layout { display: block !important; }
+  .col-side { position: static !important; margin-top: 1rem; }
+  .card, .side-card { border: 1px solid #ccc; break-inside: avoid; box-shadow: none !important; padding: .6rem .8rem; margin: .5rem 0; }
+  a { color: #000 !important; text-decoration: none; }
+  .cal, .place-cal, .growing-cal, .cal-row span, .cal-legend i, .swatch, .growing-cal .mark {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+

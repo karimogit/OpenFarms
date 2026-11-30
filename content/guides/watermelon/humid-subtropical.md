@@ -42,6 +42,15 @@ watering_note: Water deeply during vine growth and fruit sizing; reduce slightly
 tools:
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 90
+    - 120
+  between_rows_cm:
+    - 180
+    - 240
+problems:
+  - powdery-mildew
 ---
 ## Timing
 

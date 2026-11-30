@@ -41,6 +41,13 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, well-drained soil in a warm, sunny position.'
+watering_note: Water young trees in dry weather; established trees are drought-tolerant.
 ---
 ## Summary
 

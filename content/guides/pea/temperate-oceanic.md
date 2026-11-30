@@ -61,6 +61,11 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - aphids
+  - downy-mildew
+  - powdery-mildew
+  - slugs
 ---
 ## Summary
 

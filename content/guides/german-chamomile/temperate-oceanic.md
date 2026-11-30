@@ -42,6 +42,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 5.8
+    - 7.5
+  notes: 'Light, well-drained soil; tolerates modest fertility.'
+watering_note: Keep seedbed moist until germination; established plants need only light watering.
+sowing_depth_cm:
+  - 0.2
+  - 0.5
+days_to_maturity:
+  - 60
+  - 75
 ---
 ## Summary
 

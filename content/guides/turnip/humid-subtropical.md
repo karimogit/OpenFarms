@@ -58,6 +58,7 @@ soil:
   notes: 'Loose, fertile, well-drained soil.'
 watering_note: 'Keep evenly moist for tender, mild roots.'
 problems:
+  - cabbage-caterpillars
   - club-root
 tools:
   - garden-line

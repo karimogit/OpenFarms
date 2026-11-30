@@ -43,6 +43,16 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, free-draining, moderately fertile soil on a warm, sunny slope or wall.'
+watering_note: Water young vines well; mature vines need deep watering only in prolonged drought.
+problems:
+  - downy-mildew
+  - powdery-mildew
 ---
 ## Summary
 

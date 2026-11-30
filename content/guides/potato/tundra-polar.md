@@ -38,10 +38,19 @@ soil:
   notes: 'Deep, loose, fertile, slightly acidic soil; earth up stems to protect tubers from light.'
 watering_note: Water consistently once tubers begin forming (around flowering) to avoid scab and hollow heart.
 problems:
+  - aphids
   - late-blight
+  - slugs
 tools:
   - trowel
   - garden-fork
+spacing:
+  in_row_cm:
+    - 30
+    - 40
+  between_rows_cm:
+    - 60
+    - 75
 ---
 ## Summary
 

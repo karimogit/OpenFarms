@@ -63,6 +63,9 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - cabbage-caterpillars
+  - slugs
 ---
 ## Summary
 

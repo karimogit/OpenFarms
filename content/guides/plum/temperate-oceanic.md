@@ -44,6 +44,15 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, moisture-retentive, well-drained soil.'
+watering_note: Water young trees and heavy-cropping trees during dry summer spells.
+problems:
+  - aphids
 ---
 ## Summary
 

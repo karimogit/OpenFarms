@@ -54,6 +54,9 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Timing
 

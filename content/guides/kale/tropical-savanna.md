@@ -62,7 +62,11 @@ soil:
   notes: 'Firm, fertile soil enriched with compost.'
 watering_note: Water steadily in dry spells; tolerates cool weather well.
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - downy-mildew
+  - slugs
 tools:
   - garden-line
   - dibber

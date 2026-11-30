@@ -60,6 +60,10 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - carrot-fly
+  - damping-off
+  - slugs
 ---
 ## Timing
 

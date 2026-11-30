@@ -41,6 +41,19 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Rich, warm, free-draining loam.'
+watering_note: Water regularly in warm weather; reduce watering if overwintering indoors.
+sowing_depth_cm:
+  - 1
+  - 2
+days_to_maturity:
+  - 90
+  - 120
 ---
 ## Summary
 

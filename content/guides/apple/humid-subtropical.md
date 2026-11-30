@@ -32,10 +32,26 @@ authors:
   - OpenFarms contributors
 last_reviewed: '2026-11-11'
 problems:
+  - aphids
   - apple-scab
+  - powdery-mildew
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, moisture-retentive but free-draining loam; avoid frost pockets.'
+watering_note: Water young trees thoroughly in dry spells during their first 2–3 years and during fruit swell.
+spacing:
+  in_row_cm:
+    - 250
+    - 450
+  between_rows_cm:
+    - 350
+    - 500
 ---
 ## Summary
 

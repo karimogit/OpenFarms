@@ -52,6 +52,12 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - aphids
+  - damping-off
+  - downy-mildew
+  - powdery-mildew
+  - slugs
 ---
 ## Timing
 

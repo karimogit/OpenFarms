@@ -32,6 +32,9 @@ spacing:
 sun: full
 water: moderate
 problems:
+  - aphids
+  - blossom-end-rot
+  - damping-off
   - late-blight
 confidence: high
 sources:

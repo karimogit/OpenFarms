@@ -60,6 +60,8 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - aphids
 ---
 ## Timing
 

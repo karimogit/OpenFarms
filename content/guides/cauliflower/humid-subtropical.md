@@ -54,7 +54,12 @@ soil:
   notes: 'Rich, firm, moisture-retentive soil with ample organic matter.'
 watering_note: Keep moisture steady throughout growth; dry checks cause small curds.
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - damping-off
+  - downy-mildew
+  - slugs
 tools:
   - trowel
   - harvest-knife

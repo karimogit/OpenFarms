@@ -34,6 +34,20 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive, well-drained loam in sun or light shade.'
+watering_note: Water young trees during dry spells until established.
+spacing:
+  in_row_cm:
+    - 350
+    - 450
+  between_rows_cm:
+    - 400
+    - 500
 ---
 ## Summary
 
@@ -48,3 +62,9 @@ Plant in November–March.
 Harvest in October–November.
 
 Plant while dormant. Harvest in October and November, while the fruit is still firm, then store it for several weeks until it is dark, soft and aromatic. That softening is the bletting the fruit needs.
+
+## Soil & care
+
+- **Spacing:** 350–450 cm in the row; 400–500 cm between rows.
+- **Soil:** Fertile, moisture-retentive, well-drained loam in sun or light shade. Preferred pH 6–7.
+- **Watering:** Water young trees during dry spells until established.

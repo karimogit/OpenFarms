@@ -53,6 +53,9 @@ tools:
   - garden-line
   - dibber
   - garden-fork
+problems:
+  - carrot-fly
+  - downy-mildew
 ---
 ## Summary
 

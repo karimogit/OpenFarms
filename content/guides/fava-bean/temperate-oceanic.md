@@ -49,6 +49,21 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Firm, fertile, moisture-retentive soil.'
+watering_note: Water well once flowers appear and pods begin to swell.
+sowing_depth_cm:
+  - 4
+  - 5
+days_to_maturity:
+  - 80
+  - 100
+problems:
+  - aphids
 ---
 ## Summary
 

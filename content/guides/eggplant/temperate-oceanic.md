@@ -52,6 +52,7 @@ days_to_maturity:
   - 90
 problems:
   - blossom-end-rot
+  - damping-off
 tools:
   - seed-trays
   - trowel

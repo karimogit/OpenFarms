@@ -52,6 +52,9 @@ watering_note: Water regularly while bulbs swell; stop watering once tops fall o
 tools:
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Timing
 

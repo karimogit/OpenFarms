@@ -55,6 +55,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6.2
+    - 6.8
+  notes: 'Light, fertile, well-drained soil; direct-sow to avoid taproot check.'
+watering_note: Keep evenly moist to slow bolting in warm weather.
+sowing_depth_cm:
+  - 1
+  - 1.5
+days_to_maturity:
+  - 45
+  - 65
 ---
 ## Summary
 

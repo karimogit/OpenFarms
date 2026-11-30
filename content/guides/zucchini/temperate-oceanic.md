@@ -62,6 +62,10 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - powdery-mildew
+  - slugs
 ---
 ## Summary
 

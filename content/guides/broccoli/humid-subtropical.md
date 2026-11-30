@@ -54,7 +54,12 @@ soil:
   notes: 'Firm, fertile, moisture-retentive soil enriched with compost.'
 watering_note: Water evenly as heads develop; drought stress triggers buttoning and bolting.
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - damping-off
+  - downy-mildew
+  - slugs
 tools:
   - trowel
   - harvest-knife

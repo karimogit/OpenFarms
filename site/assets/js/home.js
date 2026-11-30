@@ -109,7 +109,26 @@ async function choose(lat, lon, label, country, placeSlug) {
 
   const list = matchGuides(kg.symbol, lat);
   const own = list.filter((m) => m.kind !== "similar"), near = list.filter((m) => m.kind === "similar");
+  const curM = new Date().getMonth() + 1;
+  const activePool = own.length ? own : near;
+  const monthGroups = [
+    ["sow_indoors", "Sow indoors"],
+    ["sow_direct", "Sow outside"],
+    ["plant", "Plant out"],
+    ["prune", "Prune"],
+    ["harvest", "Harvest"],
+  ].map(([k, lbl]) => ({
+    k, lbl,
+    items: activePool.filter((m) => (m.calendar[k] || []).includes(curM)),
+  })).filter((g) => g.items.length);
+
   let h = `<p class="small muted">For ${swatch(region)}<strong>${esc(region.name)}</strong>${place ? ` (${esc(place)})` : ""}.</p>`;
+  if (monthGroups.length) {
+    h += `<div class="this-month"><h3>What to do in ${MONTHS[curM - 1]}</h3><dl class="tm-list">` +
+      monthGroups.map(({ k, lbl, items }) =>
+        `<div><dt><i class="on ${k}"></i>${lbl}</dt><dd>${items.slice(0, 14).map((m) => `<a class="chip" href="${guideHref(m.g)}">${esc(m.g.name)}</a>`).join(" ")}${items.length > 14 ? ` <span class="small muted">+${items.length - 14} more</span>` : ""}</dd></div>`
+      ).join("") + `</dl></div>`;
+  }
   if (own.length) h += `<ul class="crop-grid guide-grid">${own.map((m) => card(m, region)).join("")}</ul>`;
   else h += `<p>No guides are written for the ${esc(region.name.toLowerCase())} region yet.</p>`;
   if (near.length) h += `<h3 class="group">From the nearest region – not written for yours</h3>

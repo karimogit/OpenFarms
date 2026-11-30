@@ -57,6 +57,8 @@ spacing:
   in_row_cm:
     - 150
     - 150
+problems:
+  - powdery-mildew
 ---
 ## Summary
 

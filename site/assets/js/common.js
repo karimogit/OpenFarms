@@ -280,15 +280,21 @@ export function matchGuides(symbol, lat, onlyCrop = null) {
   const south = lat < 0, tropical = symbol[0] === "A";
   const byCrop = {};
   for (const g of INDEX.guides) if (!g.variety && (!onlyCrop || g.crop === onlyCrop)) (byCrop[g.crop] ||= []).push(g);
+  const pickByHemi = (list, pred) => {
+    const hits = list.filter(pred);
+    if (!hits.length) return null;
+    if (south) return hits.find((x) => x.hemisphere === "south" || x.hemisphere === "any") || hits[0];
+    return hits.find((x) => x.hemisphere !== "south") || hits[0];
+  };
   const out = [];
   for (const list of Object.values(byCrop)) {
-    let g = list.find((x) => x.koppen.includes(symbol)), kind = "exact", via = region;
+    let g = pickByHemi(list, (x) => x.koppen.includes(symbol)), kind = "exact", via = region;
     if (g && region && g.region !== region.slug) via = REGION_BY[g.region];
-    if (!g && region) { g = list.find((x) => x.region === region.slug); kind = "region"; }
+    if (!g && region) { g = pickByHemi(list, (x) => x.region === region.slug); kind = "region"; }
     if (!g && region) {
       for (const s of region.similar) {
         const r = REGION_BY[s];
-        g = list.find((x) => x.region === s) || list.find((x) => x.koppen.some((k) => r.koppen.includes(k)));
+        g = pickByHemi(list, (x) => x.region === s) || pickByHemi(list, (x) => x.koppen.some((k) => r.koppen.includes(k)));
         if (g) { kind = "similar"; via = REGION_BY[g.region]; break; }
       }
     }
@@ -395,12 +401,12 @@ async function renderWeather(loc) {
     const soilToday = days[0].soil;
     html = `<p class="small">${place(loc)} · next 7 days</p>
       <ul class="wx-summary">
-        <li class="${frost.length ? "bad" : risk.length ? "warn-t" : "ok"}">${frost.length ? `❄️ Frost likely: ${frost.map((x) => wd(x.t)).join(", ")}` : risk.length ? `🥶 Frost risk (≤ 3 °C): ${risk.map((x) => wd(x.t)).join(", ")}` : "✅ No frost forecast"}</li>
-        <li>🌡️ Soil at 6 cm today: <strong>${soilToday === null ? "–" : soilToday.toFixed(1) + " °C"}</strong></li>
-        <li>💧 Rain this week: <strong>${rain.toFixed(1)} mm</strong></li>
+        <li class="${frost.length ? "bad" : risk.length ? "warn-t" : "ok"}">${frost.length ? `❄️ Frost likely: ${frost.map((x) => wd(x.t)).join(", ")}` : risk.length ? `🥶 Frost risk (≤ ${fmtTemp(3)}): ${risk.map((x) => wd(x.t)).join(", ")}` : "✅ No frost forecast"}</li>
+        <li>🌡️ Soil at 6 cm today: <strong>${soilToday === null ? "–" : fmtTemp(soilToday, 1)}</strong></li>
+        <li>💧 Rain this week: <strong>${fmtRain(rain)}</strong></li>
       </ul>
       <table class="wx"><thead><tr><th></th><th></th><th>min / max</th><th>rain</th><th>soil</th></tr></thead><tbody>
-      ${days.map((x) => `<tr class="${x.min <= 0 ? "frost" : ""}"><th scope="row">${wd(x.t)}</th><td>${ICON(x.code)}</td><td>${Math.round(x.min)}° / ${Math.round(x.max)}°</td><td>${x.rain ? x.rain.toFixed(1) : "0"} mm</td><td>${x.soil === null ? "–" : Math.round(x.soil) + "°"}</td></tr>`).join("")}
+      ${days.map((x) => `<tr class="${x.min <= 0 ? "frost" : ""}"><th scope="row">${wd(x.t)}</th><td>${ICON(x.code)}</td><td>${fmtTemp(x.min, 0, true)} / ${fmtTemp(x.max, 0, true)}</td><td>${x.rain ? fmtRain(x.rain) : (getUnits() === "imperial" ? "0 in" : "0 mm")}</td><td>${x.soil === null ? "–" : fmtTemp(x.soil, 0, true)}</td></tr>`).join("")}
       </tbody></table>
       <p class="small muted">Use soil temperature and frost risk alongside the sowing months – e.g. wait for warm soil before planting out frost-tender crops.</p>`;
   } catch {
@@ -916,7 +922,7 @@ export async function hardinessZone(lat, lon) {
   return res;
 }
 export const hardinessLine = (h) => h
-  ? `<p class="hz"><strong>Hardiness zone: ${esc(h.zone)}</strong> <span class="small muted">(average yearly coldest night ${h.minC} °C, 1991–2020)</span></p>`
+  ? `<p class="hz"><strong>Hardiness zone: ${esc(h.zone)}</strong> <span class="small muted">(average yearly coldest night ${fmtTemp(h.minC, 1)}, 1991–2020)</span></p>`
   : "";
 
 // Crop / variety pages: warn when the saved location is outside the plant's hardiness range.
@@ -1270,3 +1276,72 @@ export function favGuideHref(id) {
 export function locationHref(lat, lon, knownSlug) {
   return `${BASE}${locationSearch(lat, lon, knownSlug)}`;
 }
+
+// ---- Metric / Imperial unit preference (auto-defaults to imperial for US/LR/MM) ----
+const IMPERIAL_COUNTRIES = new Set(["US", "LR", "MM"]);
+export function getUnits(loc = getLocation()) {
+  try {
+    const ui = JSON.parse(localStorage.getItem("openfarm.ui")) || {};
+    if (ui.units === "metric" || ui.units === "imperial") return ui.units;
+  } catch {}
+  return loc?.country && IMPERIAL_COUNTRIES.has(String(loc.country).toUpperCase()) ? "imperial" : "metric";
+}
+export function setUnits(u) {
+  if (u !== "metric" && u !== "imperial") return;
+  try {
+    const ui = JSON.parse(localStorage.getItem("openfarm.ui")) || {};
+    ui.units = u;
+    localStorage.setItem("openfarm.ui", JSON.stringify(ui));
+  } catch {}
+  applyUnits();
+  renderAll(getLocation());
+  flashSaved(u === "imperial" ? "Units: °F / in" : "Units: °C / cm");
+}
+export function fmtTemp(c, decimals = 0, short = false) {
+  const imp = getUnits() === "imperial";
+  const val = imp ? (c * 9) / 5 + 32 : c;
+  const num = decimals ? val.toFixed(decimals) : String(Math.round(val));
+  return short ? `${num}°` : `${num} ${imp ? "°F" : "°C"}`;
+}
+export function fmtRain(mm) {
+  if (getUnits() === "imperial") return `${(mm / 25.4).toFixed(2)} in`;
+  return `${mm.toFixed(1)} mm`;
+}
+function cmToInStr(text) {
+  const toIn = (n) => {
+    const v = Number(n) / 2.54;
+    return v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
+  };
+  return text
+    .replace(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*cm\b/g, (_, a, b) => `${toIn(a)}–${toIn(b)} in`)
+    .replace(/(\d+(?:\.\d+)?)\s*cm\b/g, (_, a) => `${toIn(a)} in`);
+}
+export function applyUnits() {
+  const u = getUnits();
+  document.querySelectorAll("[data-unit-toggle]").forEach((btn) => {
+    btn.textContent = u === "imperial" ? "Units: °F / in" : "Units: °C / cm";
+    btn.setAttribute("aria-pressed", u === "imperial" ? "true" : "false");
+  });
+  document.querySelectorAll(".kv dd, .facts dd").forEach((dd) => {
+    if (dd.children.length) return;
+    if (dd.dataset.metric === undefined) {
+      if (!/\bcm\b/.test(dd.textContent)) return;
+      dd.dataset.metric = dd.textContent;
+    }
+    dd.textContent = u === "imperial" ? cmToInStr(dd.dataset.metric) : dd.dataset.metric;
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-unit-toggle]")) return;
+  setUnits(getUnits() === "imperial" ? "metric" : "imperial");
+});
+document.addEventListener("openfarm:location", applyUnits);
+applyUnits();
+
+// ---- Offline PWA Service Worker ----
+if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(`${BASE}sw.js`).catch(() => {});
+  });
+}
+

@@ -61,6 +61,9 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+problems:
+  - aphids
+  - slugs
 ---
 ## Summary
 

@@ -68,6 +68,8 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - slugs
 ---
 ## Timing
 

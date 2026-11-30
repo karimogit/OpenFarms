@@ -42,6 +42,13 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Deep, well-drained, fertile soil in a warm, sheltered spot.'
+watering_note: Water evenly during fruit development; avoid waterlogging.
 ---
 ## Summary
 

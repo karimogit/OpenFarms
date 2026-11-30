@@ -38,6 +38,7 @@ soil:
 tools:
   - trowel
   - harvest-knife
+watering_note: Water generously in summer during active shoot and fruit growth.
 ---
 ## Summary
 

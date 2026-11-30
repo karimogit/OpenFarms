@@ -47,8 +47,10 @@ varieties:
   - brandywine
   - san-marzano
 problems:
-  - late-blight
+  - aphids
   - blossom-end-rot
+  - damping-off
+  - late-blight
 confidence: medium
 uncertainty: >-
   Calendar follows Clemson's South Carolina planting dates (Coastal Plain: plant 1 March–30 April and 1–15

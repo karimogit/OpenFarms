@@ -56,6 +56,8 @@ spacing:
   in_row_cm:
     - 75
     - 75
+problems:
+  - downy-mildew
 ---
 ## Summary
 

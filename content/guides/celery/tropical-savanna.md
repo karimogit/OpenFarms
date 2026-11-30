@@ -60,6 +60,10 @@ spacing:
   in_row_cm:
     - 15
     - 15
+problems:
+  - carrot-fly
+  - damping-off
+  - slugs
 ---
 ## Summary
 

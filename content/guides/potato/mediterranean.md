@@ -53,7 +53,9 @@ sowing_depth_cm:
   - 15
 watering_note: Water consistently once tubers begin forming (around flowering) to avoid scab and hollow heart.
 problems:
+  - aphids
   - late-blight
+  - slugs
 tools:
   - trowel
   - garden-fork

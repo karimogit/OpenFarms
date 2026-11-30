@@ -50,7 +50,12 @@ soil:
   notes: 'Firm, fertile soil with compost; near-neutral pH helps reduce clubroot.'
 watering_note: Water evenly to prevent heads from splitting after dry spells.
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - damping-off
+  - downy-mildew
+  - slugs
 tools:
   - trowel
   - harvest-knife

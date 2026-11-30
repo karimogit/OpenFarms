@@ -71,6 +71,12 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - aphids
+  - damping-off
+  - downy-mildew
+  - powdery-mildew
+  - slugs
 ---
 ## Timing
 

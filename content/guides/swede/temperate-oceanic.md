@@ -58,6 +58,8 @@ tools:
   - dibber
   - trowel
   - garden-fork
+problems:
+  - cabbage-caterpillars
 ---
 ## Summary
 

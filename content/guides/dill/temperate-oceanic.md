@@ -54,6 +54,16 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 5.8
+    - 6.8
+  notes: 'Light, fertile, well-drained soil in full sun.'
+watering_note: Water regularly while establishing; avoid waterlogging.
+days_to_maturity:
+  - 45
+  - 65
 ---
 ## Summary
 

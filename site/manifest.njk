@@ -1,0 +1,22 @@
+---
+permalink: /manifest.webmanifest
+eleventyExcludeFromCollections: true
+---
+{
+  "name": "{{ site.name }}",
+  "short_name": "{{ site.name }}",
+  "description": "{{ site.short }}",
+  "start_url": "{{ '/' | url }}",
+  "scope": "{{ '/' | url }}",
+  "display": "standalone",
+  "background_color": "#fafcf8",
+  "theme_color": "#2f6b3a",
+  "icons": [
+    {
+      "src": "{{ '/assets/favicon.svg' | url }}",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

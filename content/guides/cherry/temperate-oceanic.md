@@ -35,6 +35,22 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, free-draining soil; cherries dislike waterlogged roots.'
+watering_note: Water steadily in dry periods while establishing and as fruit develops.
+spacing:
+  in_row_cm:
+    - 300
+    - 450
+  between_rows_cm:
+    - 400
+    - 500
+problems:
+  - aphids
 ---
 ## Summary
 
@@ -49,3 +65,9 @@ Plant in November–March.
 Harvest in June–August.
 
 Plant while dormant. A fan on a wall suits a small garden; leave 25–35 cm between the stem and the wall. Fruit ripens in early to mid summer. The same RHS page covers acid cherries, which are listed separately as sour cherry.
+
+## Soil & care
+
+- **Spacing:** 300–450 cm in the row; 400–500 cm between rows.
+- **Soil:** Deep, fertile, free-draining soil; cherries dislike waterlogged roots. Preferred pH 6–7.
+- **Watering:** Water steadily in dry periods while establishing and as fruit develops.
