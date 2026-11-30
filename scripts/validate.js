@@ -26,7 +26,7 @@ const check = (validate, data, file) => {
 
 const sources = loadSources();
 check(V.sources, sources, "content/sources.yaml");
-// Import allowlist: only these licences may be copied into OpenFarm content (CC BY-SA 4.0 / CC0 records).
+// Import allowlist: only these licences may be copied into OpenFarms content (CC BY-SA 4.0 / CC0 records).
 // Citation-only sources may be all-rights-reserved; we summarise in our own words and link, we do not copy their text.
 const IMPORT_LICENCES = new Set(["CC0-1.0", "CC0", "PD-USGov", "public-domain", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-SA-4.0", "CC-BY-SA-3.0"]);
 for (const [key, s] of Object.entries(sources)) {

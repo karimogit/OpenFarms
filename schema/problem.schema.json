@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/problem.schema.json",
-  "title": "OpenFarm pest, disease or disorder (content/problems/<problem>.md)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/problem.schema.json",
+  "title": "OpenFarms pest, disease or disorder (content/problems/<problem>.md)",
   "type": "object",
   "additionalProperties": false,
   "required": [

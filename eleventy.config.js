@@ -69,7 +69,7 @@ const placesOut = (list) => ({
 });
 const allOut = (db) => ({
   generated: new Date().toISOString(),
-  license: { code: "MIT", content: "CC-BY-SA-4.0 (imported crop/variety records: CC0-1.0)", attribution: "OpenFarm contributors" },
+  license: { code: "MIT", content: "CC-BY-SA-4.0 (imported crop/variety records: CC0-1.0)", attribution: "OpenFarms contributors" },
   regions: db.regions.map(regionOut),
   crops: db.crops.map(cropOut),
   problems: db.problems.map((p) => ({ ...pick(p, ["slug", "name", "scientific_name", "kind", "caused_by", "affects", "conditions"]), sources: p.sources.map(sourceOut) })),
@@ -125,7 +125,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("kgLink", function (code, classes, kgToRegion, toHelp = false) {
     const name = (classes.find((c) => c && c[0] === code) || [code, code])[1];
     const href = !toHelp && kgToRegion[code] ? `regions/${kgToRegion[code]}/` : `help/#koppen`;
-    const prefix = process.env.PATH_PREFIX || "/OpenFarm/";
+    const prefix = process.env.PATH_PREFIX || "/OpenFarms/";
     return `<a class="kg" href="${prefix}${href}" title="Köppen ${code}: ${name}">${code}<span class="visually-hidden"> (Köppen: ${name})</span></a>`;
   });
   eleventyConfig.addFilter("kgName", (classes, code) => (classes.find((c) => c && c[0] === code) || [code, code])[1]);
@@ -140,8 +140,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("content/");
   eleventyConfig.addWatchTarget("data/");
   return {
-    // GitHub Pages project site lives under /OpenFarm/. Override with PATH_PREFIX=/ for a custom domain (e.g. openfarm.cc).
-    pathPrefix: process.env.PATH_PREFIX || "/OpenFarm/",
+    // GitHub Pages project site lives under /OpenFarms/. Override with PATH_PREFIX=/ for a custom domain (e.g. openfarm.cc).
+    pathPrefix: process.env.PATH_PREFIX || "/OpenFarms/",
     dir: { input: "site", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",

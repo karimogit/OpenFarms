@@ -37,7 +37,7 @@ sources:
   - csu-veg-planting-guide
   - uf-vh021
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 tools: [seed-trays, hoe, trellis, garden-line, soaker-hose, harvest-knife]
 ---

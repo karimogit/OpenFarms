@@ -1,13 +1,13 @@
-# 🌱 OpenFarm
+# 🌱 OpenFarms
 
 *Growing guides for you.*
 
-**Open, community-built growing guides matched to your climate region. Find your place, get a
+**Free and open growing guides, matched to your climate. Find your place, get a
 calendar that fits, and share what you know.**
 
-👉 Live demo: **https://karimogit.github.io/OpenFarm/**
+👉 Live demo: **https://karimogit.github.io/OpenFarms/**
 
-Pick a place on the map (or search, or type lat/lon) → OpenFarm looks up its
+Pick a place on the map (or search, or type lat/lon) → OpenFarms looks up its
 **Köppen-Geiger climate class** in your browser and maps it to one of **15 climate regions**
 that together cover every place on Earth → you get the guides written for your climate region,
 a month-by-month calendar (hover a coloured month for spacing, sun, days or a listed tool, when the guide has them), a 7-day forecast with frost risk and soil temperature, varieties that
@@ -52,7 +52,7 @@ scripts/fetch_images.js                       Finds freely licensed Commons phot
 site/                                         Eleventy templates, CSS and small vanilla-JS modules (MIT)
 ```
 
-Public URLs (the site is served under `/OpenFarm/` on GitHub Pages):
+Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
 
 - Crop: `/crops/<crop>/` · variety: `/crops/<crop>/<variety>/` · variety group: `/crops/<crop>/<group>/`
 - Growing guide: `/crops/<crop>/<region>/` (variety-specific: `/crops/<crop>/<variety>/<region>/`). Old `/guides/…` URLs redirect.
@@ -126,7 +126,7 @@ Each half-zone page lists every catalogue crop whose sourced range includes that
 
 ## Your profile, reminders and privacy
 
-Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (favourites and growing list with notes), **.ics** (sow/plant/harvest reminders) and **Markdown** (a readable garden notebook). See also the in-site [Help](https://karimogit.github.io/OpenFarm/help/) page.
+Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (favourites and growing list with notes), **.ics** (sow/plant/harvest reminders) and **Markdown** (a readable garden notebook). See also the in-site [Help](https://karimogit.github.io/OpenFarms/help/) page.
 
 
 - **Local profile, no account.** Your location, favourites (the heart on crops, varieties, guides and tools) and "What I'm
@@ -136,7 +136,7 @@ Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (fav
 - **Reminders.** Worked out in the browser from your growing list, your climate region's calendar and the
   Open-Meteo forecast: "Sow tomatoes indoors this month", "Frost forecast Thursday", "Dry week ahead – water …".
   You can opt in to browser notifications with a click (never asked on page load).
-- **Limits.** OpenFarm is a static site with no push server, so reminders and notifications only appear while
+- **Limits.** OpenFarms is a static site with no push server, so reminders and notifications only appear while
   the site is open or when you come back to it. For reminders while the site is closed, use **Export to calendar
   (.ics)** on the profile page: it creates yearly all-day events for each sowing, planting, pruning and harvest
   window, with a 09:00 alert, which your phone or computer calendar shows on its own.
@@ -274,7 +274,7 @@ We'd rather cooperate than compete:
 - [ ] Frost-date and day-length hints; climate-change view (2041–2070 Köppen maps)
 - [x] Public JSON export (`/api/all.json`, one JSON file per crop and region)
 - [x] Wikidata CC0 taxonomy for extra food crops and cultivar names (names only; no growing advice). OpenPlantDB's bulk file and the Wind River seed-catalogue compilation were reviewed and left out; see [SOURCES.md](SOURCES.md)
-- [ ] **Offline ZIM for Kiwix:** for major tagged releases, a release-triggered GitHub Action will build an offline OpenFarm ZIM (relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, graceful offline behaviour for location, calendar and profile). The action will run zimwriterfs and zimcheck and attach the `.zim` to the GitHub release; a later step is to submit it to the Kiwix library.
+- [ ] **Offline ZIM for Kiwix:** for major tagged releases, a release-triggered GitHub Action will build an offline OpenFarms ZIM (relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, graceful offline behaviour for location, calendar and profile). The action will run zimwriterfs and zimcheck and attach the `.zim` to the GitHub release; a later step is to submit it to the Kiwix library.
 
 ## Sustainability
 
@@ -290,7 +290,7 @@ We'd rather cooperate than compete:
 ```bash
 npm ci
 npm run validate        # check every content file against schema/ + cross-references
-npm run dev             # http://localhost:8080/OpenFarm/ (search needs a full build)
+npm run dev             # http://localhost:8080/OpenFarms/ (search needs a full build)
 npm run build           # validate + Eleventy + Pagefind search index into _site/
 npm run import:rescue   # re-import the rescue dataset (never touches curated files)
 npm run images          # refresh data/images.json from Wikimedia Commons
@@ -304,7 +304,7 @@ Node 20+. The climate assets in `site/assets/` are committed; rebuild them with
 1. The repository must be **public** (Pages on private repos needs a paid plan).
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. Push to `main`. The *Deploy to GitHub Pages* workflow publishes the site to
-   `https://karimogit.github.io/OpenFarm/`.
+   `https://karimogit.github.io/OpenFarms/`.
 
 ## Sources and licences
 
@@ -317,8 +317,8 @@ credits come from git history. Full policy, allowlist and exclusions: [SOURCES.m
 
 ## Licenses and credits
 
-- **Code:** [MIT](LICENSE) – © 2026 OpenFarm contributors.
-- **Content** (`content/`): [CC BY-SA 4.0](content/LICENSE) – attribute as "OpenFarm contributors".
+- **Code:** [MIT](LICENSE) – © 2026 OpenFarms contributors.
+- **Content** (`content/`): [CC BY-SA 4.0](content/LICENSE) – attribute as "OpenFarms contributors".
   You may reuse and adapt it, also commercially, with attribution, under the same license.
 - **Imported crop records:** [openfarm-crops-rescue](https://github.com/thefullnacho/openfarm-crops-rescue)
   (data recovered from the original OpenFarm.cc via the Wayback Machine), **CC0 1.0**. Files carrying

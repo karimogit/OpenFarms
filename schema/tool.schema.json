@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/tool.schema.json",
-  "title": "OpenFarm garden tool (content/tools/<tool>.md). Body: '## What it's for', '## How to use it', '## Care and maintenance'. No shop or affiliate links.",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/tool.schema.json",
+  "title": "OpenFarms garden tool (content/tools/<tool>.md). Body: '## What it's for', '## How to use it', '## Care and maintenance'. No shop or affiliate links.",
   "type": "object",
   "additionalProperties": false,
   "required": [

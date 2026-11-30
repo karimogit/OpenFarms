@@ -64,7 +64,7 @@ sources:
   - rhs-cabbages
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining

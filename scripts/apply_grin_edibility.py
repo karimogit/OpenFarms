@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Match OpenFarm crop scientific names to USDA-ARS GRIN Taxonomy economic uses
+"""Match OpenFarms crop scientific names to USDA-ARS GRIN Taxonomy economic uses
 and write data/grin-edibility.json plus optional frontmatter updates.
 
 GRIN information is in the public domain (GRIN-Global FAQ). Cite USDA-ARS NPGS /

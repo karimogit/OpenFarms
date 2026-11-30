@@ -42,7 +42,7 @@ sources:
     url: 'https://www.rhs.org.uk/vegetables/spinach/grow-your-own'
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2.5

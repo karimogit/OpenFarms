@@ -21,7 +21,7 @@ feeds, which SOURCES.md excludes).
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = "OpenFarmBot/0.2 (https://github.com/karimogit/OpenFarm; Wikidata CC0 import)"
+UA = "OpenFarmsBot/0.2 (https://github.com/karimogit/OpenFarms; Wikidata CC0 import)"
 TODAY = "2026-11-12"
 MAX_VARIETIES = 8
 QUOTE = re.compile(r"['\u2018\u2019]([^'\u2018\u2019]{1,80})['\u2018\u2019]")
@@ -482,7 +482,7 @@ def write_crop(spec, hit, binomial):
         "  scientific_name: [wikidata]",
         "  family: [wikidata]",
         "license: CC-BY-SA-4.0",
-        "authors: [OpenFarm contributors]",
+        "authors: [OpenFarms contributors]",
         f"last_reviewed: {yml(TODAY)}",
         "---",
         "",

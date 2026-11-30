@@ -42,7 +42,7 @@ sources:
     url: 'https://www.rhs.org.uk/vegetables/potatoes/grow-your-own'
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-11'
 sowing_depth_cm:
   - 15

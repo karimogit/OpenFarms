@@ -8,7 +8,7 @@ permalink: "/crops/type/{{ t.slug }}/"
 bodyClass: type-page
 eleventyComputed:
   title: "{{ t.label }}"
-  description: "All {{ t.crops.length }} {{ t.label | lower }} in OpenFarm, with growing guides for your climate region."
+  description: "All {{ t.crops.length }} {{ t.label | lower }} in OpenFarms, with growing guides for your climate region."
 ---
 {% set crumbs = [{href: "/crops/", label: "Crops"}, {label: t.label, current: true}] %}{% include "crumbs.njk" %}
 <div class="title-row"><h1>{{ t.label }} <small class="muted">({{ t.crops.length }})</small></h1>

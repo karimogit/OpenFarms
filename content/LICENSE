@@ -1,8 +1,8 @@
-OpenFarm content (everything in content/) – Copyright (c) 2026 OpenFarm contributors.
+OpenFarms content (everything in content/) – Copyright (c) 2026 OpenFarms contributors.
 
 Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
-license (CC BY-SA 4.0), reproduced below. Attribute as "OpenFarm contributors"
-with a link to https://github.com/karimogit/OpenFarm.
+license (CC BY-SA 4.0), reproduced below. Attribute as "OpenFarms contributors"
+with a link to https://github.com/karimogit/OpenFarms.
 
 Exception: files whose frontmatter says `license: CC0-1.0` (crops and varieties
 imported from the OpenFarm rescue dataset with `origin: imported`) are dedicated

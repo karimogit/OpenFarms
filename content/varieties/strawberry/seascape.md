@@ -15,7 +15,7 @@ seeds:
   notes: Propagate from runners (day-neutral types make fewer runners).
 sources: [umn-strawberries]
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 ---
 

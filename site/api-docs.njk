@@ -2,34 +2,34 @@
 layout: base.njk
 title: JSON API
 permalink: /api/
-description: Read-only JSON endpoints for OpenFarm crops, guides, regions and tools, and how to reuse them.
+description: Read-only JSON endpoints for OpenFarms crops, guides, regions and tools, and how to reuse them.
 ---
 <article data-pagefind-body>
 <h1>JSON API</h1>
-<p class="lead">OpenFarm publishes a small, read-only JSON API as static files alongside the site. No key, no rate limit from us — please be polite if you crawl, and cache what you use.</p>
+<p class="lead">OpenFarms publishes a small, read-only JSON API as static files alongside the site. No key, no rate limit from us — please be polite if you crawl, and cache what you use.</p>
 
 <h2 id="licence">Licence and attribution</h2>
 <p>Unless a record says otherwise, API content is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-  Attribute it as “OpenFarm contributors”, keep ShareAlike for adaptations, and keep any upstream credit named on the record
+  Attribute it as “OpenFarms contributors”, keep ShareAlike for adaptations, and keep any upstream credit named on the record
   (for example CC0 rescue imports, Wikidata CC0, Beck et al. 2018 CC BY 4.0).
   Imported records marked <code>license: CC0-1.0</code> stay CC0.
   See <a href="{{ site.repo }}/blob/main/SOURCES.md">SOURCES.md</a> for the full policy.</p>
 
 <h2 id="endpoints">Endpoints</h2>
-<p>All paths below are under the site root (on GitHub Pages, prefix <code>/OpenFarm</code>). Examples use that prefix.</p>
+<p>All paths below are under the site root (on GitHub Pages, prefix <code>/OpenFarms</code>). Examples use that prefix.</p>
 
 <h3><code>GET /api/all.json</code></h3>
 <p>A full dump: regions, crops (with varieties and guides), problems, tools, seed sources and companions. Useful for mirrors and research.</p>
-<pre><code>curl -sL https://karimogit.github.io/OpenFarm/api/all.json | head</code></pre>
+<pre><code>curl -sL https://karimogit.github.io/OpenFarms/api/all.json | head</code></pre>
 <p>The top-level object includes a <code>generated</code> timestamp (ISO 8601) and a <code>license</code> field. Crop objects include <code>slug</code>, <code>name</code>, <code>url</code>, sources, and nested lists of varieties and guide URLs.</p>
 
 <h3><code>GET /api/guides.json</code></h3>
 <p>A compact index of growing guides (crop, region, title, URL, calendar summary, confidence).</p>
-<pre><code>curl -sL https://karimogit.github.io/OpenFarm/api/guides.json</code></pre>
+<pre><code>curl -sL https://karimogit.github.io/OpenFarms/api/guides.json</code></pre>
 
 <h3><code>GET /api/tools.json</code></h3>
 <p>All tools, with category, image licence, sources, and the crops or guides that list them.</p>
-<pre><code>curl -sL https://karimogit.github.io/OpenFarm/api/tools.json</code></pre>
+<pre><code>curl -sL https://karimogit.github.io/OpenFarms/api/tools.json</code></pre>
 
 <h3><code>GET /crops/&lt;crop&gt;/&lt;region&gt;.json</code></h3>
 <p>One growing guide (calendar, spacing, confidence, sources). Example: <a href="{{ '/crops/tomato/temperate-oceanic.json' | url }}"><code>/crops/tomato/temperate-oceanic.json</code></a>. Variety-specific guides use <code>/crops/&lt;crop&gt;/&lt;variety&gt;/&lt;region&gt;.json</code>.</p>

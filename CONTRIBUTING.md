@@ -1,6 +1,6 @@
-# Contributing to OpenFarm
+# Contributing to OpenFarms
 
-Thanks for helping! OpenFarm is **content-first**: every guide is a plain text file on GitHub,
+Thanks for helping! OpenFarms is **content-first**: every guide is a plain text file on GitHub,
 and the most valuable contribution is a good, sourced growing guide for a crop in *your*
 climate region.
 
@@ -23,7 +23,7 @@ is explained in the README under "Data model rationale".
 ## Add a guide
 
 1. Find your climate region – pick your location on the
-   [site](https://karimogit.github.io/OpenFarm/) or see the [list of regions](content/regions/).
+   [site](https://karimogit.github.io/OpenFarms/) or see the [list of regions](content/regions/).
 2. Look in `content/guides/<crop>/`. If a guide for your region exists, improve it. Otherwise
    copy [`content/TEMPLATE.md`](content/TEMPLATE.md) to `content/guides/<crop>/<region>.md`.
    The "＋ Add a guide for your region" buttons on the site open GitHub with this file pre-filled.
@@ -101,7 +101,7 @@ The full policy, with licence links, is in [SOURCES.md](SOURCES.md). In short:
 
 ## License of contributions
 
-- Content (`content/`) is licensed **CC BY-SA 4.0** and attributed to "OpenFarm contributors".
+- Content (`content/`) is licensed **CC BY-SA 4.0** and attributed to "OpenFarms contributors".
   By contributing content you agree to release it under that license. Imported records marked
   `license: CC0-1.0` stay CC0.
 - Code (everything else) is **MIT**.
@@ -111,7 +111,7 @@ The full policy, with licence links, is in [SOURCES.md](SOURCES.md). In short:
 
 ```bash
 npm ci
-npm run dev             # http://localhost:8080/OpenFarm/
+npm run dev             # http://localhost:8080/OpenFarms/
 npm run build           # validate + Eleventy + Pagefind into _site/
 npm run import:rescue   # re-import the CC0 rescue dataset (skips curated files)
 npm run images          # refresh data/images.json from Wikimedia Commons

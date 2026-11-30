@@ -1,4 +1,4 @@
-# OpenFarm style guide
+# OpenFarms style guide
 
 Small, plain and fast: system fonts, one stylesheet (`site/assets/css/style.css`), no framework.
 

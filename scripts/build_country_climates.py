@@ -3,7 +3,7 @@
 
 Assigns each land cell of the Beck et al. (2018) 0.5° Köppen grid (CC BY 4.0) to a
 country using Natural Earth Admin 0 1:50m boundaries (public domain), then computes
-area-weighted shares (cos(latitude) weights) of OpenFarm climate regions.
+area-weighted shares (cos(latitude) weights) of OpenFarms climate regions.
 
 Countries too small to contain a 0.5° cell centre, or missing from the 50m
 boundaries, get a city-sample fallback from GeoNames cities15000 / country

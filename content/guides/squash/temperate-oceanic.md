@@ -37,7 +37,7 @@ sources:
     url: 'https://www.rhs.org.uk/vegetables/squash/grow-your-own'
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-12'
 soil:
   notes: Both are frost-tender and want rich soil.

@@ -1,6 +1,6 @@
 # Sources and licences
 
-OpenFarm content is [CC BY-SA 4.0](content/LICENSE) (attribute as “OpenFarm contributors”).
+OpenFarms content is [CC BY-SA 4.0](content/LICENSE) (attribute as “OpenFarms contributors”).
 Imported records that already carry `license: CC0-1.0` stay CC0. Site code is [MIT](LICENSE).
 
 Every factual claim on a crop, variety, guide, tool, companion or rotation record must name
@@ -93,6 +93,6 @@ The **Sources** list on a page is published references only, not git authors.
 
 ## Reusing the JSON API
 
-Static JSON is published with the site (see [API docs](https://karimogit.github.io/OpenFarm/api/)).
+Static JSON is published with the site (see [API docs](https://karimogit.github.io/OpenFarms/api/)).
 Reuse under CC BY-SA 4.0 (or CC0 where a record says so), with attribution to
-“OpenFarm contributors” and to any upstream licences named on the record.
+“OpenFarms contributors” and to any upstream licences named on the record.

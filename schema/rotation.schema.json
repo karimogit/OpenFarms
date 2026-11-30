@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/rotation.schema.json",
-  "title": "OpenFarm crop rotation groups and rules (content/rotation.yaml)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/rotation.schema.json",
+  "title": "OpenFarms crop rotation groups and rules (content/rotation.yaml)",
   "type": "object",
   "additionalProperties": false,
   "required": [

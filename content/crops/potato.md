@@ -34,7 +34,7 @@ sources:
   - rhs-potato-blight
   - openfarm-rescue
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 tools: [spade, hoe, broadfork, wheel-hoe, potato-fork, garden-fork, garden-line]
 ---

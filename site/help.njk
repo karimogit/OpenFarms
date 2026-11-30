@@ -2,7 +2,7 @@
 layout: base.njk
 title: Help
 permalink: /help/
-description: "How OpenFarm works: climate regions and Köppen codes, hardiness zones, the Unreviewed note on crop pages, your local profile and exports, reminders, the JSON API and contributing."
+description: "How OpenFarms works: climate regions and Köppen codes, hardiness zones, the Unreviewed note on crop pages, your local profile and exports, reminders, the JSON API and contributing."
 ---
 <article class="prose" data-pagefind-body>
 <h1>Help</h1>
@@ -20,7 +20,7 @@ description: "How OpenFarm works: climate regions and Köppen codes, hardiness z
 </ul></nav>
 
 <h2 id="koppen">Climate regions and Köppen codes</h2>
-<p>OpenFarm groups the world into {{ db.regions.length }} <a href="{{ '/regions/' | url }}">climate regions</a> built from the
+<p>OpenFarms groups the world into {{ db.regions.length }} <a href="{{ '/regions/' | url }}">climate regions</a> built from the
 <a href="https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification">Köppen–Geiger classification</a>. A Köppen code has two or three letters:
 the first is the main group (A tropical, B dry, C temperate, D continental, E polar), the second the rainfall pattern (f no dry season, s dry summer, w dry winter; for B: W desert, S steppe) and the third the summer heat (a hot, b warm, c cool, d very cold winter; for B: h hot, k cold).
 Your location is looked up on a 0.5° grid (about 50 km) of the Beck et al. (2018) map, so mountains and coasts can differ from the cell.
@@ -33,7 +33,7 @@ Every code on the site links to its region; hover it to see the full name.</p>
 <p>Each zone from 1a to 13b has its own page, with the temperature range and every crop in this catalogue whose <em>sourced</em> range includes that half-zone: see <a href="{{ '/zones/' | url }}">Hardiness zones</a>. Crops with no sourced range are not listed on any zone page. A range given as a whole zone covers both halves.</p>
 <p>A plant hardiness zone (USDA-style) describes how cold winters get: it is based on the <strong>average yearly extreme minimum temperature</strong>.
 Zone 1 starts at −51.1 °C (−60 °F); each zone is 10 °F (about 5.6 °C) wide and split into a colder <em>a</em> and a warmer <em>b</em> half (for example 8b = −9.4 to −6.7 °C).</p>
-<p><strong>Your zone</strong> is worked out in your browser: OpenFarm asks the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo historical weather API</a> (ERA5 reanalysis, about 25 km grid, CC BY 4.0) for the daily minimum temperatures of 1991–2020 at your location, takes the coldest night of each year and averages them.
+<p><strong>Your zone</strong> is worked out in your browser: OpenFarms asks the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo historical weather API</a> (ERA5 reanalysis, about 25 km grid, CC BY 4.0) for the daily minimum temperatures of 1991–2020 at your location, takes the coldest night of each year and averages them.
 The result is cached in this browser. Limits: a 25 km grid smooths out frost pockets, valleys and city heat, and reanalysis tends to be a little milder than station records in cold spots – treat the zone as a guide, not a guarantee.</p>
 <p><strong>Plant ranges</strong> (e.g. “zones 5–9”) come from cited sources – currently the <a href="https://plants.ces.ncsu.edu/">NC State Extension Gardener Plant Toolbox</a>. Crops without a sourced range show none; we never estimate one. When your zone is outside a plant's range, its page shows a warning.</p>
 
@@ -70,7 +70,7 @@ The result is cached in this browser. Limits: a 25 km grid smooths out frost poc
 <p>Crop cards show the plant photo and names (a coloured left edge marks the category on mixed lists). The Unreviewed note appears on the crop or variety page, not on the card. Open <em>Filters &amp; labels</em> above a list to show extra labels (number of guides and varieties, annual/perennial, hardiness zones, Köppen codes) or to show only crops with a guide, reviewed crops or perennials. Your choice is remembered in this browser.</p>
 
 <h2 id="sources">Sources &amp; licences</h2>
-<p>OpenFarm content is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, attributed to “OpenFarm contributors”.
+<p>OpenFarms content is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, attributed to “OpenFarms contributors”.
   Imported records that already say CC0 stay CC0. The site’s code is MIT.</p>
 <p><strong>Imported data</strong> (values copied or adapted into our files) may only come from a source whose own terms are public domain or CC0, CC BY, or CC BY-SA.
   NC, ND, all-rights-reserved, unclear terms, and copyleft code (GPL, AGPL) are not imported. Each source in
@@ -102,7 +102,7 @@ The result is cached in this browser. Limits: a 25 km grid smooths out frost poc
   <li><code>/crops/&lt;crop&gt;.json</code> (e.g. <a href="{{ '/crops/tomato.json' | url }}">tomato</a>), <code>/regions/&lt;region&gt;.json</code>, <code>/countries/&lt;iso2&gt;.json</code>, <code>/places/&lt;slug&gt;.json</code>, and <code>/zones/&lt;zone&gt;.json</code></li>
 </ul>
 <p>Guide URLs in the JSON are now <code>/crops/&lt;crop&gt;/&lt;region&gt;/</code> (old <code>/guides/…</code> HTML pages redirect).
-  Content is CC BY-SA 4.0 (imported records CC0); credit “OpenFarm contributors” and keep ShareAlike for adaptations.</p>
+  Content is CC BY-SA 4.0 (imported records CC0); credit “OpenFarms contributors” and keep ShareAlike for adaptations.</p>
 
 <h2 id="contribute">Contributing</h2>
 <p>Everything is plain Markdown in the <a href="{{ site.repo }}">GitHub repository</a>. Each page has one button at the bottom – <em>Edit this guide / crop / variety</em> – that opens the file on GitHub. Guides need real sources (extension services, national horticultural societies, FAO and similar). See <a href="{{ '/contribute/' | url }}">About &amp; contribute</a> and <a href="{{ site.repo }}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the details.</p>

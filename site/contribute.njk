@@ -4,14 +4,12 @@ title: About and contribute
 permalink: /contribute/
 ---
 <article data-pagefind-body>
-<h1>About OpenFarm</h1>
+<h1>About OpenFarms</h1>
 <p class="lead"><strong>{{ site.short }}</strong></p>
 <p>{{ site.tagline }}</p>
-<p>OpenFarm is built in the spirit of the original <a href="https://github.com/openfarmcc">OpenFarm</a> (openfarm.cc), the free and open
-  database of crowd-sourced growing guides started by Rory Aronson.</p>
 
 <h2>How it works</h2>
-<p>Pick a place and OpenFarm looks up its climate in your browser – no account, no tracking. Under the hood it uses the
+<p>Pick a place and OpenFarms looks up its climate in your browser – no account, no tracking. Under the hood it uses the
   Köppen-Geiger classification (Beck et al. 2018, 0.5° grid), which describes the <em>whole</em> climate – summer heat,
   dry seasons, season length – not just winter cold like USDA zones. The {{ koppen.classes.length - 1 }} Köppen classes are
   grouped into {{ db.regions.length }} <a href="{{ '/regions/' | url }}">climate regions</a>, so every place on Earth gets one.
@@ -56,11 +54,11 @@ permalink: /contribute/
   <li>A richer rotation and neighbours view, as those features land.</li>
   <li>Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0), and add native southern-hemisphere calendars.</li>
   <li>Translations, frost-date and day-length hints, and a climate-change view using later Köppen maps.</li>
-  <li><strong>Offline ZIM for Kiwix.</strong> For major tagged releases, a release-triggered GitHub Action will build an offline OpenFarm ZIM: relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, and graceful offline behaviour for location, calendar and profile. The action will run zimwriterfs and zimcheck, then attach the <code>.zim</code> to the GitHub release. A later step is to submit it to the Kiwix library.</li>
+  <li><strong>Offline ZIM for Kiwix.</strong> For major tagged releases, a release-triggered GitHub Action will build an offline OpenFarms ZIM: relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, and graceful offline behaviour for location, calendar and profile. The action will run zimwriterfs and zimcheck, then attach the <code>.zim</code> to the GitHub release. A later step is to submit it to the Kiwix library.</li>
 </ul>
 
 <h2 id="credits">Data and credits</h2>
-<p>OpenFarm stands on other open work. Required attributions:</p>
+<p>OpenFarms stands on other open work. Required attributions:</p>
 <ul>
   <li>Imported crop records: the <a href="https://github.com/thefullnacho/openfarm-crops-rescue">OpenFarm crops rescue</a> dataset (CC0) of original <a href="https://github.com/openfarmcc">OpenFarm.cc</a> community data</li>
   <li>Climate regions: Köppen-Geiger map by <a href="https://www.gloh2o.org/koppen/">Beck et al. (2018)</a>, CC BY 4.0</li>
