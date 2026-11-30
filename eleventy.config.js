@@ -148,12 +148,43 @@ export default function (eleventyConfig) {
     const value = `---\ncrop: ${crop}\nregion: ${region}\ntitle: \nkoppen: []\nhemisphere: north\nreference_location: \ncalendar:\n  harvest: []\nsun: full\nwater: moderate\nconfidence: medium\nuncertainty: \nsources:\n  - title: \n    url: https://\nlicense: CC-BY-SA-4.0\nauthors: []\nlast_reviewed: ${new Date().toISOString().slice(0, 10)}\n---\n\n## Summary\n\n`;
     return `${site.repo}/new/${site.branch}/content/guides/${crop}?filename=${region}.md&value=${encodeURIComponent(value)}`;
   });
+  if (process.env.ZIM_BUILD === "1") {
+    const outDir = "_site_zim";
+    const flavor = process.env.ZIM_FLAVOR || "nopic";
+    eleventyConfig.addTransform("zim-relative-urls", function (html) {
+      const out = this.page.outputPath || "";
+      if (!out.endsWith(".html")) return html;
+      const rel = out.replace(new RegExp(`^.*?${outDir}/`), "");
+      const depth = rel.split("/").length - 1;
+      const prefix = depth ? "../".repeat(depth) : "";
+      const toRel = (p) => {
+        const clean = p.replace(/^\/+/, "");
+        const [pathPart, hash = ""] = clean.split("#");
+        const [basePart, query = ""] = pathPart.split("?");
+        let target = basePart;
+        if (target === "" || target.endsWith("/")) target += "index.html";
+        return `${prefix}${target}${query ? "?" + query : ""}${hash ? "#" + hash : ""}`;
+      };
+      let res = html
+        .replace(/<link\s+rel="manifest"[^>]*>\s*/gi, "")
+        .replace(/(href|src)="(\/(?!\/)[^"]*)"/g, (_, attr, p) => `${attr}="${toRel(p)}"`)
+        .replace(/window\.OPENFARM_BASE\s*=\s*"\/";/, `window.OPENFARM_BASE = new URL("${prefix || "./"}", document.baseURI).pathname;`);
+      if (flavor === "nopic") {
+        res = res
+          .replace(/<figure class="photo">[\s\S]*?<\/figure>/g, "")
+          .replace(/<span class="thumb"><img[^>]*src="https:\/\/upload\.wikimedia\.org\/[^"]*"[^>]*><\/span>/g, `<span class="thumb none">🌱</span>`)
+          .replace(/<img[^>]*src="https:\/\/upload\.wikimedia\.org\/[^"]*"[^>]*>/g, "");
+      }
+      return res;
+    });
+  }
   eleventyConfig.addWatchTarget("content/");
   eleventyConfig.addWatchTarget("data/");
+  const isZim = process.env.ZIM_BUILD === "1";
   return {
     // GitHub Pages project site lives under /OpenFarms/. Override with PATH_PREFIX=/ for a custom domain (e.g. openfarm.cc).
-    pathPrefix: process.env.PATH_PREFIX || "/OpenFarms/",
-    dir: { input: "site", includes: "_includes", data: "_data", output: "_site" },
+    pathPrefix: isZim ? "/" : (process.env.PATH_PREFIX || "/OpenFarms/"),
+    dir: { input: "site", includes: "_includes", data: "_data", output: isZim ? "_site_zim" : "_site" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
   };
