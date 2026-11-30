@@ -57,6 +57,8 @@ watering_note: Water during active spring leaf growth; stop watering as tops yel
 tools:
   - trowel
   - harvest-knife
+problems:
+  - downy-mildew
 ---
 ## Summary
 

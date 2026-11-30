@@ -43,6 +43,16 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 10
+    - 15
+  between_rows_cm:
+    - 45
+    - 60
+problems:
+  - aphids
+  - slugs
 ---
 ## Timing
 

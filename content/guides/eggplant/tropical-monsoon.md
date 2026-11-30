@@ -60,6 +60,7 @@ soil:
 watering_note: Water deeply and regularly once established to support steady fruit set.
 problems:
   - blossom-end-rot
+  - damping-off
 tools:
   - trowel
   - harvest-knife

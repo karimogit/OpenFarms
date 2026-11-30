@@ -41,11 +41,21 @@ soil:
   notes: 'Fertile, free-draining, slightly acidic soil; set crowns level with the soil surface.'
 watering_note: Water steadily at the base during flowering and fruiting; mulch under fruit with straw.
 problems:
+  - aphids
   - grey-mould
+  - powdery-mildew
+  - slugs
   - vine-weevil
 tools:
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 30
+    - 40
+  between_rows_cm:
+    - 60
+    - 75
 ---
 ## Summary
 

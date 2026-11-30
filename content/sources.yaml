@@ -418,4 +418,61 @@ ucanr-contra-costa-interior:
   license: all-rights-reserved
   use: citation
   note: "Interior Contra Costa County, California (Csa Mediterranean climate). Checked 30 November 2026."
+rhs-powdery-mildews:
+  title: "Powdery mildews: symptoms & control"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/disease/powdery-mildews
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-downy-mildews:
+  title: "Downy mildews: symptoms, causes & control"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/disease/downy-mildews
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-damping-off:
+  title: "Damping off: causes, symptoms & control"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/disease/damping-off
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-aphids:
+  title: "Aphids"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/aphids
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-slugs:
+  title: "Slugs"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/slugs
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-carrot-fly:
+  title: "Carrot fly"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/carrot-fly
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+rhs-cabbage-caterpillars:
+  title: "Cabbage caterpillars: how to protect brassicas"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/cabbage-caterpillars
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 30 November 2026."
+nsw-dpi-central-west:
+  title: "Vegetable growing in the Central West (Primefact 56)"
+  publisher: NSW Department of Primary Industries
+  url: https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0008/45926/Vegetable_growing_in_the_Central_West_-_Primefact_56-final.pdf
+  license: all-rights-reserved
+  use: citation
+  note: "Southern hemisphere vegetable growing seasons for Central West New South Wales (Cfb/Cfa), Australia. Checked 30 November 2026."
+
 

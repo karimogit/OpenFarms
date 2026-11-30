@@ -50,6 +50,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Light, warm, very well-drained soil; French tarragon is propagated by division.'
+watering_note: Water moderately in summer; keep dry in winter.
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 60
+  - 80
 ---
 ## Summary
 

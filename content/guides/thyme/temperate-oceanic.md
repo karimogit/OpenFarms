@@ -52,6 +52,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Gritty, free-draining, modestly fertile soil in full sun.'
+watering_note: Drought-tolerant once established; avoid wet winter soil.
+sowing_depth_cm:
+  - 0.2
+  - 0.3
+days_to_maturity:
+  - 70
+  - 90
 ---
 ## Summary
 

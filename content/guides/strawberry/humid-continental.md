@@ -32,7 +32,11 @@ varieties:
   - honeoye
   - seascape
 problems:
+  - aphids
   - grey-mould
+  - powdery-mildew
+  - slugs
+  - vine-weevil
 confidence: medium
 uncertainty: >-
   Calendar from University of Minnesota guidance (USDA zones 3–4). Scandinavian locations in the same climate

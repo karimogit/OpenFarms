@@ -48,6 +48,7 @@ soil:
   notes: 'Fertile, moisture-retentive soil.'
 watering_note: Keep soil evenly moist so swollen stems stay tender and do not turn woody.
 problems:
+  - cabbage-caterpillars
   - club-root
 tools:
   - trowel

@@ -48,6 +48,15 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+watering_note: Never let roots dry out; steady watering is essential for large swollen roots.
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 100
+  - 120
+problems:
+  - carrot-fly
 ---
 ## Summary
 

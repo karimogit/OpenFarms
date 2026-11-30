@@ -49,6 +49,15 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 90
+    - 120
+  between_rows_cm:
+    - 180
+    - 240
+problems:
+  - powdery-mildew
 ---
 ## Summary
 

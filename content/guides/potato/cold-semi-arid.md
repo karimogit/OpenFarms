@@ -28,7 +28,9 @@ spacing:
 sun: full
 water: moderate
 problems:
+  - aphids
   - late-blight
+  - slugs
 confidence: medium
 uncertainty: >-
   Based on Colorado guidance with an average last frost around 15 May on the Front Range. Cold deserts (BWk)

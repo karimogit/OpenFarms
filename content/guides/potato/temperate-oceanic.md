@@ -31,7 +31,9 @@ spacing:
 sun: full
 water: moderate
 problems:
+  - aphids
   - late-blight
+  - slugs
 confidence: medium
 uncertainty: >-
   Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to

@@ -62,6 +62,12 @@ spacing:
   in_row_cm:
     - 30
     - 30
+problems:
+  - aphids
+  - damping-off
+  - downy-mildew
+  - powdery-mildew
+  - slugs
 ---
 ## Summary
 

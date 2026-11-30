@@ -52,6 +52,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Light, free-draining, alkaline-to-neutral soil in full sun.'
+watering_note: Water lightly while establishing; avoid soggy soil.
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 75
+  - 90
 ---
 ## Summary
 

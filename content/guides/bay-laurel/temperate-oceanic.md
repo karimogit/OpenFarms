@@ -42,6 +42,20 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Well-drained, moderately fertile soil in a sheltered sunny position.'
+watering_note: Water regularly while establishing and in containers; drought-tolerant once established.
+spacing:
+  in_row_cm:
+    - 150
+    - 250
+  between_rows_cm:
+    - 200
+    - 300
 ---
 ## Summary
 
@@ -56,3 +70,9 @@ Plant in March–May.
 The harvest row is marked in every month.
 
 Plant in spring. Leaves can be picked in any month once the shrub is established. A hard winter can cut growth back; established plants in a mild site usually recover.
+
+## Soil & care
+
+- **Spacing:** 150–250 cm in the row; 200–300 cm between rows.
+- **Soil:** Well-drained, moderately fertile soil in a sheltered sunny position. Preferred pH 6–7.5.
+- **Watering:** Water regularly while establishing and in containers; drought-tolerant once established.

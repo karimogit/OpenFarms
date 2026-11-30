@@ -28,7 +28,9 @@ spacing:
 sun: full
 water: moderate
 problems:
+  - aphids
   - late-blight
+  - slugs
 confidence: high
 sources:
   - title: Integrerat växtskydd – Potatis

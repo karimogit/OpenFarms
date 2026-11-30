@@ -73,7 +73,12 @@ sowing_depth_cm:
   - 1.5
 watering_note: Water evenly to prevent heads from splitting after dry spells.
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - damping-off
+  - downy-mildew
+  - slugs
 tools:
   - seed-trays
   - garden-line

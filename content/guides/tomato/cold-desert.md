@@ -48,12 +48,21 @@ days_to_maturity:
   - 65
   - 85
 problems:
+  - aphids
   - blossom-end-rot
+  - damping-off
   - late-blight
 tools:
   - seed-trays
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 45
+    - 60
+  between_rows_cm:
+    - 90
+    - 120
 ---
 ## Summary
 

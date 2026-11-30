@@ -63,6 +63,9 @@ spacing:
   in_row_cm:
     - 20
     - 20
+problems:
+  - cabbage-caterpillars
+  - slugs
 ---
 ## Summary
 

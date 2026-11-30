@@ -52,6 +52,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Well-drained, moderately fertile soil in sun or light shade.'
+watering_note: Water during dry summer spells to keep foliage lush.
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 65
+  - 80
 ---
 ## Summary
 

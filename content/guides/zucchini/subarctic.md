@@ -53,6 +53,10 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - powdery-mildew
+  - slugs
 ---
 ## Timing
 

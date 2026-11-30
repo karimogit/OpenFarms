@@ -53,6 +53,9 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+problems:
+  - aphids
+  - damping-off
 ---
 ## Timing
 

@@ -58,6 +58,10 @@ spacing:
   in_row_cm:
     - 20
     - 20
+problems:
+  - aphids
+  - downy-mildew
+  - slugs
 ---
 ## Summary
 

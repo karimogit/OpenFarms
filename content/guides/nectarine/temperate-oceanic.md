@@ -43,6 +43,13 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, free-draining soil in a warm, sunny, frost-free site.'
+watering_note: Water evenly while fruit is swelling; mulch to conserve moisture.
 ---
 ## Summary
 

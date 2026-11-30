@@ -47,12 +47,21 @@ soil:
   notes: 'Deep, fertile, well-drained soil enriched with compost.'
 watering_note: Water deeply and consistently at the base to reduce blossom-end rot and fruit cracking.
 problems:
+  - aphids
   - blossom-end-rot
+  - damping-off
   - late-blight
 tools:
   - seed-trays
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 45
+    - 60
+  between_rows_cm:
+    - 90
+    - 120
 ---
 ## Summary
 

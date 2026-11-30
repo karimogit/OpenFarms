@@ -28,7 +28,10 @@ days_to_maturity:
 sun: full
 water: high
 problems:
+  - aphids
   - blossom-end-rot
+  - damping-off
+  - late-blight
 confidence: medium
 uncertainty: >-
   Transplant windows follow the University of Arizona Maricopa County calendar (15 Feb–15 Mar and 15 Jul–1
@@ -55,6 +58,13 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 45
+    - 60
+  between_rows_cm:
+    - 90
+    - 120
 ---
 ## Summary
 

@@ -49,6 +49,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, rich, moisture-retentive soil.'
+watering_note: Keep soil evenly moist in dry summers.
+sowing_depth_cm:
+  - 0.5
+  - 1
+days_to_maturity:
+  - 80
+  - 100
 ---
 ## Summary
 

@@ -63,6 +63,7 @@ days_to_maturity:
   - 45
   - 65
 problems:
+  - cabbage-caterpillars
   - club-root
 tools:
   - garden-line

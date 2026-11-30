@@ -51,7 +51,9 @@ soil:
   notes: 'Loose, fertile, stone-free soil.'
 watering_note: Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
 problems:
+  - cabbage-caterpillars
   - club-root
+  - downy-mildew
 tools:
   - garden-line
   - dibber

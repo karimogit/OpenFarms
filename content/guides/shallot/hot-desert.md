@@ -50,6 +50,8 @@ watering_note: Water during dry spring spells; stop as foliage yellows.
 tools:
   - trowel
   - harvest-knife
+problems:
+  - downy-mildew
 ---
 ## Timing
 

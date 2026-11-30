@@ -63,6 +63,9 @@ spacing:
   in_row_cm:
     - 45
     - 45
+problems:
+  - damping-off
+  - slugs
 ---
 ## Summary
 

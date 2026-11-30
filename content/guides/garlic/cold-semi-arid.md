@@ -51,6 +51,8 @@ days_to_maturity:
 tools:
   - trowel
   - harvest-knife
+problems:
+  - downy-mildew
 ---
 ## Summary
 

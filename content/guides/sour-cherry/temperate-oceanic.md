@@ -35,6 +35,20 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, free-draining soil; tolerates cooler, shadier walls than sweet cherries.'
+watering_note: Water during dry summer spells while establishing and fruiting.
+spacing:
+  in_row_cm:
+    - 300
+    - 400
+  between_rows_cm:
+    - 350
+    - 450
 ---
 ## Summary
 
@@ -49,3 +63,9 @@ Plant in November–March.
 Harvest in June–August.
 
 Plant dormant trees from autumn to early spring. They also crop in partial shade, which is why a north-facing fan is a traditional spot for Morello. Harvest is early to mid summer. Net the tree if birds can reach it.
+
+## Soil & care
+
+- **Spacing:** 300–400 cm in the row; 350–450 cm between rows.
+- **Soil:** Fertile, free-draining soil; tolerates cooler, shadier walls than sweet cherries. Preferred pH 6–7.
+- **Watering:** Water during dry summer spells while establishing and fruiting.

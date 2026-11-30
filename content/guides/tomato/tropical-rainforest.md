@@ -59,7 +59,10 @@ spacing:
     - 61
     - 76
 problems:
+  - aphids
   - blossom-end-rot
+  - damping-off
+  - late-blight
 confidence: medium
 uncertainty: >-
   The University of Hawaiʻi CTAHR leaflet says tomatoes can be grown throughout the year in most places in

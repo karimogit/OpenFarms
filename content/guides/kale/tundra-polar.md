@@ -41,12 +41,23 @@ days_to_maturity:
   - 55
   - 75
 problems:
+  - aphids
+  - cabbage-caterpillars
   - club-root
+  - downy-mildew
+  - slugs
 tools:
   - seed-trays
   - garden-line
   - dibber
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 40
+    - 50
+  between_rows_cm:
+    - 50
+    - 60
 ---
 ## Summary
 

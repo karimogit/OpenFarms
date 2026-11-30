@@ -43,6 +43,15 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 6.8
+  notes: 'Fertile, moisture-retentive, well-drained soil.'
+watering_note: Water evenly during dry spells while fruit swells to prevent skins from splitting.
+problems:
+  - powdery-mildew
 ---
 ## Summary
 

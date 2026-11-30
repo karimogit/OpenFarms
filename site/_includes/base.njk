@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description or site.short }}">
+  <meta name="theme-color" content="#2f6b3a">
+  <link rel="manifest" href="{{ '/manifest.webmanifest' | url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
   {% if jsonUrl %}<link rel="alternate" type="application/json" href="{{ jsonUrl | url }}">{% endif %}
@@ -81,7 +83,8 @@
   <div id="save-status" class="save-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
   <footer class="foot">
     <p><a href="{{ '/contribute/' | url }}">About</a> · <a href="{{ '/help/' | url }}">Help</a> · <a href="{{ '/countries/' | url }}">Countries</a> · <a href="{{ '/places/' | url }}">Places</a> · <a href="{{ '/zones/' | url }}">Zones</a> · <a href="{{ '/crops/' | url }}#seed-sources">Seed sources</a> · <a href="{{ site.repo }}">GitHub</a>
-      · © {{ site.attribution }} · <a href="{{ site.repo }}/blob/main/LICENSE">MIT</a> · content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      · © {{ site.attribution }} · <a href="{{ site.repo }}/blob/main/LICENSE">MIT</a> · content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      · <button type="button" class="link-btn unit-toggle" data-unit-toggle title="Switch between metric (°C, cm) and imperial (°F, in)">Units: °C / cm</button></p>
   </footer>
   <script id="of-koppen" type="application/json">{{ koppen | json | safe }}</script>
   <script>window.OPENFARM_BASE = "{{ '/' | url }}"; window.OPENFARM_REPO = "{{ site.repo }}";</script>

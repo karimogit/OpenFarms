@@ -60,6 +60,16 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil.'
+watering_note: Water evenly during dry spells to reduce bitterness.
+days_to_maturity:
+  - 65
+  - 90
 ---
 ## Summary
 

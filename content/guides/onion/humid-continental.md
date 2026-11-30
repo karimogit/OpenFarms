@@ -54,6 +54,9 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Timing
 

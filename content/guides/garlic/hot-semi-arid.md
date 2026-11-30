@@ -49,6 +49,15 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 10
+    - 15
+  between_rows_cm:
+    - 25
+    - 30
+problems:
+  - downy-mildew
 ---
 ## Summary
 

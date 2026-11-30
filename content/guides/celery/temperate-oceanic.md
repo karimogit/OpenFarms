@@ -56,6 +56,10 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+problems:
+  - carrot-fly
+  - damping-off
+  - slugs
 ---
 ## Summary
 

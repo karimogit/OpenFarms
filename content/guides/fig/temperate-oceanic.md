@@ -32,6 +32,20 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Well-drained soil in a warm, sunny spot; restricting roots improves fruiting in cool climates.'
+watering_note: 'Water regularly in summer, especially for container-grown trees; ease off as fruit ripens.'
+spacing:
+  in_row_cm:
+    - 300
+    - 400
+  between_rows_cm:
+    - 350
+    - 450
 ---
 ## Summary
 

@@ -57,6 +57,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil.'
+watering_note: 'Keep moisture steady for crisp, less bitter heads.'
+sowing_depth_cm:
+  - 0.5
+  - 1
+days_to_maturity:
+  - 65
+  - 85
 ---
 ## Summary
 

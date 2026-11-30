@@ -54,6 +54,13 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+watering_note: Water while establishing; very drought-tolerant once mature.
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+days_to_maturity:
+  - 90
+  - 120
 ---
 ## Summary
 

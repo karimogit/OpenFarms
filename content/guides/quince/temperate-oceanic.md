@@ -44,6 +44,7 @@ soil:
 tools:
   - trowel
   - harvest-knife
+watering_note: Keep soil evenly moist in dry summers so fruit does not drop early.
 ---
 ## Summary
 

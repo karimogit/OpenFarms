@@ -46,6 +46,13 @@ tools:
   - garden-line
   - dibber
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 15
+    - 20
+  between_rows_cm:
+    - 60
+    - 75
 ---
 ## Timing
 

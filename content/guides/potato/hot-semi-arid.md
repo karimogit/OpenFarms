@@ -43,10 +43,19 @@ days_to_maturity:
   - 75
   - 110
 problems:
+  - aphids
   - late-blight
+  - slugs
 tools:
   - trowel
   - garden-fork
+spacing:
+  in_row_cm:
+    - 30
+    - 40
+  between_rows_cm:
+    - 60
+    - 75
 ---
 ## Summary
 

@@ -30,7 +30,10 @@ water: moderate
 varieties:
   - honeoye
 problems:
+  - aphids
   - grey-mould
+  - powdery-mildew
+  - slugs
   - vine-weevil
 confidence: medium
 uncertainty: >-

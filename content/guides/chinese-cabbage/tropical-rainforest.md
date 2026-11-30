@@ -55,6 +55,16 @@ watering_note: Maintain even moisture to encourage tight heads and prevent bolti
 tools:
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 30
+    - 35
+  between_rows_cm:
+    - 45
+    - 60
+problems:
+  - cabbage-caterpillars
+  - slugs
 ---
 ## Summary
 

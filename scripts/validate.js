@@ -133,7 +133,8 @@ for (const g of guides) {
   if (!check(V.guide, g.data, g.file)) continue;
   const d = g.data;
   if (d.crop !== g.folder) fail(g.file, `crop "${d.crop}" must match folder "${g.folder}"`);
-  if (d.region !== g.slug) fail(g.file, `region "${d.region}" must match file name "${g.slug}"`);
+  const validSlug = g.slug === d.region || (d.hemisphere === "south" && g.slug === `${d.region}-south`);
+  if (!validSlug) fail(g.file, `region "${d.region}" must match file name "${g.slug}" (or "${d.region}-south" for hemisphere: south)`);
   const varietySlug = g.variety || d.variety || null;
   if (g.variety && d.variety && d.variety !== g.variety) fail(g.file, `variety "${d.variety}" must match folder "${g.variety}"`);
   if (g.variety && !d.variety) fail(g.file, `variety-specific guide is missing variety: ${g.variety} in frontmatter`);

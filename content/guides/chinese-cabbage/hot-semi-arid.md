@@ -61,6 +61,16 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+spacing:
+  in_row_cm:
+    - 30
+    - 35
+  between_rows_cm:
+    - 45
+    - 60
+problems:
+  - cabbage-caterpillars
+  - slugs
 ---
 ## Summary
 

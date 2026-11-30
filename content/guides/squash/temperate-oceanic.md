@@ -53,6 +53,8 @@ tools:
   - seed-trays
   - trowel
   - harvest-knife
+problems:
+  - powdery-mildew
 ---
 ## Summary
 

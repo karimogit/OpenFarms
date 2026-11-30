@@ -44,6 +44,13 @@ spacing:
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil enriched with organic matter.'
+watering_note: Water deeply during flowering and berry swelling; mulch annually.
 ---
 ## Summary
 

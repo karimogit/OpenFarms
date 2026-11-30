@@ -38,6 +38,13 @@ last_reviewed: '2026-11-12'
 tools:
   - trowel
   - harvest-knife
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil enriched with compost.'
+watering_note: Water evenly during dry spells while fruit swells.
 ---
 ## Summary
 

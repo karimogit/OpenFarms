@@ -53,6 +53,9 @@ watering_note: Water consistently to avoid blossom-end rot and flower drop.
 tools:
   - trowel
   - harvest-knife
+problems:
+  - aphids
+  - damping-off
 ---
 ## Timing
 

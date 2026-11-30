@@ -55,6 +55,9 @@ spacing:
   in_row_cm:
     - 50
     - 50
+problems:
+  - aphids
+  - damping-off
 ---
 ## Summary
 

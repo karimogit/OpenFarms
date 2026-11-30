@@ -54,6 +54,19 @@ tools:
   - dibber
   - trowel
   - harvest-knife
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, rich, moisture-retentive soil with sturdy 2 m canes or trellis.'
+watering_note: Water heavily once flower buds appear and throughout pod set.
+days_to_maturity:
+  - 65
+  - 80
+problems:
+  - aphids
+  - slugs
 ---
 ## Summary
 

@@ -56,6 +56,9 @@ spacing:
   in_row_cm:
     - 30
     - 30
+problems:
+  - damping-off
+  - downy-mildew
 ---
 ## Summary
 
