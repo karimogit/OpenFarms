@@ -27,7 +27,8 @@ sun: full-partial
 water: high
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Blueberry: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -40,6 +41,9 @@ soil:
   ericaceous: true
   drainage: moisture-retentive
   notes: 'In alkaline ground, grow them in a large pot of ericaceous compost rather than the open bed.'
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -54,3 +58,8 @@ Plant in October–March. In the row, allow 100–200 cm.
 Harvest in July–September.
 
 They fruit best in sun and still give a reasonable crop in partial shade, if the compost stays moist. Space bushes about 1–2 m apart, depending on the variety. Net the fruit as it colours, or birds will take it. Plant while dormant.
+
+## Soil & care
+
+- **Spacing:** 100–200 cm in the row.
+- **Soil:** In alkaline ground, grow them in a large pot of ericaceous compost rather than the open bed.

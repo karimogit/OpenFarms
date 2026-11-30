@@ -56,6 +56,16 @@ sowing_depth_cm:
   - 1.3
 soil:
   drainage: free-draining
+watering_note: Water regularly while bulbs swell; stop watering once tops fall over.
+days_to_maturity:
+  - 95
+  - 120
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

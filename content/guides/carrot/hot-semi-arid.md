@@ -41,6 +41,23 @@ spacing:
   in_row_cm:
     - 5
     - 5
+sowing_depth_cm:
+  - 0.5
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, loose, stone-free soil without fresh manure to prevent forked roots.'
+watering_note: 'Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.'
+days_to_maturity:
+  - 65
+  - 80
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Summary
 
@@ -53,3 +70,11 @@ the following year; the chart does not mark a separate autumn harvest.
 
 - Sow seeds: January–April; September–December.
 - Harvest: May only, as marked on the January 2025 chart.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1.5 cm.
+- **Spacing:** 5 cm in the row; 20 cm between rows.
+- **Soil:** Deep, loose, stone-free soil without fresh manure to prevent forked roots. Preferred pH 6–6.8.
+- **Watering:** Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.
+- **Days to maturity:** roughly 65–80 days from sowing or transplanting.

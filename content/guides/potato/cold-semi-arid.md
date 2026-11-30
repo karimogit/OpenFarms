@@ -48,6 +48,9 @@ sowing_depth_cm:
 soil:
   drainage: free-draining
 watering_note: Keep moisture steady.
+tools:
+  - trowel
+  - garden-fork
 ---
 ## Summary
 

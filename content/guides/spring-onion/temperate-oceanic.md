@@ -40,7 +40,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Spring Onion: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -52,6 +53,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep evenly moist for mild, crisp stems.'
+days_to_maturity:
+  - 55
+  - 70
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -66,3 +82,11 @@ Sow outdoors in March–September. Plant in March–May. In the row, allow 2–3
 Harvest in March–October.
 
 Sow about 1 cm deep in rows 20 cm apart and thin to about 2.5 cm. Closer than that encourages mildew. The harvest runs from spring into autumn if you keep sowing.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 2–3 cm in the row; 20 cm between rows.
+- **Soil:** Loose, fertile, well-drained soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for mild, crisp stems.
+- **Days to maturity:** roughly 55–70 days from sowing or transplanting.

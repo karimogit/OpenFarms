@@ -1,27 +1,47 @@
 ---
 crop: german-chamomile
 region: temperate-oceanic
-title: "German Chamomile in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: German Chamomile in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  sow_direct: [3, 4, 5]
-  plant: [5, 6]
-  harvest: [7, 8, 9]
+  sow_direct:
+    - 3
+    - 4
+    - 5
+  plant:
+    - 5
+    - 6
+  harvest:
+    - 7
+    - 8
+    - 9
 spacing:
-  in_row_cm: [15, 15]
+  in_row_cm:
+    - 15
+    - 15
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "German Chamomile: grow your own"
+  - title: 'German Chamomile: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/herbs/chamomile/grow-your-own"
+    url: 'https://www.rhs.org.uk/herbs/chamomile/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -36,3 +56,7 @@ Sow outdoors in March–May. Plant in May–June. In the row, allow 15 cm.
 Harvest in July–September.
 
 Thin seedlings to about 15 cm. Pick flower heads in summer, while they are open, if you want them for tea.
+
+## Soil & care
+
+- **Spacing:** 15 cm in the row.

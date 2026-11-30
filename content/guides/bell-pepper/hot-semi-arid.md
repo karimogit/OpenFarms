@@ -44,6 +44,13 @@ spacing:
   in_row_cm:
     - 45
     - 45
+problems:
+  - blossom-end-rot
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

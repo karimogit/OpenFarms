@@ -48,6 +48,20 @@ spacing:
   in_row_cm:
     - 20
     - 20
+sowing_depth_cm:
+  - 1.5
+  - 2.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water regularly in warm weather for continuous tender stems.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -56,3 +70,11 @@ UF/IFAS lists outdoor planting of **swiss chard** in **South Florida** from **Se
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1.5–2.5 cm.
+- **Spacing:** 20 cm in the row; 30 cm between rows.
+- **Soil:** Fertile, moisture-retentive soil enriched with compost. Preferred pH 6–7.
+- **Watering:** Water regularly in warm weather for continuous tender stems.
+- **Days to maturity:** roughly 45–60 days from sowing or transplanting.

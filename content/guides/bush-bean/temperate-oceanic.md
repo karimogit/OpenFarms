@@ -2,31 +2,68 @@
 crop: bush-bean
 region: temperate-oceanic
 title: Bush bean in temperate oceanic climates
-koppen: [Cfb, Cfc]
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
 reference_location: Netherlands / UK lowlands
 calendar:
-  sow_indoors: [4, 5]
-  sow_direct: [5, 6, 7]
-  plant: [5, 6]
-  harvest: [7, 8, 9, 10]
-days_to_maturity: [50, 70]
+  sow_indoors:
+    - 4
+    - 5
+  sow_direct:
+    - 5
+    - 6
+    - 7
+  plant:
+    - 5
+    - 6
+  harvest:
+    - 7
+    - 8
+    - 9
+    - 10
+days_to_maturity:
+  - 50
+  - 70
 spacing:
-  in_row_cm: [15, 15]
-  between_rows_cm: [45, 45]
+  in_row_cm:
+    - 15
+    - 15
+  between_rows_cm:
+    - 45
+    - 45
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to high."
+uncertainty: >-
+  Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to
+  high.
 sources:
-  - title: "French beans: grow your own"
+  - title: 'French beans: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: https://www.rhs.org.uk/vegetables/french-beans/grow-your-own
+    url: 'https://www.rhs.org.uk/vegetables/french-beans/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Warm, well-drained soil; avoid heavy, cold wet clay at sowing.'
+watering_note: Keep moisture steady from flowering through pod fill; water at the base.
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Frost-tender and fast. Dwarf (bush) types need no tall supports and suit small

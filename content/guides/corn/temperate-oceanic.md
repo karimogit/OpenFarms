@@ -32,7 +32,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Corn: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -44,6 +45,22 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2.5
   - 2.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Rich, warm, well-drained soil; plant in blocks of at least 4 rows for wind pollination.'
+watering_note: Water deeply during tasselling and ear fill.
+days_to_maturity:
+  - 70
+  - 95
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

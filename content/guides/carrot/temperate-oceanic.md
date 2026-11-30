@@ -53,6 +53,11 @@ sowing_depth_cm:
   - 1
 soil:
   drainage: free-draining
+watering_note: 'Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.'
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Summary
 

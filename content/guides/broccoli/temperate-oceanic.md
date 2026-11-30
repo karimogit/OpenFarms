@@ -40,7 +40,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Broccoli: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -52,6 +53,24 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2
   - 2
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Firm, fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water evenly as heads develop; drought stress triggers buttoning and bolting.
+days_to_maturity:
+  - 60
+  - 85
+problems:
+  - club-root
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

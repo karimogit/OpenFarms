@@ -47,6 +47,20 @@ spacing:
   in_row_cm:
     - 60
     - 60
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: Well-drained soil in full sun; deep taproots tolerate modest fertility.
+watering_note: Water regularly while establishing and during head formation.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -55,3 +69,11 @@ University of Arizona's Maricopa County calendar lists **Sunflower** for: seed 1
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–4 cm.
+- **Spacing:** 60 cm in the row; 30 cm between rows.
+- **Soil:** Well-drained soil in full sun; deep taproots tolerate modest fertility. Preferred pH 6–7.5.
+- **Watering:** Water regularly while establishing and during head formation.
+- **Days to maturity:** roughly 90–110 days from sowing or transplanting.

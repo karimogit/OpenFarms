@@ -34,7 +34,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Green Bean: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -46,6 +47,22 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 5
   - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Warm, well-drained soil with compost; provide poles or trellis before sowing.'
+watering_note: Water evenly from flowering through harvest.
+days_to_maturity:
+  - 55
+  - 70
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

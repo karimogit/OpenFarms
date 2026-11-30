@@ -38,6 +38,23 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 0.3
+  - 0.6
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil with compost.'
+watering_note: Keep soil consistently damp; dry spells cause bitterness and rapid bolting.
+days_to_maturity:
+  - 45
+  - 65
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Summary
 

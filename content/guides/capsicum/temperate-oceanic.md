@@ -1,27 +1,61 @@
 ---
 crop: capsicum
 region: temperate-oceanic
-title: "Capsicum in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: Capsicum in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  sow_indoors: [2, 3, 4]
-  plant: [4, 5, 6]
-  harvest: [7, 8, 9, 10]
+  sow_indoors:
+    - 2
+    - 3
+    - 4
+  plant:
+    - 4
+    - 5
+    - 6
+  harvest:
+    - 7
+    - 8
+    - 9
+    - 10
 spacing:
-  in_row_cm: [38, 45]
+  in_row_cm:
+    - 38
+    - 45
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "Capsicum: grow your own"
+  - title: 'Capsicum: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/vegetables/peppers/grow-your-own"
+    url: 'https://www.rhs.org.uk/vegetables/peppers/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Warm, fertile, well-drained soil with compost.'
+watering_note: Water consistently to avoid blossom-end rot and flower drop.
+days_to_maturity:
+  - 65
+  - 85
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

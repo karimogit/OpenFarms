@@ -15,7 +15,7 @@ calendar:
     - 9
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -35,6 +35,23 @@ spacing:
   in_row_cm:
     - 20
     - 20
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, stone-free, well-drained soil; always use fresh seed.'
+watering_note: Keep seedbed damp during slow germination (2–4 weeks) and water evenly in dry spells.
+days_to_maturity:
+  - 100
+  - 130
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 

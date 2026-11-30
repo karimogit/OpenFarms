@@ -53,6 +53,20 @@ spacing:
   in_row_cm:
     - 10
     - 10
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep shallow roots evenly moist for mild, tender stems.'
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -61,3 +75,11 @@ University of Arizona's Maricopa County calendar lists **Onions, Green** for: se
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 10 cm in the row; 8 cm between rows.
+- **Soil:** Loose, fertile, well-drained soil. Preferred pH 6–7.
+- **Watering:** Keep shallow roots evenly moist for mild, tender stems.
+- **Days to maturity:** roughly 90–100 days from sowing or transplanting.

@@ -46,6 +46,24 @@ spacing:
   in_row_cm:
     - 150
     - 150
+sowing_depth_cm:
+  - 2
+  - 3
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Rich, warm, well-drained soil amended with compost.'
+watering_note: Water deeply at the base; pick fruits young to keep plants producing.
+days_to_maturity:
+  - 45
+  - 60
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -58,3 +76,11 @@ harvest for this row.
 
 - Sow or transplant: April through mid-August.
 - Harvest: September, October and early November.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2–3 cm.
+- **Spacing:** 150 cm in the row; 90 cm between rows.
+- **Soil:** Rich, warm, well-drained soil amended with compost. Preferred pH 6–7.
+- **Watering:** Water deeply at the base; pick fruits young to keep plants producing.
+- **Days to maturity:** roughly 45–60 days from sowing or transplanting.

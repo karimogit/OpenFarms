@@ -38,7 +38,8 @@ sun: partial
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Chervil: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -50,6 +51,11 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -64,3 +70,8 @@ Sow outdoors in March–August. Plant in April–June. In the row, allow 15 cm. 
 Harvest in May–November.
 
 Sow about 1 cm deep, in rows 30 cm apart, and thin to 15 cm. Keep sowing so you have leaves after the first plants flower.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 15 cm in the row; 30 cm between rows.

@@ -38,7 +38,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Swiss Chard: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -50,6 +51,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2.5
   - 2.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water regularly in warm weather for continuous tender stems.
+days_to_maturity:
+  - 50
+  - 65
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

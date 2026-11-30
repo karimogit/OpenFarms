@@ -23,7 +23,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Kiwifruit: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -34,6 +35,9 @@ authors:
 last_reviewed: '2026-11-12'
 soil:
   ericaceous: true
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

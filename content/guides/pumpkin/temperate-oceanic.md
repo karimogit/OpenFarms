@@ -28,7 +28,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Pumpkin: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -39,6 +40,17 @@ authors:
 last_reviewed: '2026-11-12'
 soil:
   notes: 'Bush plants take less room than trailing ones, but both want rich soil and no frost.'
+sowing_depth_cm:
+  - 2.5
+  - 4
+watering_note: Water deeply at the base; avoid wetting foliage to limit powdery mildew.
+days_to_maturity:
+  - 90
+  - 120
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

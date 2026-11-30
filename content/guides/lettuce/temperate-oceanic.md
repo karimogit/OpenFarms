@@ -58,6 +58,19 @@ last_reviewed: '2026-11-11'
 sowing_depth_cm:
   - 1
   - 1
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil with compost.'
+watering_note: Keep soil consistently damp; dry spells cause bitterness and rapid bolting.
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

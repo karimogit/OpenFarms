@@ -44,6 +44,22 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep evenly moist for tender, mild roots.'
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 
@@ -52,3 +68,11 @@ UF/IFAS lists outdoor planting of **turnips** in **South Florida** from **Sept�
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 30 cm in the row; 10 cm between rows.
+- **Soil:** Loose, fertile, well-drained soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for tender, mild roots.
+- **Days to maturity:** roughly 40–60 days from sowing or transplanting.

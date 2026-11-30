@@ -2,38 +2,69 @@
 crop: tomato
 region: humid-continental
 title: Tomato in humid continental climates
-koppen: [Dfb, Dfc, Dfa]
+koppen:
+  - Dfb
+  - Dfc
+  - Dfa
 hemisphere: north
-reference_location: Southern and central Sweden; Minnesota, USA
+reference_location: 'Southern and central Sweden; Minnesota, USA'
 calendar:
-  sow_indoors: [4]
-  plant: [6]
-  harvest: [8, 9]
-days_to_maturity: [55, 80]
+  sow_indoors:
+    - 4
+  plant:
+    - 6
+  harvest:
+    - 8
+    - 9
+days_to_maturity:
+  - 55
+  - 80
 spacing:
-  in_row_cm: [45, 60]
-  between_rows_cm: [60, 90]
+  in_row_cm:
+    - 45
+    - 60
+  between_rows_cm:
+    - 60
+    - 90
 sun: full
 water: moderate
-problems: [late-blight]
+problems:
+  - late-blight
 confidence: medium
 uncertainty: >-
-  Calendar is adapted from University of Minnesota guidance (Dfa/Dfb) and general
-  practice in Sweden. Swedish summers are cooler and shorter than Minnesota's;
-  north of roughly 60°N (Dfc) outdoor tomatoes are unreliable and a greenhouse or
-  polytunnel is strongly recommended. Local frost dates matter more than the month.
+  Calendar is adapted from University of Minnesota guidance (Dfa/Dfb) and general practice in Sweden. Swedish
+  summers are cooler and shorter than Minnesota's; north of roughly 60°N (Dfc) outdoor tomatoes are unreliable
+  and a greenhouse or polytunnel is strongly recommended. Local frost dates matter more than the month.
 sources:
   - title: Growing tomatoes in home gardens
     publisher: University of Minnesota Extension
-    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes
+    url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes'
   - title: Planting the vegetable garden
     publisher: University of Minnesota Extension
-    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden
+    url: >-
+      https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+watering_note: Water deeply and consistently at the base to reduce blossom-end rot and fruit cracking.
+varieties:
+  - early-girl
+  - sungold
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 A short frost-free season is the main constraint. Long summer days help, but

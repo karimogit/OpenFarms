@@ -55,6 +55,19 @@ spacing:
   in_row_cm:
     - 100
     - 100
+sowing_depth_cm:
+  - 5
+  - 8
+soil:
+  drainage: free-draining
+  ph:
+    - 5.5
+    - 6.5
+  notes: 'Warm, loose, sandy, well-drained ridges; excess nitrogen favours vines over roots.'
+watering_note: 'Water slips well until established, then water moderately during dry spells.'
+tools:
+  - trowel
+  - garden-fork
 ---
 ## Timing
 
@@ -63,3 +76,11 @@ UF/IFAS lists outdoor planting of **potatoes, sweet** in **South Florida** from 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 5–8 cm.
+- **Spacing:** 100 cm in the row; 35 cm between rows.
+- **Soil:** Warm, loose, sandy, well-drained ridges; excess nitrogen favours vines over roots. Preferred pH 5.5–6.5.
+- **Watering:** Water slips well until established, then water moderately during dry spells.
+- **Days to maturity:** roughly 85–130 days from sowing or transplanting.

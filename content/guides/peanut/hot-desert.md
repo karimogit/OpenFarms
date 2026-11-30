@@ -38,6 +38,20 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 3
+  - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 5.8
+    - 6.5
+  notes: 'Loose, sandy, well-drained soil so pegs can penetrate easily.'
+watering_note: Keep soil evenly moist during flowering and pegging.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -46,3 +60,11 @@ University of Arizona's Maricopa County calendar lists **Peanuts** for: seed 15 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 3–5 cm.
+- **Spacing:** 30 cm in the row; 25 cm between rows.
+- **Soil:** Loose, sandy, well-drained soil so pegs can penetrate easily. Preferred pH 5.8–6.5.
+- **Watering:** Keep soil evenly moist during flowering and pegging.
+- **Days to maturity:** roughly 150 days from sowing or transplanting.

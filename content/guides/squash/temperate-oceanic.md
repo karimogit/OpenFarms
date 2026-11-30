@@ -30,7 +30,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Squash: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -41,6 +42,17 @@ authors:
 last_reviewed: '2026-11-12'
 soil:
   notes: Both are frost-tender and want rich soil.
+sowing_depth_cm:
+  - 2.5
+  - 4
+watering_note: Water deeply at the base during fruit set; reduce watering slightly as rinds cure.
+days_to_maturity:
+  - 85
+  - 115
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

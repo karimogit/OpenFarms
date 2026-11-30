@@ -47,6 +47,22 @@ spacing:
   in_row_cm:
     - 8
     - 8
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, stone-free soil.'
+watering_note: Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -57,3 +73,11 @@ In the Piedmont (inland) the chart gives spring Mar 15 to Jun 30 and autumn Aug 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 8 cm in the row; 10 cm between rows.
+- **Soil:** Loose, fertile, stone-free soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+- **Days to maturity:** roughly 25–30 days from sowing or transplanting.

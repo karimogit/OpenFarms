@@ -15,7 +15,7 @@ calendar:
     - 9
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -35,6 +35,25 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep evenly moist for tender, mild roots.'
+days_to_maturity:
+  - 45
+  - 65
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 

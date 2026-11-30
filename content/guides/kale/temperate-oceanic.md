@@ -2,31 +2,75 @@
 crop: kale
 region: temperate-oceanic
 title: Kale in temperate oceanic climates
-koppen: [Cfb, Cfc]
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
 reference_location: Netherlands / UK lowlands
 calendar:
-  sow_indoors: [3, 4]
-  sow_direct: [3, 4, 5, 6]
-  plant: [5, 6, 7]
-  harvest: [9, 10, 11, 12, 1, 2, 3]
-days_to_maturity: [55, 75]
+  sow_indoors:
+    - 3
+    - 4
+  sow_direct:
+    - 3
+    - 4
+    - 5
+    - 6
+  plant:
+    - 5
+    - 6
+    - 7
+  harvest:
+    - 9
+    - 10
+    - 11
+    - 12
+    - 1
+    - 2
+    - 3
+days_to_maturity:
+  - 55
+  - 75
 spacing:
-  in_row_cm: [30, 60]
-  between_rows_cm: [45, 60]
+  in_row_cm:
+    - 30
+    - 60
+  between_rows_cm:
+    - 45
+    - 60
 sun: full-partial
 water: moderate
 confidence: medium
-uncertainty: "Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to high."
+uncertainty: >-
+  Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to
+  high.
 sources:
-  - title: "Kale: grow your own"
+  - title: 'Kale: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: https://www.rhs.org.uk/vegetables/kale/grow-your-own
+    url: 'https://www.rhs.org.uk/vegetables/kale/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Firm, fertile soil enriched with compost.'
+watering_note: Water steadily in dry spells; tolerates cool weather well.
+problems:
+  - club-root
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Kale (Acephala group of *Brassica oleracea*; *boerenkool* in Dutch) is one of the

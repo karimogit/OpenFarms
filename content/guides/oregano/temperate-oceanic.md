@@ -30,7 +30,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Oregano: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -41,6 +42,11 @@ authors:
 last_reviewed: '2026-11-12'
 soil:
   drainage: free-draining
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -55,3 +61,7 @@ Sow outdoors in March–May. Plant in May–June. In the row, allow 20–30 cm.
 Harvest in May–October.
 
 Sow in spring or plant young plants once the soil has warmed, 20–30 cm apart. Pick shoots from late spring through autumn.
+
+## Soil & care
+
+- **Spacing:** 20–30 cm in the row.

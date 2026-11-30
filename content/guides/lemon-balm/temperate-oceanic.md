@@ -29,8 +29,9 @@ sun: partial
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Lemon Balm: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -46,6 +47,11 @@ spacing:
   in_row_cm:
     - 40
     - 40
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -60,3 +66,7 @@ Sow outdoors in March–June. Plant in March–May.
 Harvest in April–October.
 
 Sow or plant in spring. Pick leaves through the growing season. A pot keeps a small clump from taking the bed.
+
+## Soil & care
+
+- **Spacing:** 40 cm in the row; 30 cm between rows.

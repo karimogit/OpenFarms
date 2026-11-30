@@ -49,6 +49,20 @@ spacing:
   in_row_cm:
     - 8
     - 8
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep evenly moist for mild, crisp stems.'
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -57,3 +71,11 @@ UF/IFAS lists outdoor planting of **onions, bunching** in **South Florida** from
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 8 cm in the row; 8 cm between rows.
+- **Soil:** Loose, fertile, well-drained soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for mild, crisp stems.
+- **Days to maturity:** roughly 50–75 days from sowing or transplanting.

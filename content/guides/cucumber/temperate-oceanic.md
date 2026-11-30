@@ -50,6 +50,22 @@ last_reviewed: '2026-11-11'
 sowing_depth_cm:
   - 1
   - 2
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Warm, fertile, well-drained soil enriched with compost.'
+watering_note: Keep soil evenly moist; drought stress causes bitter fruit.
+days_to_maturity:
+  - 50
+  - 70
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

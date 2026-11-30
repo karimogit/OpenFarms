@@ -47,6 +47,16 @@ last_reviewed: '2026-11-11'
 sowing_depth_cm:
   - 2.5
   - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Well-drained, fertile soil; bulbs rot in standing winter water.'
+watering_note: Water during active spring leaf growth; stop watering as tops yellow before harvest.
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

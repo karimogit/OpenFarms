@@ -50,6 +50,22 @@ spacing:
   in_row_cm:
     - 8
     - 8
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, stone-free soil.'
+watering_note: Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -58,3 +74,11 @@ University of Arizona's Maricopa County calendar lists **Radishes** for: seed 1 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 8 cm in the row; 10 cm between rows.
+- **Soil:** Loose, fertile, stone-free soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+- **Days to maturity:** roughly 30–60 days from sowing or transplanting.

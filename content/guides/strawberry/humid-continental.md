@@ -46,6 +46,16 @@ authors:
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining
+sowing_depth_cm:
+  - 0
+  - 0.5
+watering_note: Water steadily at the base during flowering and fruiting; mulch under fruit with straw.
+days_to_maturity:
+  - 60
+  - 90
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

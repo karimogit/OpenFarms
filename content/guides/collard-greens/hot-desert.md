@@ -48,6 +48,22 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-prepared soil with compost.'
+watering_note: Water regularly in dry weather for tender leaves.
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -56,3 +72,11 @@ University of Arizona's Maricopa County calendar lists **Collard Greens** for: s
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 30 cm in the row; 15 cm between rows.
+- **Soil:** Fertile, well-prepared soil with compost. Preferred pH 6–7.
+- **Watering:** Water regularly in dry weather for tender leaves.
+- **Days to maturity:** roughly 80 days from sowing or transplanting.

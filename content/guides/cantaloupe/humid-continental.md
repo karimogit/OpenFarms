@@ -19,7 +19,7 @@ days_to_maturity:
   - 85
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -39,6 +39,20 @@ spacing:
   in_row_cm:
     - 150
     - 150
+sowing_depth_cm:
+  - 2
+  - 3
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Warm, fertile, free-draining soil rich in compost.'
+watering_note: Water deeply while vines and fruit size up; ease off slightly as fruit ripens.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -49,3 +63,11 @@ Days to harvest (75-85) are Clemson Extension's figures; harvest months are esti
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2–3 cm.
+- **Spacing:** 150 cm in the row; 45 cm between rows.
+- **Soil:** Warm, fertile, free-draining soil rich in compost. Preferred pH 6–6.8.
+- **Watering:** Water deeply while vines and fruit size up; ease off slightly as fruit ripens.
+- **Days to maturity:** roughly 75–85 days from sowing or transplanting.

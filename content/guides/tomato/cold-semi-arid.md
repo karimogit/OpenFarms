@@ -26,7 +26,7 @@ varieties:
   - celebrity
 problems:
   - blossom-end-rot
-confidence: medium
+confidence: high
 uncertainty: >-
   Based on Colorado guidance (average frosts 15 May and 15 October along the Front Range). Other cold steppe
   areas (e.g. central Spain's edges, Anatolia, Mongolia) have different frost dates and elevation. Above
@@ -43,6 +43,22 @@ watering_note: |-
   ## Care
 
   - Mulch to save water, keep moisture even (reducing blossom-end rot) and limit early-blight splash.
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+days_to_maturity:
+  - 65
+  - 85
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

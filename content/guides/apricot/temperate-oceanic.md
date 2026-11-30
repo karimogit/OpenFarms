@@ -21,8 +21,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Apricot: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -38,6 +39,9 @@ spacing:
   in_row_cm:
     - 450
     - 450
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -52,3 +56,7 @@ Plant in November–March.
 Harvest in July–August.
 
 Plant while the tree is dormant, with the roots about 30 cm out from a wall if you are training it. Fruit, when you get it, ripens in mid to late summer. A fleece over blossom on a frosty night is worth more than extra feed.
+
+## Soil & care
+
+- **Spacing:** 450 cm in the row; 450 cm between rows.

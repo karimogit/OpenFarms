@@ -68,6 +68,18 @@ authors:
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining
+sowing_depth_cm:
+  - 1
+  - 1.5
+watering_note: Water evenly to prevent heads from splitting after dry spells.
+problems:
+  - club-root
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

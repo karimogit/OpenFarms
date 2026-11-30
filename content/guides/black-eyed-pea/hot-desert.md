@@ -45,6 +45,20 @@ spacing:
   in_row_cm:
     - 25
     - 25
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Light, well-drained soil; tolerates modest fertility.'
+watering_note: Water reliably during flowering and pod fill; avoid excess nitrogen.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -53,3 +67,11 @@ University of Arizona's Maricopa County calendar lists **Blackeyed Peas** for: s
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–4 cm.
+- **Spacing:** 25 cm in the row; 6 cm between rows.
+- **Soil:** Light, well-drained soil; tolerates modest fertility. Preferred pH 6–7.
+- **Watering:** Water reliably during flowering and pod fill; avoid excess nitrogen.
+- **Days to maturity:** roughly 90–120 days from sowing or transplanting.

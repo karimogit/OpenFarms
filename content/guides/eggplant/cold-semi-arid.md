@@ -19,7 +19,7 @@ days_to_maturity:
   - 60
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -39,6 +39,21 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 5.8
+    - 6.8
+  notes: 'Warm, fertile, well-drained soil with compost.'
+watering_note: Water deeply and regularly once established to support steady fruit set.
+problems:
+  - blossom-end-rot
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 

@@ -17,7 +17,7 @@ calendar:
     - 9
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -37,6 +37,25 @@ spacing:
   in_row_cm:
     - 40
     - 40
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Firm, fertile soil with compost; near-neutral pH helps reduce clubroot.'
+watering_note: Water evenly to prevent heads from splitting after dry spells.
+days_to_maturity:
+  - 70
+  - 100
+problems:
+  - club-root
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 

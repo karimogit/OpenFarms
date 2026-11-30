@@ -47,6 +47,16 @@ last_reviewed: '2026-11-11'
 sowing_depth_cm:
   - 15
   - 15
+soil:
+  drainage: free-draining
+  ph:
+    - 5.2
+    - 6.5
+  notes: 'Deep, loose, fertile, slightly acidic soil; earth up stems to protect tubers from light.'
+watering_note: Water consistently once tubers begin forming (around flowering) to avoid scab and hollow heart.
+tools:
+  - trowel
+  - garden-fork
 ---
 ## Summary
 

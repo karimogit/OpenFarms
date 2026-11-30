@@ -43,6 +43,10 @@ soil:
   notes: |-
     Choose a sunny, sheltered spot that is not prone to
     late frosts, which damage the blossom, in fertile soil that drains freely.
+tools:
+  - trowel
+  - pruning-shears
+  - harvest-knife
 ---
 ## Summary
 

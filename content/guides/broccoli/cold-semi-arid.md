@@ -19,7 +19,7 @@ days_to_maturity:
   - 65
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -39,6 +39,21 @@ spacing:
   in_row_cm:
     - 60
     - 60
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Firm, fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water evenly as heads develop; drought stress triggers buttoning and bolting.
+problems:
+  - club-root
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 

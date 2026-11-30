@@ -23,8 +23,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Mulberry: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -37,6 +38,9 @@ spacing:
   between_rows_cm:
     - 450
     - 450
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -51,3 +55,7 @@ Plant in October–April.
 Harvest in August–September.
 
 Plant from autumn into spring. The trees are self-fertile. Fruit ripens in late summer and the juice stains, so pick ripe fruit individually if you want to keep it off your hands. A pot of about 50 cm is a start for a young tree, not a permanent home.
+
+## Soil & care
+
+- **Spacing:** 450 cm between rows.

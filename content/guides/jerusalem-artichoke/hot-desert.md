@@ -43,6 +43,19 @@ spacing:
   between_rows_cm:
     - 45
     - 45
+sowing_depth_cm:
+  - 10
+  - 15
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: Tolerates most well-drained soils; grows vigorously and can spread.
+watering_note: Water during dry summer spells for larger tubers.
+tools:
+  - trowel
+  - garden-fork
 ---
 ## Timing
 
@@ -51,3 +64,11 @@ University of Arizona's Maricopa County calendar lists **Artichokes, Jerusalem**
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 10–15 cm.
+- **Spacing:** 45 cm between rows.
+- **Soil:** Tolerates most well-drained soils; grows vigorously and can spread. Preferred pH 6–7.5.
+- **Watering:** Water during dry summer spells for larger tubers.
+- **Days to maturity:** roughly 180–240 days from sowing or transplanting.

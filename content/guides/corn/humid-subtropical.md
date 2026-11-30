@@ -39,6 +39,20 @@ spacing:
   in_row_cm:
     - 60
     - 60
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Rich, warm, well-drained soil; plant in blocks of at least 4 rows for wind pollination.'
+watering_note: Water deeply during tasselling and ear fill.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -49,3 +63,11 @@ In the Piedmont (inland) the chart gives spring Mar 30 to May 31 and autumn Not 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–4 cm.
+- **Spacing:** 60 cm in the row; 76 cm between rows.
+- **Soil:** Rich, warm, well-drained soil; plant in blocks of at least 4 rows for wind pollination. Preferred pH 6–6.8.
+- **Watering:** Water deeply during tasselling and ear fill.
+- **Days to maturity:** roughly 80–95 days from sowing or transplanting.

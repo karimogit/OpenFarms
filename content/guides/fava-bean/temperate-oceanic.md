@@ -1,28 +1,54 @@
 ---
 crop: fava-bean
 region: temperate-oceanic
-title: "Fava Bean in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: Fava Bean in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  sow_direct: [2, 3, 4, 5, 10, 11]
-  plant: [4, 5]
-  harvest: [5, 6, 7, 8]
+  sow_direct:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 10
+    - 11
+  plant:
+    - 4
+    - 5
+  harvest:
+    - 5
+    - 6
+    - 7
+    - 8
 spacing:
-  in_row_cm: [15, 23]
-  between_rows_cm: [45, 45]
+  in_row_cm:
+    - 15
+    - 23
+  between_rows_cm:
+    - 45
+    - 45
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "Fava Bean: grow your own"
+  - title: 'Fava Bean: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/vegetables/broad-beans/grow-your-own"
+    url: 'https://www.rhs.org.uk/vegetables/broad-beans/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

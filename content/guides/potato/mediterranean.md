@@ -30,7 +30,7 @@ spacing:
     - 90
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Dates are from University of California guidance for the interior valleys (Feb–Mar and Aug planting).
   Mediterranean Europe commonly grows similar spring and autumn crops, but local timing varies; summer heat
@@ -48,6 +48,15 @@ authors:
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining
+sowing_depth_cm:
+  - 10
+  - 15
+watering_note: Water consistently once tubers begin forming (around flowering) to avoid scab and hollow heart.
+problems:
+  - late-blight
+tools:
+  - trowel
+  - garden-fork
 ---
 ## Summary
 

@@ -26,8 +26,9 @@ sun: full-partial
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Mint: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -45,6 +46,9 @@ spacing:
     - 25
 soil:
   drainage: moisture-retentive
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -59,3 +63,7 @@ Plant in March–May, September–November.
 Harvest in May–October.
 
 Plant in spring or autumn. It grows in sun or partial shade if the soil stays moist. Cut the clump back to about 5 cm when it gets tired and it will shoot again. The calendar does not list a seed sowing; plants and divisions are the usual start.
+
+## Soil & care
+
+- **Spacing:** 25 cm in the row; 35 cm between rows.

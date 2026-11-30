@@ -43,6 +43,20 @@ spacing:
   in_row_cm:
     - 150
     - 150
+sowing_depth_cm:
+  - 2
+  - 3
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Warm, fertile, free-draining soil.'
+watering_note: Water deeply during vine and fruit expansion; taper off near maturity.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -53,3 +67,11 @@ In the Piedmont (inland) the chart gives spring Apr 15 to Jun 5 and autumn Not r
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2–3 cm.
+- **Spacing:** 150 cm in the row; 90 cm between rows.
+- **Soil:** Warm, fertile, free-draining soil. Preferred pH 6–6.8.
+- **Watering:** Water deeply during vine and fruit expansion; taper off near maturity.
+- **Days to maturity:** roughly 75–85 days from sowing or transplanting.

@@ -54,6 +54,13 @@ sowing_depth_cm:
   - 5
 soil:
   drainage: free-draining
+watering_note: Water well once flowers and pods form.
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

@@ -19,7 +19,7 @@ days_to_maturity:
   - 110
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -39,6 +39,19 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 1
+  - 2
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil kept free of weeds.'
+watering_note: Water regularly while bulbs swell; stop watering once tops fall over.
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 

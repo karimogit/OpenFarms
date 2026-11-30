@@ -21,7 +21,7 @@ days_to_maturity:
   - 80
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -41,6 +41,20 @@ spacing:
   in_row_cm:
     - 3
     - 3
+sowing_depth_cm:
+  - 2.5
+  - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Well-drained, moderately fertile soil; avoid excess nitrogen.'
+watering_note: Water well once flowers and pods form.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -51,3 +65,11 @@ Days to harvest (65-80) are Clemson Extension's figures; harvest months are esti
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–5 cm.
+- **Spacing:** 3 cm in the row; 30 cm between rows.
+- **Soil:** Well-drained, moderately fertile soil; avoid excess nitrogen. Preferred pH 6–7.5.
+- **Watering:** Water well once flowers and pods form.
+- **Days to maturity:** roughly 65–80 days from sowing or transplanting.

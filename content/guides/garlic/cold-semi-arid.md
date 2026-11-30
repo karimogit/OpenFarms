@@ -23,7 +23,7 @@ spacing:
     - 30
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting dates come from CSU Extension (before 15 October). CSU only says garlic is harvested "in summer"
   when leaves brown; the July–August window is an estimate. Cold deserts (BWk) are included by analogy and are
@@ -44,6 +44,13 @@ soil:
   notes: |-
     Plant pointed end up,
       **5–10 cm deep**, **10–15 cm** apart in rows **30 cm** apart, in sunny, well-drained soil with compost.
+watering_note: Water during active spring leaf growth; stop watering as tops yellow before harvest.
+days_to_maturity:
+  - 180
+  - 240
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

@@ -45,6 +45,20 @@ spacing:
   in_row_cm:
     - 45
     - 45
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Warm, well-drained soil with a sturdy trellis.'
+watering_note: Water regularly in hot weather to keep pods tender.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -53,3 +67,11 @@ University of Arizona's Maricopa County calendar lists **Beans, Yardlong** for: 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–4 cm.
+- **Spacing:** 45 cm in the row; 60 cm between rows.
+- **Soil:** Warm, well-drained soil with a sturdy trellis. Preferred pH 6–7.
+- **Watering:** Water regularly in hot weather to keep pods tender.
+- **Days to maturity:** roughly 60–90 days from sowing or transplanting.

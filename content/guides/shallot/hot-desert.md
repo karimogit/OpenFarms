@@ -37,6 +37,19 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 2
+  - 3
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil in full sun.'
+watering_note: Water during dry spring spells; stop as foliage yellows.
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -45,3 +58,11 @@ University of Arizona's Maricopa County calendar lists **Onions, Shallots** for:
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2–3 cm.
+- **Spacing:** 15 cm in the row; 5 cm between rows.
+- **Soil:** Fertile, well-drained soil in full sun. Preferred pH 6–7.
+- **Watering:** Water during dry spring spells; stop as foliage yellows.
+- **Days to maturity:** roughly 80–110 days from sowing or transplanting.

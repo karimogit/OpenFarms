@@ -15,7 +15,7 @@ calendar:
     - 9
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -35,6 +35,23 @@ spacing:
   in_row_cm:
     - 60
     - 60
+sowing_depth_cm:
+  - 2.5
+  - 4
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Rich, warm, well-drained soil; plant in blocks of at least 4 rows for wind pollination.'
+watering_note: Water deeply during tasselling and ear fill.
+days_to_maturity:
+  - 70
+  - 95
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 

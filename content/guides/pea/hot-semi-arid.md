@@ -39,6 +39,23 @@ spacing:
   in_row_cm:
     - 3
     - 3
+sowing_depth_cm:
+  - 2.5
+  - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Well-drained, moderately fertile soil; avoid excess nitrogen.'
+watering_note: Water well once flowers and pods form.
+days_to_maturity:
+  - 55
+  - 70
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Summary
 
@@ -51,3 +68,11 @@ chart.
 
 - Sow seeds: January; mid-October through December.
 - Harvest: February–April. The three pea types on the chart share this window.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5–5 cm.
+- **Spacing:** 3 cm in the row; 30 cm between rows.
+- **Soil:** Well-drained, moderately fertile soil; avoid excess nitrogen. Preferred pH 6–7.5.
+- **Watering:** Water well once flowers and pods form.
+- **Days to maturity:** roughly 55–70 days from sowing or transplanting.
