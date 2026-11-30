@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate
+      - name: Install zim-tools (zimwriterfs & zimcheck)
+        run: sudo apt-get update && sudo apt-get install -y zim-tools
       - name: Build and validate ZIM archive
         run: node scripts/build_zim.mjs --flavor=${{ inputs.flavor || 'nopic' }}
       - name: Upload ZIM artifact
