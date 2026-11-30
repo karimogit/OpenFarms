@@ -1,39 +1,31 @@
 #!/usr/bin/env node
-// Build an offline ZIM archive of OpenFarms directly from Eleventy (_site_zim)
-// using zimwriterfs (local binary or Docker) and verify it with zimcheck.
+// Build the complete offline ZIM archive of OpenFarms (openfarms_en_all_YYYY-MM.zim)
+// directly from Eleventy (_site_zim) using zimwriterfs and validate with zimcheck.
 //
 // Usage:
-//   node scripts/build_zim.mjs                  # builds openfarms_en_all_nopic_YYYY-MM.zim
-//   node scripts/build_zim.mjs --flavor=maxi    # bundles Wikimedia Commons thumbnails locally
-//   node scripts/build_zim.mjs --html-only      # build _site_zim only (skip zimwriterfs)
+//   node scripts/build_zim.mjs              # builds openfarms_en_all_YYYY-MM.zim
+//   node scripts/build_zim.mjs --html-only  # build _site_zim only (skip zimwriterfs)
 import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./content.js";
 
-const args = process.argv.slice(2);
-const flavorArg = args.find((a) => a.startsWith("--flavor="));
-const flavor = flavorArg ? flavorArg.split("=")[1] : "nopic";
-if (flavor !== "nopic" && flavor !== "maxi") {
-  console.error(`Unknown flavor "${flavor}" (use --flavor=nopic or --flavor=maxi)`);
-  process.exit(2);
-}
-const htmlOnly = args.includes("--html-only");
+const htmlOnly = process.argv.includes("--html-only");
 
 const OUT_DIR = path.join(ROOT, "_site_zim");
 const YM = new Date().toISOString().slice(0, 7);
-const ZIM_NAME = `openfarms_en_all_${flavor}`;
+const ZIM_NAME = "openfarms_en_all";
 const ZIM_FILE = `${ZIM_NAME}_${YM}.zim`;
 const ZIM_PATH = path.join(ROOT, ZIM_FILE);
 
 // 1. Clean and build Eleventy in ZIM mode (relative URLs, dynamic OPENFARM_BASE)
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
-console.log(`Building Eleventy site for ZIM (${flavor})…`);
+console.log("Building Eleventy site for ZIM (openfarms_en_all)…");
 execFileSync("npx", ["@11ty/eleventy"], {
   cwd: ROOT,
   stdio: "inherit",
-  env: { ...process.env, ZIM_BUILD: "1", ZIM_FLAVOR: flavor },
+  env: { ...process.env, ZIM_BUILD: "1" },
 });
 
 // Remove PWA files not used inside ZIM archives
@@ -123,7 +115,7 @@ async function bundleCommonsImages() {
   }
 }
 
-if (flavor === "maxi") {
+if (!htmlOnly) {
   await bundleCommonsImages();
 }
 
@@ -143,7 +135,7 @@ const zimArgs = [
   "--creator=OpenFarms contributors",
   "--publisher=OpenFarms",
   `--name=${ZIM_NAME}`,
-  `--tags=_category:other;_pictures:${flavor === "maxi" ? "yes" : "no"};_videos:no;_ftindex:yes`,
+  "--tags=_category:other;_pictures:yes;_videos:no;_ftindex:yes",
 ];
 
 fs.rmSync(ZIM_PATH, { force: true });
