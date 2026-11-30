@@ -16,7 +16,8 @@
     "import:rescue": "node scripts/import_rescue.js",
     "images": "node scripts/fetch_images.js",
     "check:images": "node scripts/check_images.js",
-    "places": "node scripts/build_places.js"
+    "places": "node scripts/build_places.js",
+    "build:zim": "node scripts/build_zim.mjs"
   },
   "engines": {
     "node": ">=20"
