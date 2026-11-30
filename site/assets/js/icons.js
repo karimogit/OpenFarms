@@ -32,9 +32,12 @@ export function icon(name, { className = "icon", filled = false } = {}) {
   return `<svg class="${className}${filled ? " filled" : ""}" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
+const escAttr = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 export function flagImg(cc, base, title = "") {
   if (!cc) return "";
-  const code = String(cc).toLowerCase();
-  const t = title ? ` title="${title}"` : "";
-  return `<img class="flag" src="${base}assets/flags/${code}.svg" width="16" height="12" alt=""${t} loading="lazy" decoding="async">`;
+  const code = String(cc).trim().toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(code)) return "";
+  const t = title ? ` title="${escAttr(title)}"` : "";
+  return `<img class="flag" src="${escAttr(base)}assets/flags/${code}.svg" width="16" height="12" alt=""${t} loading="lazy" decoding="async">`;
 }

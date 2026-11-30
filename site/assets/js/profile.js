@@ -140,7 +140,7 @@ function render() {
 // ---- Add search dialog + edit dialog ----
 const searchDlg = $("#grow-search"), editDlg = $("#grow-edit"), searchQ = $("#grow-search-q"), searchRes = $("#grow-search-results");
 const editForm = $("#grow-edit-form");
-let editingId = null, searchActive = -1;
+let editingId = null, editDirty = false, searchActive = -1;
 
 function openDlg(dlg) { dlg.showModal(); }
 function closeDlg(dlg) { if (dlg.open) dlg.close(); }
@@ -156,6 +156,7 @@ function openEditor(id) {
   const p = loadProfile(), item = p.growing.find((g) => g.id === id);
   if (!item) return;
   editingId = id;
+  editDirty = false;
   const c = CROP[item.crop];
   $("#grow-edit-title").textContent = c?.name || item.crop;
   $("#grow-edit-lead").textContent = [c?.sci, item.variety ? varietyName(item.crop, item.variety) : ""].filter(Boolean).join(" · ");
@@ -188,30 +189,38 @@ function persistEdit({ announce = true, silent = true } = {}) {
   const p = loadProfile(), item = p.growing.find((g) => g.id === editingId);
   if (!item) return;
   Object.assign(item, readEdit());
+  editDirty = true;
   saveProfile(p, { silent, announce });
   renderGrowing(p);
 }
 
-const persistNotes = debounce(() => persistEdit({ announce: true, silent: true }), 400);
+const persistText = debounce(() => persistEdit({ announce: true, silent: true }), 400);
+const TEXT_FIELDS = new Set(["notes", "bed", "quantity"]);
 
 editForm.addEventListener("input", (e) => {
   if (!editingId) return;
-  if (e.target.name === "notes") persistNotes();
-  else { persistNotes.cancel(); persistEdit({ announce: true, silent: true }); }
+  if (TEXT_FIELDS.has(e.target.name)) persistText();
 });
 editForm.addEventListener("change", (e) => {
-  if (!editingId || e.target.name === "notes") return;
-  persistNotes.cancel();
+  if (!editingId || TEXT_FIELDS.has(e.target.name)) return;
+  persistText.cancel();
   persistEdit({ announce: true, silent: true });
 });
-editDlg.addEventListener("close", () => { persistNotes.flush(); editingId = null; });
+editDlg.addEventListener("close", () => {
+  persistText.flush();
+  const wasDirty = editDirty;
+  editingId = null;
+  editDirty = false;
+  if (wasDirty) document.dispatchEvent(new CustomEvent("openfarm:profile", { detail: loadProfile() }));
+});
 
 $("#grow-remove").addEventListener("click", () => {
   if (!editingId || !confirm("Remove this crop from “What I'm growing”?")) return;
-  persistNotes.cancel();
+  persistText.cancel();
   const id = editingId, p = loadProfile();
   p.growing = p.growing.filter((g) => g.id !== id);
   editingId = null;
+  editDirty = false;
   saveProfile(p);
   closeDlg(editDlg);
 });

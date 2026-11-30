@@ -10,6 +10,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, att
 const overlay = attachClimateOverlay(map, BASE + "assets/koppen-mercator.png", { opacity: 0.6, attribution: "Köppen-Geiger: Beck et al. 2018 (CC BY 4.0)" });
 let marker = null;
 let lastView = null;
+let chooseSeq = 0;
 const mobile = () => matchMedia("(max-width: 860px)").matches;
 const panel = document.getElementById("details-panel");
 function refitHomeMap() {
@@ -51,7 +52,10 @@ function card({ g, kind, via, calendar, shifted }, region) {
 }
 
 async function choose(lat, lon, label, country, placeSlug) {
-  lat = +(+lat).toFixed(4); lon = +(+lon).toFixed(4);
+  const latN = Number(lat), lonN = Number(lon);
+  if (!Number.isFinite(latN) || !Number.isFinite(lonN) || Math.abs(latN) > 90 || Math.abs(lonN) > 180) return;
+  const seq = ++chooseSeq;
+  lat = +latN.toFixed(4); lon = +lonN.toFixed(4);
   $("#lat").value = lat; $("#lon").value = lon;
   if (marker) marker.setLatLng([lat, lon]); else marker = L.marker([lat, lon]).addTo(map);
   // Always zoom to a city-scale view. Math.max(getZoom(), 5) left the map at
@@ -61,11 +65,13 @@ async function choose(lat, lon, label, country, placeSlug) {
   map.invalidateSize();
   map.setView([lat, lon], CITY_ZOOM);
   await loadPlaces();
+  if (seq !== chooseSeq) return;
   const nearby = placeSlug ? null : nearestPlace(lat, lon);
   const slug = placeSlug || (nearby?.near ? nearby.place.slug : "");
   if (!label && nearby?.near) label = placeLabel(nearby.place);
   history.replaceState(null, "", locationSearch(lat, lon, slug || undefined));
   const kg = await lookup(lat, lon);
+  if (seq !== chooseSeq) return;
   if ($("#climate")) $("#climate").hidden = false;
   if (!kg?.region) {
     marker.unbindTooltip();
@@ -92,14 +98,14 @@ async function choose(lat, lon, label, country, placeSlug) {
     <p class="small">${place ? `${esc(place)} · ` : ""}Köppen <a class="kg" href="${BASE}help/#koppen" title="Köppen ${kg.symbol}: ${esc(kg.name)}">${kg.symbol}</a> ${esc(kg.name)} – ${esc(kg.desc)}</p>
     <div id="hz-box"><p class="small muted">Hardiness zone: working it out…</p></div>
     <p class="hint">${lat}, ${lon}${nearby && !nearby.near ? ` · nearest listed city ${esc(nearby.place.name)} (${Math.round(nearby.km)} km)` : ""}${kg.nearest ? " · nearest land cell used" : ""}. 0.5° grid (~50 km) – mountains and coasts can differ.</p>`;
-  hardinessZone(lat, lon).then((h) => { const b = $("#hz-box"); if (b) b.innerHTML = h ? hardinessLine(h) : ""; })
-    .catch(() => { const b = $("#hz-box"); if (b) b.innerHTML = `<p class="small muted">Hardiness zone unavailable right now.</p>`; });
+  hardinessZone(lat, lon).then((h) => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = h ? hardinessLine(h) : ""; })
+    .catch(() => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = `<p class="small muted">Hardiness zone unavailable right now.</p>`; });
   $("#details-summary").innerHTML = `<span>${esc(place || `${lat}, ${lon}`)} · ${swatch(region)}${esc(region.name)}</span><span class="chg">change</span>`;
   if (mobile()) $("#details-panel").open = false;
 
   const loc = { lat, lon, label: label || "", symbol: kg.symbol, region: region.slug, country: country || null };
   setLocation(loc);
-  if (!country) countryOf(lat, lon).then((cc) => cc && setLocation({ ...loc, country: cc }));
+  if (!country) countryOf(lat, lon).then((cc) => { if (seq === chooseSeq && cc) setLocation({ ...loc, country: cc }); });
 
   const list = matchGuides(kg.symbol, lat);
   const own = list.filter((m) => m.kind !== "similar"), near = list.filter((m) => m.kind === "similar");
