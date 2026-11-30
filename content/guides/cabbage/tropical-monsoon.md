@@ -44,6 +44,21 @@ spacing:
   in_row_cm:
     - 40
     - 40
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Firm, fertile soil with compost; near-neutral pH helps reduce clubroot.'
+watering_note: Water evenly to prevent heads from splitting after dry spells.
+problems:
+  - club-root
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -52,3 +67,11 @@ UF/IFAS lists outdoor planting of **cabbage** in **South Florida** from **Sept�
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 40 cm in the row; 60 cm between rows.
+- **Soil:** Firm, fertile soil with compost; near-neutral pH helps reduce clubroot. Preferred pH 6.5–7.5.
+- **Watering:** Water evenly to prevent heads from splitting after dry spells.
+- **Days to maturity:** roughly 85–110 days from sowing or transplanting.

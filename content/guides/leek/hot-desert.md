@@ -45,6 +45,20 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water regularly through dry summer weather to keep stems thickening.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -53,3 +67,11 @@ University of Arizona's Maricopa County calendar lists **Leek** for: seed 1 Jan�
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 30 cm in the row; 15 cm between rows.
+- **Soil:** Deep, fertile, moisture-retentive soil enriched with compost. Preferred pH 6–7.
+- **Watering:** Water regularly through dry summer weather to keep stems thickening.
+- **Days to maturity:** roughly 180–200 days from sowing or transplanting.

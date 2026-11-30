@@ -47,6 +47,21 @@ spacing:
   in_row_cm:
     - 120
     - 120
+sowing_depth_cm:
+  - 1.5
+  - 2.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+watering_note: Water deeply and evenly during bud formation; avoid waterlogged roots in winter.
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -55,3 +70,11 @@ University of Arizona's Maricopa County calendar lists **Artichokes, Globe** for
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1.5–2.5 cm.
+- **Spacing:** 120 cm in the row; 90 cm between rows.
+- **Soil:** Deep, fertile, well-drained soil enriched with compost. Preferred pH 6.5–7.5.
+- **Watering:** Water deeply and evenly during bud formation; avoid waterlogged roots in winter.
+- **Days to maturity:** roughly 120–180 days from sowing or transplanting.

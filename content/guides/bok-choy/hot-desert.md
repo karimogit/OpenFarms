@@ -48,6 +48,20 @@ spacing:
   in_row_cm:
     - 20
     - 20
+sowing_depth_cm:
+  - 0.5
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Rich, moisture-retentive soil with compost.'
+watering_note: Keep soil consistently moist to prevent premature bolting.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -56,3 +70,11 @@ University of Arizona's Maricopa County calendar lists **Bok Choy** for: seed 1 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1.5 cm.
+- **Spacing:** 20 cm in the row; 15 cm between rows.
+- **Soil:** Rich, moisture-retentive soil with compost. Preferred pH 6–7.5.
+- **Watering:** Keep soil consistently moist to prevent premature bolting.
+- **Days to maturity:** roughly 45 days from sowing or transplanting.

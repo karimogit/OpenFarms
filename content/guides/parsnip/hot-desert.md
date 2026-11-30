@@ -40,6 +40,20 @@ spacing:
   in_row_cm:
     - 20
     - 20
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, stone-free, well-drained soil; always use fresh seed.'
+watering_note: Keep seedbed damp during slow germination (2–4 weeks) and water evenly in dry spells.
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 
@@ -48,3 +62,11 @@ University of Arizona's Maricopa County calendar lists **Parsnips** for: seed 1 
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 20 cm in the row; 5 cm between rows.
+- **Soil:** Deep, stone-free, well-drained soil; always use fresh seed. Preferred pH 6–7.
+- **Watering:** Keep seedbed damp during slow germination (2–4 weeks) and water evenly in dry spells.
+- **Days to maturity:** roughly 100–120 days from sowing or transplanting.

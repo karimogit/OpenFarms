@@ -42,6 +42,13 @@ authors:
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining
+sowing_depth_cm:
+  - 4
+  - 5
+watering_note: Water during active spring leaf growth; stop watering as tops yellow before harvest.
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

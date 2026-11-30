@@ -23,8 +23,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Plum: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -40,6 +41,9 @@ spacing:
   in_row_cm:
     - 500
     - 500
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -54,3 +58,7 @@ Plant in November–March.
 Harvest in July–October.
 
 Plant dormant trees. A wall-trained tree should sit 25–35 cm out from the masonry. Thin a heavy set so the branches do not break: the RHS thinning is down to one fruit every 5–8 cm, or a pair every 15 cm. Harvest runs from midsummer into autumn depending on the variety.
+
+## Soil & care
+
+- **Spacing:** 500 cm in the row; 500 cm between rows.

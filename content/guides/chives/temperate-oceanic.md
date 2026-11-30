@@ -28,8 +28,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Chives: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -45,6 +46,11 @@ spacing:
   in_row_cm:
     - 10
     - 10
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -59,3 +65,7 @@ Sow outdoors in March–May. Plant in April–June.
 Harvest in May–November.
 
 Leaves can be cut from late spring until they die back. Leave some growth on the plant so it can recover. Flowers are edible too, but remove them if you want more leaf.
+
+## Soil & care
+
+- **Spacing:** 10 cm in the row; 20 cm between rows.

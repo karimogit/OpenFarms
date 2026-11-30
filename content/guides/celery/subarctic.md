@@ -17,7 +17,7 @@ calendar:
     - 9
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -37,6 +37,23 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Very rich, moisture-retentive soil amended heavily with compost.'
+watering_note: Never let roots dry out; steady water prevents stringy stalks.
+days_to_maturity:
+  - 100
+  - 130
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 

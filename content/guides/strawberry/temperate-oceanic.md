@@ -46,6 +46,16 @@ soil:
   ericaceous: true
   drainage: free-draining
   notes: '- Fertile, well-drained, slightly acidic soil in a sheltered, sunny spot away from frost pockets.'
+sowing_depth_cm:
+  - 0
+  - 0.5
+watering_note: Water steadily at the base during flowering and fruiting; mulch under fruit with straw.
+days_to_maturity:
+  - 60
+  - 90
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

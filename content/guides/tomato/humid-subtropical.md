@@ -2,33 +2,79 @@
 crop: tomato
 region: humid-subtropical
 title: Tomato in humid subtropical climates
-koppen: [Cfa, Cwa]
+koppen:
+  - Cfa
+  - Cwa
 hemisphere: north
-reference_location: South Carolina, USA (Coastal Plain and Piedmont)
+reference_location: 'South Carolina, USA (Coastal Plain and Piedmont)'
 calendar:
-  sow_indoors: [1, 2, 3, 5]
-  plant: [3, 4, 5, 6, 7]
-  harvest: [5, 6, 7, 8, 9, 10]
-days_to_maturity: [52, 90]
+  sow_indoors:
+    - 1
+    - 2
+    - 3
+    - 5
+  plant:
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  harvest:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+days_to_maturity:
+  - 52
+  - 90
 spacing:
-  in_row_cm: [60, 60]
-  between_rows_cm: [90, 90]
+  in_row_cm:
+    - 60
+    - 60
+  between_rows_cm:
+    - 90
+    - 90
 sun: full
 water: moderate
-varieties: [sungold, early-girl, big-beef, celebrity, cherokee-purple, brandywine, san-marzano]
-problems: [late-blight, blossom-end-rot]
+varieties:
+  - sungold
+  - early-girl
+  - big-beef
+  - celebrity
+  - cherokee-purple
+  - brandywine
+  - san-marzano
+problems:
+  - late-blight
+  - blossom-end-rot
 confidence: medium
 uncertainty: >-
-  Calendar follows Clemson's South Carolina planting dates (Coastal Plain: plant 1 March–30 April and
-  1–15 July for an autumn crop; Piedmont: May–June). Cwa climates (dry winters, e.g. southern China)
-  are included by analogy and are unverified. Always count back from your own last-frost date.
+  Calendar follows Clemson's South Carolina planting dates (Coastal Plain: plant 1 March–30 April and 1–15
+  July for an autumn crop; Piedmont: May–June). Cwa climates (dry winters, e.g. southern China) are included
+  by analogy and are unverified. Always count back from your own last-frost date.
 sources:
   - clemson-tomato
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+watering_note: Water deeply and consistently at the base to reduce blossom-end rot and fruit cracking.
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 The long, hot season allows a spring crop and – near the coast – a second crop planted in midsummer

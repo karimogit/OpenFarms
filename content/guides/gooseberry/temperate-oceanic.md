@@ -22,8 +22,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Gooseberry: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -39,6 +40,9 @@ spacing:
   in_row_cm:
     - 150
     - 150
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -53,3 +57,7 @@ Plant in November–March.
 Harvest in June–August.
 
 Plant while dormant. Bushes are spaced about 1.2–1.5 m apart; cordons 30–38 cm. Fruit can be thinned and cooked while green, or left to ripen in early to mid summer. Watch for sawfly larvae stripping the leaves.
+
+## Soil & care
+
+- **Spacing:** 150 cm in the row; 150 cm between rows.

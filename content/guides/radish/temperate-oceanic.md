@@ -32,8 +32,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Radish: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -49,6 +50,25 @@ spacing:
   in_row_cm:
     - 8
     - 8
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, stone-free soil.'
+watering_note: Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+days_to_maturity:
+  - 22
+  - 35
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Summary
 
@@ -63,3 +83,11 @@ Sow outdoors in March–September.
 Harvest in April–February.
 
 Sow little and often. Summer radishes are ready in a few weeks; the winter types and the edible seed pods occupy the colder months on the harvest row. Thin so roots are not crowded.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 8 cm in the row; 10 cm between rows.
+- **Soil:** Loose, fertile, stone-free soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for fast growth; dry soil makes roots pithy and hot.
+- **Days to maturity:** roughly 22–35 days from sowing or transplanting.

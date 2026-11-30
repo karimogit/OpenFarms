@@ -38,7 +38,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Parsley: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -50,6 +51,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Rich, moisture-retentive soil; germination is slow (2–4 weeks).'
+watering_note: 'Keep seedbed constantly moist until emergence, then water regularly.'
+days_to_maturity:
+  - 70
+  - 90
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -64,3 +80,11 @@ Sow outdoors in March–August. Plant in April–June. In the row, allow 15–30
 Harvest in May–November.
 
 Sow about 1 cm deep from spring into summer. Space plants 15–30 cm apart, with 20–30 cm between rows. Leaves can be picked until hard weather, and a mild winter often keeps a plant going.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 15–30 cm in the row; 20–30 cm between rows.
+- **Soil:** Rich, moisture-retentive soil; germination is slow (2–4 weeks). Preferred pH 6–7.
+- **Watering:** Keep seedbed constantly moist until emergence, then water regularly.
+- **Days to maturity:** roughly 70–90 days from sowing or transplanting.

@@ -36,7 +36,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Dill: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -48,6 +49,11 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -62,3 +68,8 @@ Sow outdoors in March–July. Plant in April–June. In the row, allow 20 cm. Be
 Harvest in May–October.
 
 Sow about 1 cm deep, thin to about 20 cm, and leave 30 cm between rows. Leaf is ready first; seed follows the flowers.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 20 cm in the row; 30 cm between rows.

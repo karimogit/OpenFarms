@@ -44,6 +44,21 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 1
+  - 2
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil kept free of weeds.'
+watering_note: Water regularly while bulbs swell; stop watering once tops fall over.
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -52,3 +67,11 @@ University of Arizona's Maricopa County calendar lists **Onions, Bulb** for: set
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–2 cm.
+- **Spacing:** 15 cm in the row; 15 cm between rows.
+- **Soil:** Fertile, well-drained soil kept free of weeds. Preferred pH 6–7.
+- **Watering:** Water regularly while bulbs swell; stop watering once tops fall over.
+- **Days to maturity:** roughly 7–8 days from sowing or transplanting.

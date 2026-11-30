@@ -35,7 +35,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Spinach: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -48,6 +49,19 @@ sowing_depth_cm:
   - 2.5
   - 2.5
 watering_note: Keep the soil moist so plants do not bolt.
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Rich, moisture-retentive soil with compost.'
+days_to_maturity:
+  - 40
+  - 55
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Summary
 
@@ -62,3 +76,11 @@ Sow outdoors in March–May, August–September. In the row, allow 8–15 cm. Be
 Harvest in March–November.
 
 Sow about 2.5 cm deep in rows 20 cm apart. Thin to at least 15 cm, or closer if you only cut baby leaves. Keep the soil moist so plants do not bolt.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2.5 cm.
+- **Spacing:** 8–15 cm in the row; 20 cm between rows.
+- **Soil:** Rich, moisture-retentive soil with compost. Preferred pH 6.5–7.5.
+- **Watering:** Keep the soil moist so plants do not bolt.
+- **Days to maturity:** roughly 40–55 days from sowing or transplanting.

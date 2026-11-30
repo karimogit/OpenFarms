@@ -39,7 +39,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Turnip: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -51,6 +52,23 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Loose, fertile, well-drained soil.'
+watering_note: 'Keep evenly moist for tender, mild roots.'
+days_to_maturity:
+  - 45
+  - 65
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - garden-fork
 ---
 ## Summary
 
@@ -65,3 +83,11 @@ Sow outdoors in February–August. Plant in March–April. In the row, allow 10�
 Harvest in May–December.
 
 Sow about 1 cm deep. Thin maincrop roots to about 15 cm, with 23–30 cm between rows. Leaves can be sown more thickly. Roots and tops both sit on the harvest calendar into winter.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 10–15 cm in the row; 23–30 cm between rows.
+- **Soil:** Loose, fertile, well-drained soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist for tender, mild roots.
+- **Days to maturity:** roughly 45–65 days from sowing or transplanting.

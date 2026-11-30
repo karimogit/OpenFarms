@@ -46,6 +46,20 @@ spacing:
   in_row_cm:
     - 20
     - 20
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, light soil that holds even moisture.'
+watering_note: Keep soil evenly moist to slow bolting and keep leaves tender.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -54,3 +68,11 @@ UF/IFAS lists outdoor planting of **arugula** in **South Florida** from **Oct–
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1 cm.
+- **Spacing:** 20 cm in the row; 25 cm between rows.
+- **Soil:** Fertile, light soil that holds even moisture. Preferred pH 6–7.
+- **Watering:** Keep soil evenly moist to slow bolting and keep leaves tender.
+- **Days to maturity:** roughly 35–60 days from sowing or transplanting.

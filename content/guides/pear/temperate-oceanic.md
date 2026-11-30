@@ -1,24 +1,42 @@
 ---
 crop: pear
 region: temperate-oceanic
-title: "Pear in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: Pear in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  plant: [1, 2, 3, 4, 10, 11, 12]
-  harvest: [8, 9, 10]
+  plant:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 10
+    - 11
+    - 12
+  harvest:
+    - 8
+    - 9
+    - 10
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "Pear: grow your own"
+  - title: 'Pear: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/fruit/pears/grow-your-own"
+    url: 'https://www.rhs.org.uk/fruit/pears/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

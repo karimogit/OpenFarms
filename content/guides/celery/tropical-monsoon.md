@@ -46,6 +46,20 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 0.3
+  - 0.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Very rich, moisture-retentive soil amended heavily with compost.'
+watering_note: Never let roots dry out; steady water prevents stringy stalks.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -54,3 +68,11 @@ UF/IFAS lists outdoor planting of **celery** in **South Florida** from **Oct–M
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.3–0.5 cm.
+- **Spacing:** 15 cm in the row; 15 cm between rows.
+- **Soil:** Very rich, moisture-retentive soil amended heavily with compost. Preferred pH 6–7.
+- **Watering:** Never let roots dry out; steady water prevents stringy stalks.
+- **Days to maturity:** roughly 75–90 days from sowing or transplanting.

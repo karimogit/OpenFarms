@@ -38,7 +38,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Leek: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -50,6 +51,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1.5
   - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Deep, fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water regularly through dry summer weather to keep stems thickening.
+days_to_maturity:
+  - 110
+  - 150
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -64,3 +80,11 @@ Sow outdoors in February–June. Plant in May–July. In the row, allow 15–20 
 Harvest in August–March.
 
 Sow about 1.5 cm deep. Transplant when plants are about pencil thick, into holes 15–20 cm apart and about 30 cm between rows. Drop a plant into each hole and water it in rather than firming the soil hard.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1.5 cm.
+- **Spacing:** 15–20 cm in the row; 30 cm between rows.
+- **Soil:** Deep, fertile, moisture-retentive soil enriched with compost. Preferred pH 6–7.
+- **Watering:** Water regularly through dry summer weather to keep stems thickening.
+- **Days to maturity:** roughly 110–150 days from sowing or transplanting.

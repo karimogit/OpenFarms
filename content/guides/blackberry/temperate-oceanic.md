@@ -23,8 +23,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Blackberry: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -40,6 +41,9 @@ spacing:
   in_row_cm:
     - 75
     - 75
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -54,3 +58,7 @@ Plant in October–March.
 Harvest in July–September.
 
 Plant while dormant, from autumn to early spring. Set the top of the root ball about 5 cm below the surface. Fruit ripens through late summer. After harvest, cut out the canes that have fruited on summer-fruiting kinds.
+
+## Soil & care
+
+- **Spacing:** 75 cm in the row; 100 cm between rows.

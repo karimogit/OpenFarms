@@ -28,7 +28,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Fennel: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -40,6 +41,11 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -54,3 +60,8 @@ Sow outdoors in April–May. Plant in May–June. In the row, allow 30 cm.
 Harvest in June–October.
 
 Sow about 1 cm deep and thin to at least 30 cm. Leaves can be cut through the summer; seed follows the flowers.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 30 cm in the row.

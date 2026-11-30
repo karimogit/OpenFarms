@@ -2,29 +2,60 @@
 crop: garlic
 region: temperate-oceanic
 title: Garlic in temperate oceanic climates
-koppen: [Cfb, Cfc]
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
 reference_location: Netherlands / UK lowlands
 calendar:
-  plant: [10, 11, 12, 2, 3]
-  harvest: [6, 7, 8]
-days_to_maturity: [150, 270]
+  plant:
+    - 10
+    - 11
+    - 12
+    - 2
+    - 3
+  harvest:
+    - 6
+    - 7
+    - 8
+days_to_maturity:
+  - 150
+  - 270
 spacing:
-  in_row_cm: [15, 15]
-  between_rows_cm: [30, 30]
+  in_row_cm:
+    - 15
+    - 15
+  between_rows_cm:
+    - 30
+    - 30
 sun: full
 water: low
 confidence: medium
-uncertainty: "Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to high."
+uncertainty: >-
+  Based on one publisher's advice (RHS) for the UK; a second independent regional source would raise this to
+  high.
 sources:
-  - title: "Garlic: grow your own"
+  - title: 'Garlic: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: https://www.rhs.org.uk/vegetables/garlic/grow-your-own
+    url: 'https://www.rhs.org.uk/vegetables/garlic/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 4
+  - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Well-drained, fertile soil; bulbs rot in standing winter water.'
+watering_note: Water during active spring leaf growth; stop watering as tops yellow before harvest.
+tools:
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Garlic is easy and hardy. Most varieties need **one to two months of cold**

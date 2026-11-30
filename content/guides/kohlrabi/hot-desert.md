@@ -51,6 +51,23 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Fertile, moisture-retentive soil.'
+watering_note: Keep soil evenly moist so swollen stems stay tender and do not turn woody.
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -59,3 +76,11 @@ University of Arizona's Maricopa County calendar lists **Kohlrabi** for: transpl
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 30 cm in the row; 10 cm between rows.
+- **Soil:** Fertile, moisture-retentive soil. Preferred pH 6–7.5.
+- **Watering:** Keep soil evenly moist so swollen stems stay tender and do not turn woody.
+- **Days to maturity:** roughly 50–60 days from sowing or transplanting.

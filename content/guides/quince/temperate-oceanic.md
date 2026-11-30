@@ -21,8 +21,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Quince: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -40,6 +41,9 @@ spacing:
     - 450
 soil:
   drainage: moisture-retentive
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -54,3 +58,7 @@ Plant in November–March.
 Harvest in October–November.
 
 Plant while dormant, in deep, fertile soil that does not dry out. Harvest in October and November. Fruit is hard when picked and is used cooked.
+
+## Soil & care
+
+- **Spacing:** 450 cm in the row; 600 cm between rows.

@@ -36,6 +36,23 @@ spacing:
   in_row_cm:
     - 5
     - 5
+sowing_depth_cm:
+  - 0.5
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, loose, stone-free soil without fresh manure to prevent forked roots.'
+watering_note: 'Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.'
+days_to_maturity:
+  - 65
+  - 80
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Summary
 

@@ -39,6 +39,24 @@ spacing:
   in_row_cm:
     - 15
     - 15
+sowing_depth_cm:
+  - 1
+  - 2
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, well-drained soil kept free of weeds.'
+watering_note: Water regularly while bulbs swell; stop watering once tops fall over.
+days_to_maturity:
+  - 95
+  - 120
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -52,3 +70,11 @@ June.
 - Sow seeds: October and November.
 - Transplant: January; late November and December.
 - Harvest: June only, as marked on the bulb-onion row.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–2 cm.
+- **Spacing:** 15 cm in the row; 15 cm between rows.
+- **Soil:** Fertile, well-drained soil kept free of weeds. Preferred pH 6–7.
+- **Watering:** Water regularly while bulbs swell; stop watering once tops fall over.
+- **Days to maturity:** roughly 95–120 days from sowing or transplanting.

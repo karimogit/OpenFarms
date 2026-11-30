@@ -54,6 +54,20 @@ spacing:
   in_row_cm:
     - 5
     - 5
+sowing_depth_cm:
+  - 0.5
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, loose, stone-free soil without fresh manure to prevent forked roots.'
+watering_note: 'Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.'
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 
@@ -62,3 +76,11 @@ University of Arizona's Maricopa County calendar lists **Carrots** for: seed 1 J
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1.5 cm.
+- **Spacing:** 5 cm in the row; 20 cm between rows.
+- **Soil:** Deep, loose, stone-free soil without fresh manure to prevent forked roots. Preferred pH 6–6.8.
+- **Watering:** Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.
+- **Days to maturity:** roughly 60–100 days from sowing or transplanting.

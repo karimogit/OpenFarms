@@ -22,8 +22,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Nectarine: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -39,6 +40,9 @@ spacing:
   in_row_cm:
     - 365
     - 365
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -53,3 +57,7 @@ Plant in November–March.
 Harvest in July–September.
 
 Plant dormant trees 20–30 cm out from the wall. Thin fruitlets to about 15 cm apart. Harvest is mid to late summer in a good year.
+
+## Soil & care
+
+- **Spacing:** 365 cm in the row; 300 cm between rows.

@@ -44,6 +44,19 @@ spacing:
   in_row_cm:
     - 50
     - 50
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Warm, fertile, well-drained soil with compost.'
+watering_note: Water consistently to avoid blossom-end rot and flower drop.
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -54,3 +67,11 @@ In the Piedmont (inland) the chart gives spring May 1 to Jun 30 and autumn Not r
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1 cm.
+- **Spacing:** 50 cm in the row; 50 cm between rows.
+- **Soil:** Warm, fertile, well-drained soil with compost. Preferred pH 6–6.8.
+- **Watering:** Water consistently to avoid blossom-end rot and flower drop.
+- **Days to maturity:** roughly 60–70 days from sowing or transplanting.

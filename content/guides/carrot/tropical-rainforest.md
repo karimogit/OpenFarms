@@ -2,32 +2,76 @@
 crop: carrot
 region: tropical-rainforest
 title: Carrot in tropical rainforest climates
-koppen: [Af]
+koppen:
+  - Af
 hemisphere: north
-reference_location: Windward low-elevation Hawaiʻi (e.g. Hilo), USA
+reference_location: 'Windward low-elevation Hawaiʻi (e.g. Hilo), USA'
 calendar:
-  sow_direct: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-  harvest: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-days_to_maturity: [120, 120]
+  sow_direct:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  harvest:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+days_to_maturity:
+  - 120
+  - 120
 sun: full
 water: moderate
 spacing:
-  in_row_cm: [5, 10]
-  between_rows_cm: [30, 38]
+  in_row_cm:
+    - 5
+    - 10
+  between_rows_cm:
+    - 30
+    - 38
 confidence: medium
 uncertainty: >-
-  CTAHR says carrot can be grown year-round in Hawaiʻi, with the best quality in cooler
-  months. The leaflet does not give a narrower sowing calendar. Temperatures over about
-  24 °C (75 °F) tend to give shorter, lighter, stronger-flavoured roots, so low-elevation
-  rainforest plantings may be poorer than upland ones. Harvest “four months after planting”
-  is the leaflet’s figure, not a range.
+  CTAHR says carrot can be grown year-round in Hawaiʻi, with the best quality in cooler months. The leaflet
+  does not give a narrower sowing calendar. Temperatures over about 24 °C (75 °F) tend to give shorter,
+  lighter, stronger-flavoured roots, so low-elevation rainforest plantings may be poorer than upland ones.
+  Harvest “four months after planting” is the leaflet’s figure, not a range.
 sources:
   - ctahr-carrot
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 0.5
+  - 1.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, loose, stone-free soil without fresh manure to prevent forked roots.'
+watering_note: 'Keep the surface damp until germination (10–21 days), then water evenly to avoid splitting.'
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
-
 ## Summary
 
 Carrot can be grown year-round in Hawaiʻi, but quality is better in the cooler months.

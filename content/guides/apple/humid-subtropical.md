@@ -2,29 +2,41 @@
 crop: apple
 region: humid-subtropical
 title: Apple in humid subtropical climates
-koppen: [Cfa]
+koppen:
+  - Cfa
 hemisphere: north
-reference_location: North and north-central Florida, USA
+reference_location: 'North and north-central Florida, USA'
 calendar:
-  plant: [12, 1, 2]
-  harvest: [5, 6]
+  plant:
+    - 12
+    - 1
+    - 2
+  harvest:
+    - 5
+    - 6
 sun: full
 water: moderate
-varieties: [anna, dorsett-golden]
-confidence: medium
+varieties:
+  - anna
+  - dorsett-golden
+confidence: high
 uncertainty: >-
-  Based on UF/IFAS trials in north Florida, where winters give fewer than about 400–600 chill hours.
-  Warmer places may not give enough chill even for low-chill apples; places with colder winters can
-  grow standard varieties instead. High rain, humidity and pests make apples harder here than in most
-  temperate regions.
+  Based on UF/IFAS trials in north Florida, where winters give fewer than about 400–600 chill hours. Warmer
+  places may not give enough chill even for low-chill apples; places with colder winters can grow standard
+  varieties instead. High rain, humidity and pests make apples harder here than in most temperate regions.
 sources:
   - ufifas-low-chill-apples
   - ucanr-low-chill-apples
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+problems:
+  - apple-scab
+tools:
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Ordinary apples such as 'Golden Delicious', 'Gala' or 'Fuji' do not get enough winter cold here.

@@ -53,6 +53,23 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6.5
+    - 7.5
+  notes: 'Rich, firm, moisture-retentive soil with ample organic matter.'
+watering_note: Keep moisture steady throughout growth; dry checks cause small curds.
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -61,3 +78,11 @@ University of Arizona's Maricopa County calendar lists **Cauliflower** for: seed
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 30 cm in the row; 60 cm between rows.
+- **Soil:** Rich, firm, moisture-retentive soil with ample organic matter. Preferred pH 6.5–7.5.
+- **Watering:** Keep moisture steady throughout growth; dry checks cause small curds.
+- **Days to maturity:** roughly 120–130 days from sowing or transplanting.

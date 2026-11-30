@@ -2,38 +2,78 @@
 crop: kale
 region: humid-continental
 title: Kale in humid continental climates
-koppen: [Dfb, Dfc, Dfa]
+koppen:
+  - Dfb
+  - Dfc
+  - Dfa
 hemisphere: north
-reference_location: Minnesota, USA; southern and central Sweden
+reference_location: 'Minnesota, USA; southern and central Sweden'
 calendar:
-  sow_indoors: [3, 4]
-  sow_direct: [4, 5, 6, 7]
-  plant: [5, 6]
-  harvest: [7, 8, 9, 10, 11]
-days_to_maturity: [55, 75]
+  sow_indoors:
+    - 3
+    - 4
+  sow_direct:
+    - 4
+    - 5
+    - 6
+    - 7
+  plant:
+    - 5
+    - 6
+  harvest:
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+days_to_maturity:
+  - 55
+  - 75
 spacing:
-  in_row_cm: [30, 45]
-  between_rows_cm: [45, 60]
+  in_row_cm:
+    - 30
+    - 45
+  between_rows_cm:
+    - 45
+    - 60
 sun: full-partial
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
-  Direct-sowing window (mid-April to early July) is from University of Minnesota.
-  In most of Sweden sowing outdoors starts a few weeks later, once the soil can be
-  worked. Kale tolerates hard frost, but in Dfc areas winter harvest usually ends
-  when plants are buried by snow.
+  Direct-sowing window (mid-April to early July) is from University of Minnesota. In most of Sweden sowing
+  outdoors starts a few weeks later, once the soil can be worked. Kale tolerates hard frost, but in Dfc areas
+  winter harvest usually ends when plants are buried by snow.
 sources:
   - title: Planting the vegetable garden
     publisher: University of Minnesota Extension
-    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden
-  - title: "Kale: grow your own"
+    url: >-
+      https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden
+  - title: 'Kale: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: https://www.rhs.org.uk/vegetables/kale/grow-your-own
+    url: 'https://www.rhs.org.uk/vegetables/kale/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Firm, fertile soil enriched with compost.'
+watering_note: Water steadily in dry spells; tolerates cool weather well.
+problems:
+  - club-root
+tools:
+  - seed-trays
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Kale is one of the most reliable leafy crops for short, cool summers. It handles

@@ -47,6 +47,20 @@ spacing:
   in_row_cm:
     - 150
     - 150
+sowing_depth_cm:
+  - 2
+  - 3
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Rich, warm, well-drained soil amended with compost.'
+watering_note: Water deeply at the base; pick fruits young to keep plants producing.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -55,3 +69,11 @@ University of Arizona's Maricopa County calendar lists **Squash, Summer** for: s
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2–3 cm.
+- **Spacing:** 150 cm in the row; 90 cm between rows.
+- **Soil:** Rich, warm, well-drained soil amended with compost. Preferred pH 6–7.
+- **Watering:** Water deeply at the base; pick fruits young to keep plants producing.
+- **Days to maturity:** roughly 60–90 days from sowing or transplanting.

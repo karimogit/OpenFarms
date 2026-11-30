@@ -30,7 +30,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Swede: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -42,6 +43,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2
   - 2
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Firm, fertile, moisture-retentive soil.'
+watering_note: 'Keep moisture steady to prevent woody, split roots.'
+days_to_maturity:
+  - 85
+  - 105
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - garden-fork
 ---
 ## Summary
 
@@ -56,3 +72,11 @@ Sow outdoors in April–June. Plant in June. In the row, allow 20–25 cm. Betwe
 Harvest in September–December.
 
 Sow about 2 cm deep in rows 38 cm apart and thin to 20–25 cm. For baby roots, 8–10 cm is enough. They are not a midsummer salad crop; the harvest is autumn into winter.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2 cm.
+- **Spacing:** 20–25 cm in the row; 38 cm between rows.
+- **Soil:** Firm, fertile, moisture-retentive soil. Preferred pH 6–7.
+- **Watering:** Keep moisture steady to prevent woody, split roots.
+- **Days to maturity:** roughly 85–105 days from sowing or transplanting.

@@ -41,7 +41,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Endive: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -53,6 +54,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 1
   - 1
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil.'
+watering_note: Keep evenly moist to reduce bitterness and bolting.
+days_to_maturity:
+  - 80
+  - 100
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -67,3 +83,11 @@ Sow outdoors in February–August. Plant in April–June. In the row, allow 23�
 Harvest in March–November.
 
 Sow about 1 cm deep. Thin full plants to 23–38 cm, or to about 5 cm if you only want baby leaves, with rows about 30 cm apart.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 23–38 cm in the row; 30 cm between rows.
+- **Soil:** Fertile, moisture-retentive soil. Preferred pH 6–7.
+- **Watering:** Keep evenly moist to reduce bitterness and bolting.
+- **Days to maturity:** roughly 80–100 days from sowing or transplanting.

@@ -46,6 +46,26 @@ spacing:
   in_row_cm:
     - 60
     - 60
+sowing_depth_cm:
+  - 1
+  - 1.5
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Firm, fertile, moisture-retentive soil enriched with compost.'
+watering_note: Water evenly as heads develop; drought stress triggers buttoning and bolting.
+days_to_maturity:
+  - 60
+  - 85
+problems:
+  - club-root
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -59,3 +79,11 @@ in March and early April.
 
 - Sow or transplant: January–February; August–December.
 - Harvest: March and early April, as marked on the Calabrese row.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1–1.5 cm.
+- **Spacing:** 60 cm in the row; 40 cm between rows.
+- **Soil:** Firm, fertile, moisture-retentive soil enriched with compost. Preferred pH 6–7.
+- **Watering:** Water evenly as heads develop; drought stress triggers buttoning and bolting.
+- **Days to maturity:** roughly 60–85 days from sowing or transplanting.

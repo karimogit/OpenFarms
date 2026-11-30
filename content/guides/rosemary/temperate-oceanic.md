@@ -37,7 +37,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Rosemary: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -48,6 +49,11 @@ authors:
 last_reviewed: '2026-11-12'
 soil:
   drainage: free-draining
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -62,3 +68,7 @@ Sow outdoors in March–May. Plant in March–May. In the row, allow 45 cm.
 The harvest row is marked in every month.
 
 Plant in spring, at least 45 cm apart, or sow seed then and move plants out once they are about 10 cm tall. Sprigs can be cut in any month once the shrub has some size.
+
+## Soil & care
+
+- **Spacing:** 45 cm in the row.

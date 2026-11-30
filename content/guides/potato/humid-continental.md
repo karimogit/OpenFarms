@@ -2,35 +2,62 @@
 crop: potato
 region: humid-continental
 title: Potato in humid continental climates
-koppen: [Dfb, Dfa]
+koppen:
+  - Dfb
+  - Dfa
 hemisphere: north
-reference_location: Southern and central Sweden; Minnesota, USA
+reference_location: 'Southern and central Sweden; Minnesota, USA'
 calendar:
-  plant: [4, 5]
-  harvest: [7, 8, 9]
-days_to_maturity: [70, 130]
+  plant:
+    - 4
+    - 5
+  harvest:
+    - 7
+    - 8
+    - 9
+days_to_maturity:
+  - 70
+  - 130
 spacing:
-  in_row_cm: [20, 30]
-  between_rows_cm: [50, 60]
+  in_row_cm:
+    - 20
+    - 30
+  between_rows_cm:
+    - 50
+    - 60
 sun: full
 water: moderate
-problems: [late-blight]
+problems:
+  - late-blight
 confidence: high
 sources:
   - title: Integrerat växtskydd – Potatis
     publisher: Jordbruksverket (Swedish Board of Agriculture)
-    url: https://www2.jordbruksverket.se/webdav/files/SJV/trycksaker/Pdf_ovrigt/ovr280v2.pdf
-  - title: "Odlingsskolan: Jag är en potatis"
+    url: 'https://www2.jordbruksverket.se/webdav/files/SJV/trycksaker/Pdf_ovrigt/ovr280v2.pdf'
+  - title: 'Odlingsskolan: Jag är en potatis'
     publisher: Jordkommissionen
-    url: https://www.jordkommissionen.se/odlingsskolan/jag-r-en-potatis
+    url: 'https://www.jordkommissionen.se/odlingsskolan/jag-r-en-potatis'
   - title: Growing potatoes in home gardens
     publisher: University of Minnesota Extension
-    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes
+    url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 10
+  - 15
+soil:
+  drainage: free-draining
+  ph:
+    - 5.2
+    - 6.5
+  notes: 'Deep, loose, fertile, slightly acidic soil; earth up stems to protect tubers from light.'
+watering_note: Water consistently once tubers begin forming (around flowering) to avoid scab and hollow heart.
+tools:
+  - trowel
+  - garden-fork
 ---
-
 ## Summary
 
 Potatoes are a traditional staple here. Soil temperature, not the calendar,

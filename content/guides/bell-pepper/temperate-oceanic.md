@@ -1,27 +1,50 @@
 ---
 crop: bell-pepper
 region: temperate-oceanic
-title: "Bell Pepper in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: Bell Pepper in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  sow_indoors: [2, 3, 4]
-  plant: [4, 5, 6]
-  harvest: [7, 8, 9, 10]
+  sow_indoors:
+    - 2
+    - 3
+    - 4
+  plant:
+    - 4
+    - 5
+    - 6
+  harvest:
+    - 7
+    - 8
+    - 9
+    - 10
 spacing:
-  in_row_cm: [38, 45]
+  in_row_cm:
+    - 38
+    - 45
 sun: full
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "Bell Pepper: grow your own"
+  - title: 'Bell Pepper: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/vegetables/peppers/grow-your-own"
+    url: 'https://www.rhs.org.uk/vegetables/peppers/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+problems:
+  - blossom-end-rot
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

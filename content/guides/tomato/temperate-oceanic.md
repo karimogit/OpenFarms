@@ -49,6 +49,21 @@ watering_note: |-
   ## Care
 
   - Water regularly and deeply; irregular watering causes blossom-end rot and split fruit.
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+varieties:
+  - sungold
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

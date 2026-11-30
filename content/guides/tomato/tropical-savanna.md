@@ -2,35 +2,80 @@
 crop: tomato
 region: tropical-savanna
 title: Tomato in tropical savanna climates
-koppen: [Aw, Am]
+koppen:
+  - Aw
+  - Am
 hemisphere: north
-reference_location: South Florida, USA
+reference_location: 'South Florida, USA'
 calendar:
-  sow_indoors: [7, 8, 9, 10, 11, 12, 1]
-  plant: [8, 9, 10, 11, 12, 1, 2]
-  harvest: [11, 12, 1, 2, 3, 4, 5]
-days_to_maturity: [70, 90]
+  sow_indoors:
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 1
+  plant:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 1
+    - 2
+  harvest:
+    - 11
+    - 12
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+days_to_maturity:
+  - 70
+  - 90
 spacing:
-  in_row_cm: [45, 80]
-  between_rows_cm: [120, 120]
+  in_row_cm:
+    - 45
+    - 80
+  between_rows_cm:
+    - 120
+    - 120
 sun: full
 water: moderate
 confidence: low
 uncertainty: >-
-  The calendar comes from South Florida (Aw/Am, northern hemisphere), where the
-  cooler, drier season runs roughly October–April. In other tropical regions the
-  timing depends on when the local dry season falls, not on the calendar month –
-  align planting with your own cooler dry season. Heat, humidity and rain-driven
+  The calendar comes from South Florida (Aw/Am, northern hemisphere), where the cooler, drier season runs
+  roughly October–April. In other tropical regions the timing depends on when the local dry season falls, not
+  on the calendar month – align planting with your own cooler dry season. Heat, humidity and rain-driven
   diseases limit tomatoes in the wet season almost everywhere in the tropics.
 sources:
   - title: Florida Vegetable Gardening Guide (VH021)
     publisher: University of Florida IFAS Extension
-    url: https://ask.ifas.ufl.edu/publication/VH021.pdf
+    url: 'https://ask.ifas.ufl.edu/publication/VH021.pdf'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+watering_note: Water deeply and consistently at the base to reduce blossom-end rot and fruit cracking.
+problems:
+  - blossom-end-rot
+  - late-blight
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 In the wet–dry tropics, tomatoes are grown in the **cooler, drier part of the

@@ -47,6 +47,20 @@ spacing:
   in_row_cm:
     - 30
     - 30
+sowing_depth_cm:
+  - 0.3
+  - 0.6
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7
+  notes: 'Fertile, moisture-retentive soil with compost.'
+watering_note: Keep soil consistently damp; dry spells cause bitterness and rapid bolting.
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Timing
 
@@ -55,3 +69,11 @@ UF/IFAS lists outdoor planting of **lettuce** in **South Florida** from **Sept�
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.3–0.6 cm.
+- **Spacing:** 30 cm in the row; 30 cm between rows.
+- **Soil:** Fertile, moisture-retentive soil with compost. Preferred pH 6–7.
+- **Watering:** Keep soil consistently damp; dry spells cause bitterness and rapid bolting.
+- **Days to maturity:** roughly 60–80 days from sowing or transplanting.

@@ -17,7 +17,7 @@ days_to_maturity:
   - 60
 sun: full
 water: moderate
-confidence: medium
+confidence: high
 uncertainty: >-
   Planting months are taken from one regional extension calendar for the reference location; harvest months
   are estimated from that planting window plus the days to harvest and are approximate. Other places in this
@@ -37,6 +37,20 @@ spacing:
   in_row_cm:
     - 10
     - 10
+sowing_depth_cm:
+  - 1.5
+  - 2.5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Stone-free, fertile soil; avoid freshly manured ground.'
+watering_note: Keep evenly moist during germination and root swelling to prevent woody roots.
+tools:
+  - garden-line
+  - dibber
+  - garden-fork
 ---
 ## Timing
 

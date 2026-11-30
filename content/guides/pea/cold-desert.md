@@ -34,6 +34,23 @@ spacing:
   in_row_cm:
     - 3
     - 3
+sowing_depth_cm:
+  - 2.5
+  - 5
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7.5
+  notes: 'Well-drained, moderately fertile soil; avoid excess nitrogen.'
+watering_note: Water well once flowers and pods form.
+days_to_maturity:
+  - 55
+  - 70
+tools:
+  - garden-line
+  - dibber
+  - harvest-knife
 ---
 ## Summary
 

@@ -21,8 +21,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Black Currant: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -43,6 +44,9 @@ spacing:
     - 120
 soil:
   drainage: moisture-retentive
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -57,3 +61,8 @@ Plant in November–March.
 Harvest in July–August.
 
 Plant dormant bushes about 5 cm deeper than they stood in the nursery, so they throw new shoots from below ground. The main harvest is mid to late summer. Winter pruning takes out a share of the oldest dark stems.
+
+## Soil & care
+
+- **Sowing / planting depth:** 5 cm.
+- **Spacing:** 120 cm in the row; 150 cm between rows.

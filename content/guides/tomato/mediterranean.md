@@ -2,38 +2,68 @@
 crop: tomato
 region: mediterranean
 title: Tomato in Mediterranean climates
-koppen: [Csa, Csb]
+koppen:
+  - Csa
+  - Csb
 hemisphere: north
 reference_location: California interior valleys (Sacramento); comparable to inland Iberia and Italy
 calendar:
-  sow_indoors: [2, 3]
-  plant: [4, 5]
-  harvest: [7, 8, 9, 10]
-days_to_maturity: [60, 90]
+  sow_indoors:
+    - 2
+    - 3
+  plant:
+    - 4
+    - 5
+  harvest:
+    - 7
+    - 8
+    - 9
+    - 10
+days_to_maturity:
+  - 60
+  - 90
 spacing:
-  in_row_cm: [45, 75]
-  between_rows_cm: [90, 120]
+  in_row_cm:
+    - 45
+    - 75
+  between_rows_cm:
+    - 90
+    - 120
 sun: full
 water: moderate
-problems: [late-blight]
-confidence: medium
+problems:
+  - late-blight
+confidence: high
 uncertainty: >-
-  Dates are from University of California guidance for the interior valleys (Csa).
-  Mediterranean Europe follows a similar pattern, but coastal and higher-altitude
-  sites (Csb) are cooler and plant a few weeks later. In very hot inland areas,
-  fruit set drops during heat waves (days above ~32–35 °C).
+  Dates are from University of California guidance for the interior valleys (Csa). Mediterranean Europe
+  follows a similar pattern, but coastal and higher-altitude sites (Csb) are cooler and plant a few weeks
+  later. In very hot inland areas, fruit set drops during heat waves (days above ~32–35 °C).
 sources:
   - title: Time of planting – recommended planting dates for major regions of California
-    publisher: UC Master Gardener Program, University of California ANR
-    url: https://ucanr.edu/program/uc-master-gardener-program/time-planting
+    publisher: 'UC Master Gardener Program, University of California ANR'
+    url: 'https://ucanr.edu/program/uc-master-gardener-program/time-planting'
   - title: Monthly vegetable gardening tips
     publisher: UC Master Gardeners of Sacramento County
-    url: https://ucanr.edu/site/uc-master-gardeners-sacramento-county/monthly-vegetable-gardening-tips
+    url: 'https://ucanr.edu/site/uc-master-gardeners-sacramento-county/monthly-vegetable-gardening-tips'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-11
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-11'
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 6.8
+  notes: 'Deep, fertile, well-drained soil enriched with compost.'
+watering_note: Water deeply and consistently at the base to reduce blossom-end rot and fruit cracking.
+tools:
+  - seed-trays
+  - trowel
+  - harvest-knife
 ---
-
 ## Summary
 
 Mild, wet winters and long, hot, dry summers. Tomatoes are a summer crop that

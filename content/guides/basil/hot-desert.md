@@ -47,6 +47,21 @@ spacing:
   in_row_cm:
     - 45
     - 45
+sowing_depth_cm:
+  - 0.5
+  - 1
+soil:
+  drainage: free-draining
+  ph:
+    - 6
+    - 7
+  notes: 'Warm, fertile, well-drained soil rich in organic matter.'
+watering_note: Water at the base in the morning; avoid wet foliage overnight.
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Timing
 
@@ -55,3 +70,11 @@ University of Arizona's Maricopa County calendar lists **Basil** for: seed 15 Fe
 ## Notes
 
 This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. General growing facts – spacing, sowing depth and temperatures – are on the crop page.
+
+## Soil & care
+
+- **Sowing / planting depth:** 0.5–1 cm.
+- **Spacing:** 45 cm in the row; 45 cm between rows.
+- **Soil:** Warm, fertile, well-drained soil rich in organic matter. Preferred pH 6–7.
+- **Watering:** Water at the base in the morning; avoid wet foliage overnight.
+- **Days to maturity:** roughly 60–75 days from sowing or transplanting.

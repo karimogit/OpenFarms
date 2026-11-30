@@ -1,24 +1,40 @@
 ---
 crop: sour-cherry
 region: temperate-oceanic
-title: "Sour cherry in temperate oceanic climates"
-koppen: [Cfb, Cfc]
+title: Sour cherry in temperate oceanic climates
+koppen:
+  - Cfb
+  - Cfc
 hemisphere: north
-reference_location: "United Kingdom"
+reference_location: United Kingdom
 calendar:
-  plant: [1, 2, 3, 11, 12]
-  harvest: [6, 7, 8]
+  plant:
+    - 1
+    - 2
+    - 3
+    - 11
+    - 12
+  harvest:
+    - 6
+    - 7
+    - 8
 sun: full-partial
 water: moderate
 confidence: medium
-uncertainty: "Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only."
+uncertainty: >-
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
-  - title: "Sour cherry: grow your own"
+  - title: 'Sour cherry: grow your own'
     publisher: Royal Horticultural Society (RHS)
-    url: "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    url: 'https://www.rhs.org.uk/fruit/cherries/grow-your-own'
 license: CC-BY-SA-4.0
-authors: [OpenFarms contributors]
-last_reviewed: 2026-11-12
+authors:
+  - OpenFarms contributors
+last_reviewed: '2026-11-12'
+tools:
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 

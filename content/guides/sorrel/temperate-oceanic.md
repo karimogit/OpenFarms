@@ -32,8 +32,9 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only. In-row and row spacing above are copied from
-  the general crop record (unverified rescue import), not region-specific.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only. In-row and row spacing above are copied from the general crop
+  record (unverified rescue import), not region-specific.
 sources:
   - title: 'Sorrel: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -52,6 +53,11 @@ spacing:
   in_row_cm:
     - 45
     - 45
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -66,3 +72,8 @@ Sow outdoors in March–June. Plant in March–June.
 Harvest in March–November.
 
 Sow about 1 cm deep in spring, or plant divisions then. Cut leaves often. Flower stems take energy from the leaf crop, so remove them unless you want seed.
+
+## Soil & care
+
+- **Sowing / planting depth:** 1 cm.
+- **Spacing:** 45 cm in the row; 30 cm between rows.

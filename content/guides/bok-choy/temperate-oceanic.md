@@ -35,7 +35,8 @@ sun: full
 water: moderate
 confidence: medium
 uncertainty: >-
-  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are often a few weeks later. One publisher only.
+  Months follow the Royal Horticultural Society calendar for the UK. Cooler coastal parts of this region are
+  often a few weeks later. One publisher only.
 sources:
   - title: 'Bok Choy: grow your own'
     publisher: Royal Horticultural Society (RHS)
@@ -47,6 +48,21 @@ last_reviewed: '2026-11-12'
 sowing_depth_cm:
   - 2
   - 2
+soil:
+  drainage: moisture-retentive
+  ph:
+    - 6
+    - 7.5
+  notes: 'Rich, moisture-retentive soil with compost.'
+watering_note: Keep soil consistently moist to prevent premature bolting.
+days_to_maturity:
+  - 45
+  - 60
+tools:
+  - garden-line
+  - dibber
+  - trowel
+  - harvest-knife
 ---
 ## Summary
 
@@ -61,3 +77,11 @@ Sow outdoors in April–August. Plant in May. In the row, allow 8–30 cm. Betwe
 Harvest in May–November.
 
 Sow about 2 cm deep in rows at least 30 cm apart. Thin to 8–10 cm for baby leaves, about 20 cm for a loose plant, and 25–30 cm for a full head.
+
+## Soil & care
+
+- **Sowing / planting depth:** 2 cm.
+- **Spacing:** 8–30 cm in the row; 30 cm between rows.
+- **Soil:** Rich, moisture-retentive soil with compost. Preferred pH 6–7.5.
+- **Watering:** Keep soil consistently moist to prevent premature bolting.
+- **Days to maturity:** roughly 45–60 days from sowing or transplanting.
