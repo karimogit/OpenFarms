@@ -1,5 +1,5 @@
 // Profile page: everything here lives in localStorage (see common.js) – nothing is sent anywhere.
-import { BASE, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS } from "./common.js";
+import { BASE, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS, markCurrentMonth } from "./common.js";
 import { icon } from "./icons.js";
 
 const CAT = JSON.parse(document.getElementById("of-catalog").textContent);
@@ -91,6 +91,7 @@ function renderGrowing(p) {
   gl.innerHTML = view === "calendar"
     ? renderGrowingCalendar(p)
     : `<ul class="crop-grid growing-grid">${p.growing.map(growCard).join("")}</ul>`;
+  if (view === "calendar") markCurrentMonth(gl);
 }
 
 function render() {

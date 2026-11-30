@@ -588,3 +588,102 @@ h1 .flag { width: 1.15em; height: auto; vertical-align: middle; margin-right: .2
 .country-link:hover, .country-link:focus-visible { text-decoration: underline; }
 .places-line .country-link { margin-right: .15rem; }
 .country-link .flag { flex: none; }
+
+/* ---- visual polish: typography, hero, card interaction, current-month highlight, dark mode ---- */
+h1, h2, h3 { letter-spacing: -.015em; }
+.home-hero {
+  background: linear-gradient(135deg, #ffffff 0%, var(--green-2) 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin: .5rem 0 1.2rem;
+}
+.home-hero h1 { margin-top: 0; }
+.home-hero .lead { margin-bottom: 0; }
+
+.photo .frame {
+  border: 1px solid var(--line);
+  padding: .5rem;
+}
+.thumb {
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  padding: .2rem;
+}
+
+.crop-grid a, .variety-grid a, .growing-card {
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.crop-grid a:hover, .variety-grid a:hover, .growing-card:hover {
+  border-color: var(--green);
+  box-shadow: 0 6px 18px rgba(29, 42, 31, .08);
+  transform: translateY(-1px);
+}
+.chips a, .chip, .button, button {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.chips a:hover, .chip:hover {
+  border-color: var(--green);
+  background: var(--green-2);
+}
+
+/* Current month column highlight on calendars */
+.cal-head .is-now, .growing-cal thead th.is-now {
+  color: var(--green);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+.cal-row span.is-now:not(.cal-label):not(.on),
+.place-cal .cal-row span.is-now:not(.cal-label):not(.on) {
+  background: color-mix(in srgb, var(--green) 14%, #eef2ec);
+}
+.cal-row span.is-now.on,
+.place-cal .cal-row span.is-now.on {
+  box-shadow: inset 0 0 0 1.5px rgba(29, 42, 31, .35);
+}
+.growing-cal tbody td.is-now {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121814;
+    --ink: #e8f0ea;
+    --muted: #a9bbb0;
+    --line: #2a372e;
+    --green: #5ca86b;
+    --green-2: #1c2e21;
+    --nav-active: #14321a;
+    --focus-ink: #7cb4ff;
+    --danger: #e06c58;
+  }
+  .top { background: #1c4524; }
+  .card, .side-card, .crop-grid a, .variety-grid a, .facts div, .cal-pop, .results button,
+  input, select, textarea, .growing-card, .dialog, .bell-panel, .suggest, .nav-menu, .menu {
+    background: #1a231d;
+    color: var(--ink);
+  }
+  .home-hero {
+    background: linear-gradient(135deg, #1a231d 0%, #1f3325 100%);
+  }
+  .top-search input { background: #141c17; color: var(--ink); }
+  .cal-row span { background: #233028; }
+  .cal-row span.is-now:not(.cal-label):not(.on),
+  .place-cal .cal-row span.is-now:not(.cal-label):not(.on) {
+    background: color-mix(in srgb, var(--green) 24%, #233028);
+  }
+  .warn { background: #2e2612; border-left-color: #d9a400; }
+  .note-flag { background: #2e2612; border-color: #b58900; color: #f6e3a8; }
+  .conf-high { background: #1d3523; color: #c7f0cf; }
+  .conf-medium { background: #332a14; color: #f7df99; }
+  .conf-low { background: #381e1a; color: #f7c0b7; }
+  .badge.imported { background: #252e28; color: #c3d1c7; }
+  .wx tr.frost td { background: #1b2a38; }
+  .photo-empty { background: #1c2e21; }
+  .crop-grid a:hover, .variety-grid a:hover, .growing-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  }
+  .raw-data-btn, .button, button:not(.secondary):not(.icon-btn):not(.fav):not(.grow):not(.link-btn):not(.dialog-close):not(.nav-drop-btn) {
+    color: #0e1610;
+  }
+}
+

@@ -629,6 +629,19 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideCalTip(); });
 window.addEventListener("scroll", () => { if (!calPop.hidden) hideCalTip(); }, true);
 
+export function markCurrentMonth(root = document) {
+  const m = new Date().getMonth() + 1; // 1..12
+  root.querySelectorAll(".cal .cal-row, .place-cal .cal-row").forEach((row) => {
+    const cell = row.children[m];
+    if (cell) cell.classList.add("is-now");
+  });
+  root.querySelectorAll(".growing-cal tr").forEach((row) => {
+    const cell = row.children[m];
+    if (cell) cell.classList.add("is-now");
+  });
+}
+markCurrentMonth();
+
 let hardinessSeq = 0, climateSeq = 0;
 function renderAll(loc) { renderWeather(loc); renderYourRegion(loc); renderVarietyRegionHint(loc); renderSeedSources(loc); renderYourClimate(loc); renderHardinessWarning(loc); ensureClimate(loc); }
 document.addEventListener("openfarm:location", (e) => renderAll(e.detail));
