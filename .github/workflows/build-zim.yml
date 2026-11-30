@@ -2,15 +2,6 @@ name: Build ZIM archive
 
 on:
   workflow_dispatch:
-    inputs:
-      flavor:
-        description: "ZIM flavor (nopic = small/fast, maxi = bundles Wikimedia Commons thumbnails)"
-        required: true
-        default: "nopic"
-        type: choice
-        options:
-          - nopic
-          - maxi
   release:
     types: [published]
 
@@ -30,12 +21,12 @@ jobs:
       - run: npm run validate
       - name: Install zim-tools (zimwriterfs & zimcheck)
         run: sudo apt-get update && sudo apt-get install -y zim-tools
-      - name: Build and validate ZIM archive
-        run: node scripts/build_zim.mjs --flavor=${{ inputs.flavor || 'nopic' }}
+      - name: Build and validate openfarms_en_all ZIM archive
+        run: npm run build:zim
       - name: Upload ZIM artifact
         uses: actions/upload-artifact@v4
         with:
-          name: openfarms-zim-${{ inputs.flavor || 'nopic' }}
+          name: openfarms_en_all
           path: openfarms_en_all_*.zim
           retention-days: 30
       - name: Attach ZIM to GitHub Release

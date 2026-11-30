@@ -150,7 +150,6 @@ export default function (eleventyConfig) {
   });
   if (process.env.ZIM_BUILD === "1") {
     const outDir = "_site_zim";
-    const flavor = process.env.ZIM_FLAVOR || "nopic";
     eleventyConfig.addTransform("zim-relative-urls", function (html) {
       const out = this.page.outputPath || "";
       if (!out.endsWith(".html")) return html;
@@ -165,17 +164,10 @@ export default function (eleventyConfig) {
         if (target === "" || target.endsWith("/")) target += "index.html";
         return `${prefix}${target}${query ? "?" + query : ""}${hash ? "#" + hash : ""}`;
       };
-      let res = html
+      return html
         .replace(/<link\s+rel="manifest"[^>]*>\s*/gi, "")
         .replace(/(href|src)="(\/(?!\/)[^"]*)"/g, (_, attr, p) => `${attr}="${toRel(p)}"`)
         .replace(/window\.OPENFARM_BASE\s*=\s*"\/";/, `window.OPENFARM_BASE = new URL("${prefix || "./"}", document.baseURI).pathname;`);
-      if (flavor === "nopic") {
-        res = res
-          .replace(/<figure class="photo">[\s\S]*?<\/figure>/g, "")
-          .replace(/<span class="thumb"><img[^>]*src="https:\/\/upload\.wikimedia\.org\/[^"]*"[^>]*><\/span>/g, `<span class="thumb none">🌱</span>`)
-          .replace(/<img[^>]*src="https:\/\/upload\.wikimedia\.org\/[^"]*"[^>]*>/g, "");
-      }
-      return res;
     });
   }
   eleventyConfig.addWatchTarget("content/");
