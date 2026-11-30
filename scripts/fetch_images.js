@@ -13,7 +13,7 @@ import { ROOT, loadCrops, loadVarieties, loadRegions, loadTools } from "./conten
 import { looksLikeIllustration } from "./image_kind.js";
 
 const OUT = path.join(ROOT, "data", "images.json");
-const UA = "OpenFarm/0.2 (https://github.com/karimogit/OpenFarm; image attribution lookup)";
+const UA = "OpenFarms/0.2 (https://github.com/karimogit/OpenFarms; image attribution lookup)";
 const refresh = process.argv.includes("--refresh");
 const cache = !refresh && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

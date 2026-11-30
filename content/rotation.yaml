@@ -7,20 +7,20 @@ groups:
     notes: >-
       The RHS brassica group includes Brussels sprouts, cabbage, cauliflower, kale, kohl-rabi,
       oriental greens, radish, swede and turnips. Swedes and turnips are brassicas, not "roots",
-      in this rotation. OpenFarm applies the group to crops in the cabbage family (Brassicaceae).
+      in this rotation. OpenFarms applies the group to crops in the cabbage family (Brassicaceae).
     sources: [rhs-crop-rotation]
   - slug: legume
     name: Legumes
     families: [Fabaceae]
     notes: >-
-      The RHS lists peas, broad beans, French beans and runner beans in this group. OpenFarm
+      The RHS lists peas, broad beans, French beans and runner beans in this group. OpenFarms
       applies it to crops in the pea and bean family (Fabaceae).
     sources: [rhs-crop-rotation]
   - slug: onion
     name: Onions
     families: [Amaryllidaceae]
     notes: >-
-      The RHS onion group is onion, garlic, shallot and leek. OpenFarm applies it to crops in
+      The RHS onion group is onion, garlic, shallot and leek. OpenFarms applies it to crops in
       Amaryllidaceae (the family that includes Allium).
     sources: [rhs-crop-rotation]
   - slug: potato-family

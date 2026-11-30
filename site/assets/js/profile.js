@@ -309,11 +309,11 @@ for (const dlg of [searchDlg, editDlg]) {
 $("#import-file").addEventListener("change", async (e) => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
   const msg = $("#import-msg");
-  if (file.size > 2_000_000) { msg.textContent = "That file is too large for an OpenFarm profile."; return; }
+  if (file.size > 2_000_000) { msg.textContent = "That file is too large for an OpenFarms profile."; return; }
   let data;
   try { data = JSON.parse(await file.text()); } catch { msg.textContent = "That file is not valid JSON."; return; }
   const v = validateProfile(data);
-  if (!v.ok) { msg.innerHTML = `Not imported – the file doesn't look like an OpenFarm profile:<br>${v.errors.slice(0, 5).map(esc).join("<br>")}`; return; }
+  if (!v.ok) { msg.innerHTML = `Not imported – the file doesn't look like an OpenFarms profile:<br>${v.errors.slice(0, 5).map(esc).join("<br>")}`; return; }
   if (!confirm("Replace your current profile in this browser with the imported one?")) return;
   saveProfile(v.profile);
   if (v.profile.location) document.dispatchEvent(new CustomEvent("openfarm:location", { detail: v.profile.location }));

@@ -41,7 +41,7 @@ sources:
   - seed-matters-chart
   - wvu-seed-saving
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 tools: [hoe, wheel-hoe, garden-line, stirrup-hoe, soil-thermometer]
 ---

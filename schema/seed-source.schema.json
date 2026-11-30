@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/seed-source.schema.json",
-  "title": "OpenFarm seed source (content/seed-sources/<source>.md)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/seed-source.schema.json",
+  "title": "OpenFarms seed source (content/seed-sources/<source>.md)",
   "type": "object",
   "additionalProperties": false,
   "required": [

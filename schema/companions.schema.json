@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/companions.schema.json",
-  "title": "OpenFarm companion pairs (content/companions.yaml)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/companions.schema.json",
+  "title": "OpenFarms companion pairs (content/companions.yaml)",
   "type": "array",
   "items": {
     "type": "object",

@@ -40,7 +40,7 @@ sources:
     url: 'https://www.rhs.org.uk/vegetables/radishes/grow-your-own'
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-12'
 spacing:
   between_rows_cm:

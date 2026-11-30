@@ -12,7 +12,7 @@ import path from "node:path";
 import { ROOT, loadCrops, loadVarieties, loadRegions, loadTools } from "./content.js";
 import { imageUrls } from "./wm.js";
 
-const UA = "OpenFarm/1.0 (https://github.com/karimogit/OpenFarm; image-check)";
+const UA = "OpenFarms/1.0 (https://github.com/karimogit/OpenFarms; image-check)";
 const WIDTHS = [250, 330, 500, 960];
 const ALLOWED_WIDTHS = new Set([250, 330, 500, 960, 1280, 1920, 3840]);
 const ZERO_SHA = "0".repeat(40);

@@ -1,8 +1,8 @@
 {
-  "name": "openfarm",
+  "name": "openfarms",
   "version": "0.1.0",
   "private": true,
-  "description": "Open, git-based, climate-aware crop growing guides.",
+  "description": "Free and open growing guides, matched to your climate.",
   "license": "MIT",
   "type": "module",
   "scripts": {

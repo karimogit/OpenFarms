@@ -21,7 +21,7 @@ sources:
   - ufifas-low-chill-apples
   - ucanr-low-chill-apples
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 ---
 

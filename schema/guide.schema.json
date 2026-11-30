@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/guide.schema.json",
-  "title": "OpenFarm growing guide (content/guides/<crop>/<region>.md)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/guide.schema.json",
+  "title": "OpenFarms growing guide (content/guides/<crop>/<region>.md)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -348,5 +348,5 @@
       }
     }
   ],
-  "description": "OpenFarm growing guide (content/guides/<crop>/<region>.md, or content/guides/<crop>/<variety>/<region>.md for variety-specific advice)."
+  "description": "OpenFarms growing guide (content/guides/<crop>/<region>.md, or content/guides/<crop>/<variety>/<region>.md for variety-specific advice)."
 }

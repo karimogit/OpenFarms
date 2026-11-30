@@ -7,7 +7,7 @@ pagination:
 permalink: "/tools/{{ cat.slug }}/"
 eleventyComputed:
   title: "{{ cat.label }}"
-  description: "{{ cat.label }} tools in OpenFarm: what each is for, how to use it and how to look after it."
+  description: "{{ cat.label }} tools in OpenFarms: what each is for, how to use it and how to look after it."
 ---
 {% set crumbs = [{href: "/tools/", label: "Tools"}, {label: cat.label, current: true}] %}{% include "crumbs.njk" %}
 <div class="title-row"><h1>{{ cat.label }} <small class="muted">({{ cat.tools.length }})</small></h1></div>

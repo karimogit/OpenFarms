@@ -3,12 +3,12 @@
 // No backend: the climate grid is a ~25 kB static file and everything else is static JSON.
 import { icon, flagImg } from "./icons.js";
 export const BASE = window.OPENFARM_BASE || "/";
-export const REPO = window.OPENFARM_REPO || "https://github.com/karimogit/OpenFarm";
+export const REPO = window.OPENFARM_REPO || "https://github.com/karimogit/OpenFarms";
 function readIndex() {
   if (window.OPENFARM_INDEX) return window.OPENFARM_INDEX;
   const el = document.getElementById("of-index");
   if (el) return JSON.parse(el.textContent);
-  throw new Error("OpenFarm index not loaded");
+  throw new Error("OpenFarms index not loaded");
 }
 export const INDEX = readIndex();
 export const KG = JSON.parse(document.getElementById("of-koppen").textContent);
@@ -161,7 +161,7 @@ export function downloadText(text, type, name) {
 const today = () => new Date().toISOString().slice(0, 10);
 // JSON: full backup, re-importable.
 export function exportProfile() {
-  downloadText(JSON.stringify(loadProfile(), null, 2), "application/json", `openfarm-profile-${today()}.json`);
+  downloadText(JSON.stringify(loadProfile(), null, 2), "application/json", `openfarms-profile-${today()}.json`);
 }
 // CSV: one row per favourite or growing-list entry, for spreadsheets.
 export function profileCSV(p = loadProfile()) {
@@ -175,12 +175,12 @@ export function profileCSV(p = loadProfile()) {
   for (const t of p.favourites.tools) rows.push(["favourite", "tool", t, "", "", "", "", "", "", "", "", location.origin + BASE + `tools/${t}/`]);
   return rows.map((r) => r.map(q).join(",")).join("\r\n") + "\r\n";
 }
-export const exportCSV = () => downloadText("\ufeff" + profileCSV(), "text/csv;charset=utf-8", `openfarm-garden-${today()}.csv`);
+export const exportCSV = () => downloadText("\ufeff" + profileCSV(), "text/csv;charset=utf-8", `openfarms-garden-${today()}.csv`);
 // Markdown: a readable garden notebook.
 export function profileMarkdown(p = loadProfile()) {
   let cat = null; try { cat = JSON.parse(document.getElementById("of-catalog")?.textContent || "null"); } catch {}
   const name = (slug) => cat?.crops?.find((c) => c.slug === slug)?.name || INDEX.guides.find((g) => g.crop === slug)?.name || slug.replace(/-/g, " ");
-  const L = [`# My garden notebook`, ``, `_Exported from OpenFarm on ${today()}._`, ``];
+  const L = [`# My garden notebook`, ``, `_Exported from OpenFarms on ${today()}._`, ``];
   if (p.location) { const r = REGION_BY[p.location.region]; L.push(`**Location:** ${p.location.label?.split(",")[0] || `${p.location.lat}, ${p.location.lon}`}${r ? ` · ${r.name} (Köppen ${p.location.symbol})` : ""}`, ``); }
   L.push(`## What I'm growing`, ``);
   if (!p.growing.length) L.push(`_Nothing yet._`);
@@ -208,7 +208,7 @@ export function profileMarkdown(p = loadProfile()) {
   if (!p.favourites.crops.length && !p.favourites.varieties.length && !p.favourites.guides.length && !p.favourites.tools.length) L.push(`_None yet._`);
   return L.join("\n") + "\n";
 }
-export const exportMarkdown = () => downloadText(profileMarkdown(), "text/markdown;charset=utf-8", `openfarm-notebook-${today()}.md`);
+export const exportMarkdown = () => downloadText(profileMarkdown(), "text/markdown;charset=utf-8", `openfarms-notebook-${today()}.md`);
 const FAV_KINDS = { crop: "crops", variety: "varieties", guide: "guides", tool: "tools" };
 export const isFav = (kind, id, p = loadProfile()) => p.favourites[FAV_KINDS[kind]].includes(id);
 export function toggleFav(kind, id) {
@@ -801,7 +801,7 @@ async function renderBell() {
   // Show new reminders as browser notifications only if the user switched this on.
   if (r.notify && perm === "granted") {
     for (const x of unread.filter((x) => !r.notified.includes(x.id)).slice(0, 3)) {
-      try { new Notification("OpenFarm", { body: x.text, tag: x.id }); } catch {}
+      try { new Notification("OpenFarms", { body: x.text, tag: x.id }); } catch {}
       r.notified.push(x.id);
     }
     saveR(r);
@@ -838,7 +838,7 @@ export function buildICS(p = loadProfile()) {
   const fold = (l) => l.match(/.{1,73}/g).join("\r\n ");
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
   const year = new Date().getFullYear(), site = location.origin + BASE;
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenFarm//Growing reminders//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:OpenFarm – my garden"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenFarms//Growing reminders//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:OpenFarms – my garden"];
   for (const { crop, m } of myCropGuides(p).filter((x) => x.growing)) {
     for (const [k, tmpl] of Object.entries(ACTIONS)) {
       const months = [...new Set(m.calendar[k] || [])].sort((a, b) => a - b);
@@ -861,7 +861,7 @@ export function buildICS(p = loadProfile()) {
 }
 export function downloadICS() {
   const blob = new Blob([buildICS()], { type: "text/calendar" });
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "openfarm-garden.ics" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "openfarms-garden.ics" });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 

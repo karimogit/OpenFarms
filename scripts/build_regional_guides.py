@@ -312,7 +312,7 @@ def main():
                   "uncertainty: " + json.dumps("Planting months are taken from one regional extension calendar for the reference location; "
                     "harvest months are estimated from that planting window plus the days to harvest and are approximate. "
                     "Other places in this climate region can differ by weeks – check local frost dates."),
-                  "sources:"] + [f"  - {s}" for s in srcs] + ["license: CC-BY-SA-4.0", "authors: [OpenFarm contributors]", f"last_reviewed: {TODAY}", "---", "",
+                  "sources:"] + [f"  - {s}" for s in srcs] + ["license: CC-BY-SA-4.0", "authors: [OpenFarms contributors]", f"last_reviewed: {TODAY}", "---", "",
                   "## Timing", "", g["timing"]]
             if g.get("extra"): L += ["", g["extra"]]
             L += ["", "## Notes", "", f"This guide was generated from a published regional planting calendar (see sources) by `scripts/build_regional_guides.py`. "

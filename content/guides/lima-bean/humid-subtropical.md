@@ -16,7 +16,7 @@ uncertainty: "Planting months are taken from one regional extension calendar for
 sources:
   - clemson-planning-a-garden
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-12
 ---
 

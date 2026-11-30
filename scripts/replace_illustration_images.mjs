@@ -7,7 +7,7 @@ import { ROOT, loadCrops, loadVarieties } from "./content.js";
 import { looksLikeIllustration } from "./image_kind.js";
 
 const OUT = path.join(ROOT, "data", "images.json");
-const UA = "OpenFarm/0.2 (https://github.com/karimogit/OpenFarm; illustration-to-photo audit)";
+const UA = "OpenFarms/0.2 (https://github.com/karimogit/OpenFarms; illustration-to-photo audit)";
 const FREE = /^(cc0|cc[ -]by(-sa)?[ -][0-9.]+|cc[ -]by(-sa)?|public domain|pd)/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const strip = (html = "") => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();

@@ -23,7 +23,7 @@ uncertainty: >-
   covered by these months. North valleys around Reno can be one to two weeks later.
 sources: [unr-veg-garden]
 license: CC-BY-SA-4.0
-authors: [OpenFarm contributors]
+authors: [OpenFarms contributors]
 last_reviewed: 2026-11-11
 ---
 

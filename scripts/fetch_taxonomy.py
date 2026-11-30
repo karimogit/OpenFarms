@@ -16,7 +16,7 @@ Usage: python3 scripts/fetch_taxonomy.py [--write]
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "OpenFarm-taxonomy/1.0 (https://github.com/karimogit/OpenFarm)"}
+UA = {"User-Agent": "OpenFarms-taxonomy/1.0 (https://github.com/karimogit/OpenFarms)"}
 FAMILY, GENUS = "Q35409", "Q34740"
 _cache = {}
 

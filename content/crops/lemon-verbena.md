@@ -17,7 +17,7 @@ field_sources:
     - wikidata
 license: CC-BY-SA-4.0
 authors:
-  - OpenFarm contributors
+  - OpenFarms contributors
 last_reviewed: '2026-11-12'
 taxonomy_stub: true
 ---

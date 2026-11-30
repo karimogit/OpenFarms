@@ -9,7 +9,7 @@ matching page stay blank. Run: python3 scripts/fetch_hardiness.py [--write]
 import json, os, re, sys, time, urllib.request, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "OpenFarm-data-bot/1.0 (https://github.com/karimogit/OpenFarm)"}
+UA = {"User-Agent": "OpenFarms-data-bot/1.0 (https://github.com/karimogit/OpenFarms)"}
 ZONE = re.compile(r"\b(1[0-3]|[1-9])([ab])\b")
 
 def get(url):

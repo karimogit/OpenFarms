@@ -13,7 +13,7 @@ import json, os, re, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data/seed-images.json")
-UA = {"User-Agent": "OpenFarm-seed-images/1.0 (https://github.com/karimogit/OpenFarm)"}
+UA = {"User-Agent": "OpenFarms-seed-images/1.0 (https://github.com/karimogit/OpenFarms)"}
 FREE = re.compile(r"^(cc0|cc[ -]by(-sa)?[ -][0-9.]+|cc[ -]by(-sa)?|public domain|pd)", re.I)
 SEEDWORD = re.compile(r"\b(seeds?|samen|graines?|semillas?|sementes?|zaden|semi|frø|frö)\b", re.I)
 BAD = re.compile(r"(book|catalog|catalogue|packet|label|illustration|drawing|plate|herbarium|poster|stamp|seedling|germinat|sprout|Garden and farm seeds|Hoffman Seeds|Recalcitrant seed|Compilation|seed potato|Production of|Wellcome|viability test|midden|poop)", re.I)

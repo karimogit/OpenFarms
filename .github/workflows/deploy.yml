@@ -29,8 +29,8 @@ jobs:
       - name: Validate and build
         run: npm run build
         env:
-          # Project site at https://<user>.github.io/OpenFarm/. Set to "/" when using a custom domain like openfarm.cc.
-          PATH_PREFIX: /OpenFarm/
+          # Project site at https://<user>.github.io/OpenFarms/. Set to "/" when using a custom domain like openfarm.cc.
+          PATH_PREFIX: /OpenFarms/
       - name: Regression tests and page audit
         run: npm run test:regression && node scripts/audit_pages.mjs
       - uses: actions/configure-pages@v5

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/crop.schema.json",
-  "title": "OpenFarm crop (content/crops/<crop>.md)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/crop.schema.json",
+  "title": "OpenFarms crop (content/crops/<crop>.md)",
   "description": "General, climate-independent facts about a crop. Climate-specific advice lives in guides; cultivar facts in varieties.",
   "type": "object",
   "additionalProperties": false,

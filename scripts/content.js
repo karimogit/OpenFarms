@@ -1,4 +1,4 @@
-// Shared content loader for every OpenFarm content type (used by the validator, the importer and Eleventy).
+// Shared content loader for every OpenFarms content type (used by the validator, the importer and Eleventy).
 //
 //   content/crops/<crop>.md                    general, climate-independent facts about a crop
 //   content/varieties/<crop>/<variety>.md      cultivars: traits + botanical seed facts

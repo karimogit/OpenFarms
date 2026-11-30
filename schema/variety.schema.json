@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://karimogit.github.io/OpenFarm/schema/variety.schema.json",
-  "title": "OpenFarm variety (content/varieties/<crop>/<variety>.md)",
+  "$id": "https://karimogit.github.io/OpenFarms/schema/variety.schema.json",
+  "title": "OpenFarms variety (content/varieties/<crop>/<variety>.md)",
   "description": "A cultivar or cultivar group of a crop: its traits and its botanical seed facts. Fields left out inherit from the crop.",
   "type": "object",
   "additionalProperties": false,
