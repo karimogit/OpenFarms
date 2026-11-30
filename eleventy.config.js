@@ -114,7 +114,18 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("guideOut", guideOut);
   eleventyConfig.addFilter("varietyOut", varietyOut);
   eleventyConfig.addFilter("monthName", (m) => MONTHS[m - 1]);
-  eleventyConfig.addFilter("monthList", (ms) => (ms && ms.length ? ms.map((m) => MONTHS[m - 1]).join(", ") : "—"));
+  eleventyConfig.addFilter("monthList", (ms) => {
+    if (!ms || !ms.length) return "—";
+    const s = [...new Set(ms)].sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < s.length; i++) {
+      let j = i;
+      while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+      out.push(j > i ? `${MONTHS[s[i] - 1]}–${MONTHS[s[j] - 1]}` : MONTHS[s[i] - 1]);
+      i = j;
+    }
+    return out.join(", ");
+  });
   eleventyConfig.addFilter("label", (v) => LABELS[v] || (v ? String(v).replace(/-/g, " ") : "—"));
   eleventyConfig.addFilter("range", (r, unit = "") => {
     if (r === undefined || r === null || r === "") return "—";
