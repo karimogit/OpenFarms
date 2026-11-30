@@ -132,6 +132,7 @@ const zimArgs = [
   "--language=eng",
   "--title=OpenFarms",
   "--description=Free and open growing guides, matched to your climate.",
+  "--longDescription=Free and open growing guides, matched to your climate. Includes crop profiles, varieties, climate-specific calendars, companion plants, and pest solutions.",
   "--creator=OpenFarms contributors",
   "--publisher=OpenFarms",
   `--name=${ZIM_NAME}`,
@@ -157,10 +158,11 @@ if (hasBin("zimwriterfs")) {
   process.exit(1);
 }
 
-// 4. Verify with zimcheck if available
+// 4. Verify with zimcheck if available (-C Checksum, -I Integrity, -M Metadata, -F Favicon, -P Main page, -0 Non-empty, -U Internal URLs, -L Redirect loops)
+const checkArgs = ["-C", "-I", "-M", "-F", "-P", "-0", "-U", "-L"];
 if (hasBin("zimcheck")) {
   console.log(`Validating ${ZIM_FILE} with zimcheck…`);
-  execFileSync("zimcheck", [ZIM_PATH], { stdio: "inherit" });
+  execFileSync("zimcheck", [...checkArgs, ZIM_PATH], { stdio: "inherit" });
 } else if (hasBin("docker")) {
   console.log(`Validating ${ZIM_FILE} with zimcheck (Docker)…`);
   execFileSync("docker", [
@@ -168,6 +170,7 @@ if (hasBin("zimcheck")) {
     "-v", `${ROOT}:/data`,
     "ghcr.io/openzim/zim-tools",
     "zimcheck",
+    ...checkArgs,
     `/data/${ZIM_FILE}`,
   ], { stdio: "inherit" });
 }

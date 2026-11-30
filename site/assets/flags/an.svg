@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-an" viewBox="0 0 640 480">
+  <path fill="#fff" d="M0 0h640v480H0z"/>
+  <path fill="#21468b" d="M0 180h640v120H0z"/>
+  <path fill="#ae1c28" d="M260 0h120v480H260z"/>
+  <g fill="#fff" transform="translate(320 240) scale(16)">
+    <circle cx="0" cy="0" r="1.8"/>
+    <circle cx="-3" cy="-1.5" r="1.5"/>
+    <circle cx="3" cy="-1.5" r="1.5"/>
+    <circle cx="-2" cy="2.5" r="1.5"/>
+    <circle cx="2" cy="2.5" r="1.5"/>
+  </g>
+</svg>
