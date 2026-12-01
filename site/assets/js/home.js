@@ -1,13 +1,18 @@
 // Home page: the "your details" panel (location search, map, climate region) and the guide cards.
-import { BASE, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, guideHref } from "./common.js";
+import { BASE, IS_ZIM, pageHref, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, guideHref } from "./common.js";
 import { flagImg } from "./icons.js";
 import { attachClimateOverlay } from "./climate-overlay.js";
 import { CITY_ZOOM } from "./map-view.js";
 
+if (L?.Icon?.Default) {
+  L.Icon.Default.mergeOptions({ imagePath: BASE + "assets/vendor/leaflet/images/" });
+}
 const map = L.map("map", { worldCopyJump: true, zoomControl: true }).setView([30, 10], 1);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap contributors" }).addTo(map);
-// Climate overlay is off by default – the region name and colour are shown next to the marker instead.
-const overlay = attachClimateOverlay(map, BASE + "assets/koppen-mercator.png", { opacity: 0.6, attribution: "Köppen-Geiger: Beck et al. 2018 (CC BY 4.0)" });
+if (!IS_ZIM) {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap contributors" }).addTo(map);
+}
+// Climate overlay is off by default on the web, and on by default in the offline ZIM archive.
+const overlay = attachClimateOverlay(map, BASE + "assets/koppen-mercator.png", { opacity: IS_ZIM ? 0.9 : 0.6, attribution: "Köppen-Geiger: Beck et al. 2018 (CC BY 4.0)" });
 let marker = null;
 let lastView = null;
 let chooseSeq = 0;
@@ -22,6 +27,7 @@ window.addEventListener("resize", refitHomeMap);
 
 
 async function countryOf(lat, lon) {
+  if (IS_ZIM) return null;
   try {
     const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=3&lat=${lat}&lon=${lon}`);
     return (await r.json()).address?.country_code?.toUpperCase() || null;
@@ -69,7 +75,8 @@ async function choose(lat, lon, label, country, placeSlug) {
   const nearby = placeSlug ? null : nearestPlace(lat, lon);
   const slug = placeSlug || (nearby?.near ? nearby.place.slug : "");
   if (!label && nearby?.near) label = placeLabel(nearby.place);
-  history.replaceState(null, "", locationSearch(lat, lon, slug || undefined));
+  if (!country && nearby?.near && nearby.place.cc) country = nearby.place.cc;
+  try { history.replaceState(null, "", locationSearch(lat, lon, slug || undefined)); } catch {}
   const kg = await lookup(lat, lon);
   if (seq !== chooseSeq) return;
   if ($("#climate")) $("#climate").hidden = false;
@@ -94,12 +101,14 @@ async function choose(lat, lon, label, country, placeSlug) {
   if ($("#climate-box")) $("#climate-box").hidden = false;
   $("#climate-box").innerHTML = `
     <p class="kg-big"><span class="swatch" style="background:${region.color}"></span>
-      <a href="${BASE}regions/${region.slug}/"><strong>${esc(region.name)}</strong></a></p>
-    <p class="small">${place ? `${esc(place)} · ` : ""}Köppen <a class="kg" href="${BASE}help/#koppen" title="Köppen ${kg.symbol}: ${esc(kg.name)}">${kg.symbol}</a> ${esc(kg.name)} – ${esc(kg.desc)}</p>
-    <div id="hz-box"><p class="small muted">Hardiness zone: working it out…</p></div>
+      <a href="${pageHref(`regions/${region.slug}/`)}"><strong>${esc(region.name)}</strong></a></p>
+    <p class="small">${place ? `${esc(place)} · ` : ""}Köppen <a class="kg" href="${pageHref("help/#koppen")}" title="Köppen ${kg.symbol}: ${esc(kg.name)}">${kg.symbol}</a> ${esc(kg.name)} – ${esc(kg.desc)}</p>
+    <div id="hz-box">${IS_ZIM ? "" : `<p class="small muted">Hardiness zone: working it out…</p>`}</div>
     <p class="hint">${lat}, ${lon}${nearby && !nearby.near ? ` · nearest listed city ${esc(nearby.place.name)} (${Math.round(nearby.km)} km)` : ""}${kg.nearest ? " · nearest land cell used" : ""}. 0.5° grid (~50 km) – mountains and coasts can differ.</p>`;
-  hardinessZone(lat, lon).then((h) => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = h ? hardinessLine(h) : ""; })
-    .catch(() => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = `<p class="small muted">Hardiness zone unavailable right now.</p>`; });
+  if (!IS_ZIM) {
+    hardinessZone(lat, lon).then((h) => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = h ? hardinessLine(h) : ""; })
+      .catch(() => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = `<p class="small muted">Hardiness zone unavailable right now.</p>`; });
+  }
   $("#details-summary").innerHTML = `<span>${esc(place || `${lat}, ${lon}`)} · ${swatch(region)}${esc(region.name)}</span><span class="chg">change</span>`;
   if (mobile()) $("#details-panel").open = false;
 
@@ -134,17 +143,18 @@ async function choose(lat, lon, label, country, placeSlug) {
   if (near.length) h += `<h3 class="group">From the nearest region – not written for yours</h3>
     <ul class="crop-grid guide-grid">${near.map((m) => card(m, region)).join("")}</ul>`;
   const vars = INDEX.varieties.filter((v) => v.regions.includes(region.slug));
-  if (vars.length) h += `<h3 class="group">Varieties recommended for your region</h3><p>${vars.map((v) => `<a class="chip" href="${BASE}crops/${v.crop}/${v.slug}/">${esc(v.name)} <small>${esc(v.cropName)}</small></a>`).join(" ")}</p>`;
-  h += `<p class="small">Know a crop that grows well here? <a href="${BASE}regions/${region.slug}/#help">Add a guide for ${esc(region.name.toLowerCase())}</a>.</p>`;
+  if (vars.length) h += `<h3 class="group">Varieties recommended for your region</h3><p>${vars.map((v) => `<a class="chip" href="${pageHref(`crops/${v.crop}/${v.slug}/`)}">${esc(v.name)} <small>${esc(v.cropName)}</small></a>`).join(" ")}</p>`;
+  h += `<p class="small">Know a crop that grows well here? <a href="${pageHref(`regions/${region.slug}/#help`)}">Add a guide for ${esc(region.name.toLowerCase())}</a>.</p>`;
   $("#match-list").innerHTML = h;
   document.dispatchEvent(new CustomEvent("openfarm:profile"));
 }
 
 map.on("click", (e) => choose(e.latlng.lat, L.Util.wrapNum(e.latlng.lng, [-180, 180], true)));
-$("#overlay").checked = false;
+$("#overlay").checked = IS_ZIM;
 const overlayLabel = $("#overlay-label");
 const setOverlayLabel = (on) => { if (overlayLabel) overlayLabel.textContent = on ? "Hide climate map" : "Show climate map"; };
-setOverlayLabel(false);
+if (IS_ZIM) overlay.addTo(map);
+setOverlayLabel(IS_ZIM);
 $("#overlay").addEventListener("change", (e) => {
   if (e.target.checked) overlay.addTo(map); else overlay.remove();
   setOverlayLabel(e.target.checked);

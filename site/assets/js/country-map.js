@@ -1,6 +1,6 @@
 // Lazy-loaded Leaflet map for country and city pages: Köppen overlay, optional
 // Natural Earth outline, optional pin, bounds fitted to the precomputed view.
-import { BASE, hardinessZone, hardinessLine, zoneIndex } from "./common.js";
+import { BASE, IS_ZIM, hardinessZone, hardinessLine, zoneIndex } from "./common.js";
 import { viewFor } from "./map-view.js";
 import { attachClimateOverlay } from "./climate-overlay.js";
 
@@ -105,12 +105,14 @@ async function initMap(figure) {
     }
     const map = window.L.map(mount, { worldCopyJump: true, scrollWheelZoom: false, zoomControl: true });
     applyView(map, view);
-    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 12,
-      attribution: "&copy; OpenStreetMap contributors",
-    }).addTo(map);
+    if (!IS_ZIM) {
+      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 12,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+    }
     attachClimateOverlay(map, BASE + "assets/koppen-mercator.png", {
-      opacity: 0.65,
+      opacity: IS_ZIM ? 0.9 : 0.65,
       attribution: "Köppen–Geiger: Beck et al. 2018 (CC BY 4.0)",
     }).addTo(map);
     if (outline) {

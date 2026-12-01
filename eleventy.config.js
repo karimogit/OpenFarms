@@ -175,7 +175,8 @@ export default function (eleventyConfig) {
           if (target === "" || target.endsWith("/")) target += "index.html";
           return `content="${pre}${prefix}${target}"`;
         })
-        .replace(/window\.OPENFARM_BASE\s*=\s*"\/";/, `window.OPENFARM_BASE = new URL("${prefix || "./"}", document.baseURI).pathname;`);
+        .replace(/location\.replace\("(\/(?!\/)[^"]*)"\)/g, (_, p) => `location.replace(${JSON.stringify(toRel(p))})`)
+        .replace(/window\.OPENFARM_BASE\s*=\s*"\/";/, `window.OPENFARM_BASE = new URL("${prefix || "./"}", document.baseURI).pathname; window.OPENFARM_ZIM = true;`);
     });
   }
   eleventyConfig.addWatchTarget("content/");

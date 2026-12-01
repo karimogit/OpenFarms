@@ -8,6 +8,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { ROOT } from "./content.js";
 
@@ -66,22 +67,39 @@ async function fetchWithRetry(url, ua) {
 
 async function bundleCommonsImages() {
   const htmlFiles = walkHtml(OUT_DIR);
+  const indexFile = path.join(OUT_DIR, "assets/of-index.js");
   const urlRe = /https:\/\/upload\.wikimedia\.org\/[^"'\s,>]+/g;
+  const htmlSrcsetRe = /\s+srcset="[^"]*upload\.wikimedia\.org[^"]*"/g;
+  const jsonSrcsetRe = /,"srcset":"[^"]*upload\.wikimedia\.org[^"]*"|"srcset":"[^"]*upload\.wikimedia\.org[^"]*",/g;
   const urls = new Set();
+
   for (const f of htmlFiles) {
     let txt = fs.readFileSync(f, "utf8");
     if (!txt.includes("upload.wikimedia.org")) continue;
-    // Drop multi-width srcset so each image is bundled once at a single thumbnail size.
-    const stripped = txt.replace(/\s+srcset="[^"]*upload\.wikimedia\.org[^"]*"/g, "");
+    // Drop multi-width srcset (both HTML attributes and inline #of-catalog JSON) so each image is bundled once.
+    const stripped = txt.replace(htmlSrcsetRe, "").replace(jsonSrcsetRe, "");
     if (stripped !== txt) { fs.writeFileSync(f, stripped); txt = stripped; }
     for (const m of txt.matchAll(urlRe)) urls.add(m[0]);
   }
-  console.log(`Downloading ${urls.size} unique Wikimedia Commons image(s) for maxi ZIM…`);
+  if (fs.existsSync(indexFile)) {
+    let txt = fs.readFileSync(indexFile, "utf8");
+    if (txt.includes("upload.wikimedia.org")) {
+      const stripped = txt.replace(jsonSrcsetRe, "");
+      if (stripped !== txt) { fs.writeFileSync(indexFile, stripped); txt = stripped; }
+      for (const m of txt.matchAll(urlRe)) urls.add(m[0]);
+    }
+  }
+
+  console.log(`Downloading ${urls.size} unique Wikimedia Commons image(s) for openfarms_en_all ZIM…`);
   const imgDir = path.join(OUT_DIR, "assets/zim-img");
+  const cacheDir = process.env.ZIM_IMG_CACHE || path.join(os.homedir(), ".cache", "openfarms-zim-img");
   fs.mkdirSync(imgDir, { recursive: true });
+  fs.mkdirSync(cacheDir, { recursive: true });
+
   const map = new Map();
   const list = [...urls];
-  let idx = 0, ok = 0, failed = 0;
+  const failedUrls = [];
+  let idx = 0, ok = 0, cached = 0;
   const UA = "OpenFarms/1.0 (https://github.com/karimogit/OpenFarms; zim-builder)";
 
   await Promise.all(Array.from({ length: 2 }, async () => {
@@ -91,27 +109,73 @@ async function bundleCommonsImages() {
       const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
       const fname = `${crypto.createHash("sha1").update(u).digest("hex").slice(0, 14)}.${ext}`;
       const dest = path.join(imgDir, fname);
+      const cachedFile = path.join(cacheDir, fname);
+      if (fs.existsSync(cachedFile) && fs.statSync(cachedFile).size > 0) {
+        fs.copyFileSync(cachedFile, dest);
+        map.set(u, `assets/zim-img/${fname}`);
+        ok++;
+        cached++;
+        continue;
+      }
       const buf = await fetchWithRetry(u, UA);
       if (buf) {
         fs.writeFileSync(dest, buf);
+        try { fs.writeFileSync(cachedFile, buf); } catch {}
         map.set(u, `assets/zim-img/${fname}`);
         ok++;
       } else {
-        failed++;
+        failedUrls.push(u);
       }
       await sleep(150);
     }
   }));
-  console.log(`Bundled ${ok} image(s) (${failed} skipped).`);
+  console.log(`Bundled ${ok} image(s) (${cached} from cache, ${failedUrls.length} failed).`);
 
+  // Rewrite assets/of-index.js using ZIM-root-relative paths ("assets/zim-img/…"); thumbHTML() prefixes BASE.
+  if (fs.existsSync(indexFile)) {
+    const txt = fs.readFileSync(indexFile, "utf8");
+    if (txt.includes("upload.wikimedia.org")) {
+      const replaced = txt.replace(urlRe, (u) => (map.has(u) ? map.get(u) : u));
+      fs.writeFileSync(indexFile, replaced);
+    }
+    const checkIdx = fs.readFileSync(indexFile, "utf8");
+    const jsonPart = checkIdx.replace(/^\s*window\.OPENFARM_INDEX\s*=\s*/, "").replace(/;\s*$/, "");
+    JSON.parse(jsonPart); // Assert valid JSON payload after rewriting.
+  }
+
+  // Rewrite HTML pages: keep inline #of-catalog JSON ZIM-root-relative (thumbHTML prefixes BASE),
+  // and rewrite HTML img/src attributes to depth-relative paths (e.g. ../../assets/zim-img/…).
+  const catalogRe = /(<script\s+id="of-catalog"[^>]*>)([\s\S]*?)(<\/script>)/i;
   for (const f of htmlFiles) {
     const txt = fs.readFileSync(f, "utf8");
     if (!txt.includes("upload.wikimedia.org")) continue;
     const rel = path.relative(OUT_DIR, f);
     const depth = rel.split(path.sep).length - 1;
     const prefix = depth ? "../".repeat(depth) : "";
-    const replaced = txt.replace(urlRe, (u) => (map.has(u) ? `${prefix}${map.get(u)}` : u));
+    let replaced = txt;
+    let catalogBlock = null;
+    if (catalogRe.test(replaced)) {
+      replaced = replaced.replace(catalogRe, (_, open, body, close) => {
+        const rewrittenBody = body.replace(urlRe, (u) => (map.has(u) ? map.get(u) : u));
+        JSON.parse(rewrittenBody); // Assert valid JSON payload after rewriting.
+        catalogBlock = `${open}${rewrittenBody}${close}`;
+        return "__OF_CATALOG_PLACEHOLDER__";
+      });
+    }
+    replaced = replaced.replace(urlRe, (u) => (map.has(u) ? `${prefix}${map.get(u)}` : u));
+    if (catalogBlock !== null) replaced = replaced.replace("__OF_CATALOG_PLACEHOLDER__", () => catalogBlock);
     fs.writeFileSync(f, replaced);
+  }
+
+  // Verify no external Wikimedia image URLs remain in HTML or assets/of-index.js.
+  const leftover = [];
+  for (const f of [...htmlFiles, ...(fs.existsSync(indexFile) ? [indexFile] : [])]) {
+    const txt = fs.readFileSync(f, "utf8");
+    if (txt.includes("upload.wikimedia.org")) leftover.push(path.relative(OUT_DIR, f));
+  }
+  if (leftover.length || failedUrls.length) {
+    console.error(`Error: ${failedUrls.length} image download(s) failed; ${leftover.length} file(s) still reference upload.wikimedia.org:`, leftover.slice(0, 10));
+    process.exit(1);
   }
 }
 
@@ -158,8 +222,8 @@ if (hasBin("zimwriterfs")) {
   process.exit(1);
 }
 
-// 4. Verify with zimcheck if available (-C Checksum, -I Integrity, -M Metadata, -F Favicon, -P Main page, -0 Non-empty, -U Internal URLs, -L Redirect loops)
-const checkArgs = ["-C", "-I", "-M", "-F", "-P", "-0", "-U", "-L"];
+// 4. Verify with zimcheck if available (-C Checksum, -I Integrity, -M Metadata, -F Favicon, -P Main page, -0 Non-empty, -U Internal URLs, -X External dependencies, -L Redirect loops)
+const checkArgs = ["-C", "-I", "-M", "-F", "-P", "-0", "-U", "-X", "-L"];
 if (hasBin("zimcheck")) {
   console.log(`Validating ${ZIM_FILE} with zimcheck…`);
   execFileSync("zimcheck", [...checkArgs, ZIM_PATH], { stdio: "inherit" });

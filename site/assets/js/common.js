@@ -3,7 +3,16 @@
 // No backend: the climate grid is a ~25 kB static file and everything else is static JSON.
 import { icon, flagImg } from "./icons.js";
 export const BASE = window.OPENFARM_BASE || "/";
+export const IS_ZIM = !!(typeof window !== "undefined" && window.OPENFARM_ZIM);
 export const REPO = window.OPENFARM_REPO || "https://github.com/karimogit/OpenFarms";
+export function pageHref(rel = "") {
+  const s = String(rel || "").replace(/^\/+/, "");
+  if (!IS_ZIM) return `${BASE}${s}`;
+  const [pathAndQ, hash = ""] = s.split("#");
+  const [pathPart, query = ""] = pathAndQ.split("?");
+  const target = pathPart === "" || pathPart.endsWith("/") ? `${pathPart}index.html` : pathPart;
+  return `${BASE}${target}${query ? `?${query}` : ""}${hash ? `#${hash}` : ""}`;
+}
 function readIndex() {
   if (window.OPENFARM_INDEX) return window.OPENFARM_INDEX;
   const el = document.getElementById("of-index");
@@ -355,8 +364,9 @@ export function calendarHTML(cal) {
   return h + `</div>`;
 }
 
+const imgSrc = (u) => (!u || /^(?:https?:|data:|\/|\.\.?\/)/i.test(u)) ? u : `${BASE}${u}`;
 export const thumbHTML = (img, cls = "thumb") => img
-  ? `<span class="${cls}"><img src="${esc(img.src)}"${img.srcset ? ` srcset="${esc(img.srcset)}"` : ""} alt="" loading="lazy" style="max-width:${img.w || 250}px;max-height:${img.h || 250}px"></span>`
+  ? `<span class="${cls}"><img src="${esc(imgSrc(img.src))}"${img.srcset ? ` srcset="${esc(img.srcset)}"` : ""} alt="" loading="lazy" style="max-width:${img.w || 250}px;max-height:${img.h || 250}px"></span>`
   : `<span class="${cls} none">${icon("sprout")}</span>`;
 
 export const swatch = (r) => `<span class="swatch sm" style="background:${r.color}"></span>`;
@@ -365,6 +375,7 @@ const place = (loc) => esc((loc.label || "").split(",")[0] || `${loc.lat}, ${loc
 // ---- weather (Open-Meteo, free, no key) ----
 let weatherSeq = 0;
 async function forecast(lat, lon) {
+  if (IS_ZIM) throw new Error("offline ZIM");
   const key = `openfarm.wx.${lat.toFixed(2)},${lon.toFixed(2)}`;
   try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < 3600e3) return c.d; } catch {}
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
@@ -382,7 +393,7 @@ async function renderWeather(loc) {
   if (!loc) {
     boxes.forEach((b) => {
       const body = b.querySelector("[data-weather-body]");
-      if (body) body.innerHTML = `Pick a location on the <a href="${BASE}#where">home page</a> to see a 7-day forecast, frost risk, soil temperature and rain.`;
+      if (body) body.innerHTML = `Pick a location on the <a href="${pageHref("#where")}">home page</a> to see a 7-day forecast, frost risk, soil temperature and rain.`;
     });
     return;
   }
@@ -411,7 +422,7 @@ async function renderWeather(loc) {
       <p class="small muted">Use soil temperature and frost risk alongside the sowing months – e.g. wait for warm soil before planting out frost-tender crops.</p>`;
   } catch {
     if (seq !== weatherSeq) return;
-    html = `<p class="small muted">Weather is unavailable right now.</p>`;
+    html = `<p class="small muted">${IS_ZIM ? "Live weather is unavailable in the offline ZIM archive." : "Weather is unavailable right now."}</p>`;
   }
   boxes.forEach((b) => { const body = b.querySelector("[data-weather-body]"); if (body) body.innerHTML = html; });
 }
@@ -422,7 +433,7 @@ function renderYourRegion(loc) {
   const crop = box.dataset.crop, name = box.dataset.cropName || crop;
   box.hidden = false;
   if (!loc || !loc.symbol) {
-    box.innerHTML = `<p class="small"><a href="${BASE}#where">Set your location</a> to see which guide fits your climate region and your hardiness zone.</p>`;
+    box.innerHTML = `<p class="small"><a href="${pageHref("#where")}">Set your location</a> to see which guide fits your climate region and your hardiness zone.</p>`;
     return;
   }
   const region = regionOf(loc.symbol);
@@ -444,7 +455,7 @@ function renderYourRegion(loc) {
     h += `<li><a href="${addGuideUrl(crop, region.slug)}" target="_blank" rel="noopener noreferrer">No guide for ${esc(region.name)} yet – write one<span class="visually-hidden"> (opens in new tab)</span></a></li></ul>`;
   }
   if (m?.shifted) h += `<p class="note-flag">Southern hemisphere: the guide's months are for the north – shift by about six months (unverified).</p>`;
-  if (vars.length) h += `<p class="small">Varieties recommended for your region: ${vars.map((v) => `<a href="${BASE}crops/${v.crop}/${v.slug}/">${esc(v.name)}</a>`).join(", ")}</p>`;
+  if (vars.length) h += `<p class="small">Varieties recommended for your region: ${vars.map((v) => `<a href="${pageHref(`crops/${v.crop}/${v.slug}/`)}">${esc(v.name)}</a>`).join(", ")}</p>`;
   box.innerHTML = h;
   renderCropGuides(loc, crop);
 }
@@ -564,7 +575,7 @@ function renderProfileBits() {
   });
   const n = p.favourites.crops.length + p.favourites.varieties.length + p.favourites.guides.length + p.favourites.tools.length;
   document.querySelectorAll("[data-profile-counts]").forEach((el) => {
-    if (n || p.growing.length) el.innerHTML = `<a href="${BASE}profile/">${n} favourite${n === 1 ? "" : "s"} · ${p.growing.length} growing</a>`;
+    if (n || p.growing.length) el.innerHTML = `<a href="${pageHref("profile/")}">${n} favourite${n === 1 ? "" : "s"} · ${p.growing.length} growing</a>`;
     else el.textContent = "No favourites yet — use the heart on any crop, variety, guide or tool.";
   });
 }
@@ -575,7 +586,7 @@ document.addEventListener("click", (e) => {
   if (grow) {
     e.preventDefault();
     const [crop, variety] = grow.dataset.grow.split("/");
-    if (isGrowing(crop, variety || null)) location.href = `${BASE}profile/#growing`;
+    if (isGrowing(crop, variety || null)) location.href = pageHref("profile/#growing");
     else addGrowing(crop, variety || null);
     return;
   }
@@ -676,6 +687,24 @@ renderAll(getLocation());
     input.setAttribute("aria-activedescendant", o[active].id); o[active].scrollIntoView({ block: "nearest" });
   }
   function close() { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; }
+  function zimPages(q) {
+    const nq = q.toLowerCase();
+    const out = [], seen = new Set();
+    for (const r of INDEX.regions || []) {
+      if (r.name.toLowerCase().includes(nq) || r.slug.includes(nq)) {
+        out.push({ url: pageHref(`regions/${r.slug}/`), meta: { title: r.name }, excerpt: "Climate region" });
+      }
+    }
+    for (const g of INDEX.guides || []) {
+      if (seen.has(g.crop)) continue;
+      if (g.name.toLowerCase().includes(nq) || g.crop.includes(nq) || (g.sci && g.sci.toLowerCase().includes(nq))) {
+        seen.add(g.crop);
+        out.push({ url: pageHref(`crops/${g.crop}/`), meta: { title: g.name }, excerpt: g.sci || "Crop" });
+      }
+      if (out.length >= 6) break;
+    }
+    return out.slice(0, 6);
+  }
   function render(q, pages, localHits) {
     let i = 0;
     const opt = (html, attrs) => `<div role="option" id="sg-${i++}" class="sg-opt" ${attrs}>${html}</div>`;
@@ -687,23 +716,25 @@ renderAll(getLocation());
       h += localHits.map((it) => {
         const label = placeLabel(it);
         const page = it.slug && INDEX.placePages?.[it.slug];
-        const pageHref = page ? `${BASE}${String(page).replace(/^\//, "")}` : "";
+        const placeUrl = page ? pageHref(page) : "";
         return opt(`${flagImg(it.cc, BASE, placesData?.countries?.[it.cc]?.[0] || it.cc)} ${esc(label)}`,
-          `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(label)}" data-cc="${esc(it.cc || "")}"${it.slug ? ` data-place="${esc(it.slug)}"` : ""}${pageHref ? ` data-href="${esc(pageHref)}"` : ""}`);
+          `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(label)}" data-cc="${esc(it.cc || "")}"${it.slug ? ` data-place="${esc(it.slug)}"` : ""}${placeUrl ? ` data-href="${esc(placeUrl)}"` : ""}`);
       }).join("");
       h += `<div class="sg-note">Places: GeoNames, CC BY 4.0</div>`;
     } else if (q.length >= 2) {
       h += `<div class="sg-note">No matching cities in the offline list.</div>`;
     }
-    if (extra && extra.q === q) {
-      h += extra.items.length ? extra.items.map((it) => opt(`${flagImg(it.address?.country_code, BASE)} ${esc(it.display_name)}`,
-        `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(it.display_name)}" data-cc="${esc(it.address?.country_code?.toUpperCase() || "")}"`)).join("")
-        : `<div class="sg-note">No extra places found.</div>`;
-      h += `<div class="sg-note">Extra places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, Nominatim</div>`;
-    } else if (q.length >= 3) {
-      h += opt(`Find more places for “${esc(q)}” on OpenStreetMap…`, `data-places="1"`);
+    if (!IS_ZIM) {
+      if (extra && extra.q === q) {
+        h += extra.items.length ? extra.items.map((it) => opt(`${flagImg(it.address?.country_code, BASE)} ${esc(it.display_name)}`,
+          `data-lat="${esc(it.lat)}" data-lon="${esc(it.lon)}" data-label="${esc(it.display_name)}" data-cc="${esc(it.address?.country_code?.toUpperCase() || "")}"`)).join("")
+          : `<div class="sg-note">No extra places found.</div>`;
+        h += `<div class="sg-note">Extra places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, Nominatim</div>`;
+      } else if (q.length >= 3) {
+        h += opt(`Find more places for “${esc(q)}” on OpenStreetMap…`, `data-places="1"`);
+      }
+      h += opt(`All results for “${esc(q)}”`, `data-href="${pageHref(`search/?q=${encodeURIComponent(q)}`)}"`);
     }
-    h += opt(`All results for “${esc(q)}”`, `data-href="${BASE}search/?q=${encodeURIComponent(q)}"`);
     box.innerHTML = h; box.hidden = false; input.setAttribute("aria-expanded", "true"); active = -1;
   }
   async function update() {
@@ -711,10 +742,14 @@ renderAll(getLocation());
     if (q.length < 2) { close(); return; }
     let pages = [], localHits = [];
     try { await loadPlaces(); localHits = searchPlaces(q, 8); } catch {}
-    try {
-      const s = await (await pagefind()).search(q);
-      pages = await Promise.all(s.results.slice(0, 5).map((r) => r.data()));
-    } catch {}
+    if (IS_ZIM) {
+      pages = zimPages(q);
+    } else {
+      try {
+        const s = await (await pagefind()).search(q);
+        pages = await Promise.all(s.results.slice(0, 5).map((r) => r.data()));
+      } catch {}
+    }
     if (my === seq) render(q, pages, localHits);
   }
   async function findPlaces() {
@@ -795,11 +830,11 @@ export async function computeReminders() {
       const wd = (t) => new Date(t + "T12:00").toLocaleDateString("en", { weekday: "long" });
       const frost = days.filter((x) => x.min <= 0), rain = days.reduce((a, x) => a + x.rain, 0);
       const grown = p.growing.map((g) => lc(CROP_NAME(g.crop)));
-      if (frost.length) out.push({ id: `${frost[0].t}:frost`, icon: "snowflake", url: `${BASE}profile/`,
+      if (frost.length) out.push({ id: `${frost[0].t}:frost`, icon: "snowflake", url: pageHref("profile/"),
         text: `Frost forecast ${wd(frost[0].t)} (${Math.round(frost[0].min)} °C) – protect seedlings and tender plants` });
-      if (rain < 5 && Math.max(...days.map((x) => x.max)) >= 18) out.push({ id: `${days[0].t}:dry`, icon: "droplet", url: `${BASE}profile/`,
+      if (rain < 5 && Math.max(...days.map((x) => x.max)) >= 18) out.push({ id: `${days[0].t}:dry`, icon: "droplet", url: pageHref("profile/"),
         text: `Dry week ahead (${rain.toFixed(1)} mm rain forecast)${grown.length ? ` – water ${[...new Set(grown)].slice(0, 3).join(", ")}` : " – water new sowings"}` });
-      if (rain >= 50) out.push({ id: `${days[0].t}:wet`, icon: "cloud-rain", url: `${BASE}profile/`, text: `Very wet week ahead (${Math.round(rain)} mm) – check drainage and watch for slugs and blight` });
+      if (rain >= 50) out.push({ id: `${days[0].t}:wet`, icon: "cloud-rain", url: pageHref("profile/"), text: `Very wet week ahead (${Math.round(rain)} mm) – check drainage and watch for slugs and blight` });
     } catch {}
   }
   return out;
@@ -818,11 +853,11 @@ async function renderBell() {
   const perm = "Notification" in window ? Notification.permission : "unsupported";
   panel.innerHTML = `<div class="bp-head"><strong>Reminders</strong>${unread.length ? `<button type="button" class="link-btn" data-bell-read>Mark all read</button>` : ""}</div>
     ${items.length ? `<ul class="bp-list">${items.map((x) => `<li class="${r.read.includes(x.id) ? "" : "unread"}"><a href="${x.url}" data-rid="${esc(x.id)}">${icon(x.icon)} ${esc(x.text)}</a></li>`).join("")}</ul>`
-      : `<p class="small">${p.location ? "No reminders right now. Add crops to “What I'm growing” on your profile to get sowing and harvest reminders." : `Set your location on the <a href="${BASE}#where">home page</a> and add crops you grow to get reminders.`}</p>`}
+      : `<p class="small">${p.location ? "No reminders right now. Add crops to “What I'm growing” on your profile to get sowing and harvest reminders." : `Set your location on the <a href="${pageHref("#where")}">home page</a> and add crops you grow to get reminders.`}</p>`}
     <div class="bp-foot small">
       ${perm === "unsupported" ? "" : perm === "granted" && r.notify ? "Browser notifications are on while the site is open." :
         perm === "denied" ? "Browser notifications are blocked in your browser settings." : `<button type="button" class="link-btn" data-bell-notify>Notify me in this browser</button>`}
-      · <a href="${BASE}profile/#calendar">Add to my phone calendar (.ics)</a>
+      · <a href="${pageHref("profile/#calendar")}">Add to my phone calendar (.ics)</a>
       <p class="credit">Reminders are worked out in this browser from your profile, your region's calendar and the Open-Meteo forecast. Nothing is sent to a server.</p></div>`;
   // Show new reminders as browser notifications only if the user switched this on.
   if (r.notify && perm === "granted") {
@@ -906,6 +941,7 @@ export function zoneFromC(minC) {
   return `${Math.floor(n / 2) + 1}${n % 2 ? "b" : "a"}`;
 }
 export async function hardinessZone(lat, lon) {
+  if (IS_ZIM) throw new Error("offline ZIM");
   const key = `${(+lat).toFixed(1)},${(+lon).toFixed(1)}`;
   let cache = {}; try { cache = JSON.parse(localStorage.getItem(HZ_KEY)) || {}; } catch {}
   if (cache[key]) return cache[key];
@@ -995,9 +1031,9 @@ async function renderYourClimate(loc) {
   const setLine = (html, show) => lines.forEach((el) => { el.hidden = !show; if (show) el.innerHTML = html; });
   if (!loc || !loc.symbol) {
     const prompt = `<p>Set your location to see your climate region and hardiness zone.</p>
-      <p><a class="button small" href="${BASE}#where">Set location</a></p>`;
+      <p><a class="button small" href="${pageHref("#where")}">Set location</a></p>`;
     boxes.forEach((b) => { b.innerHTML = prompt; });
-    setLine(`Set your location to see your climate region and hardiness zone. <a href="${BASE}#where">Set location</a>`, true);
+    setLine(`Set your location to see your climate region and hardiness zone. <a href="${pageHref("#where")}">Set location</a>`, true);
     return;
   }
   const region = regionOf(loc.symbol) || REGION_BY[loc.region];
@@ -1005,16 +1041,17 @@ async function renderYourClimate(loc) {
   const cc = String(loc.country || "").toUpperCase();
   const countryMeta = (INDEX.countries || {})[cc];
   const countryHTML = countryMeta
-    ? ` · <a href="${BASE}countries/${cc.toLowerCase()}/">${esc(countryMeta.name)}</a>`
+    ? ` · <a href="${pageHref(`countries/${cc.toLowerCase()}/`)}">${esc(countryMeta.name)}</a>`
     : (cc ? ` · ${esc(cc)}` : "");
   const regionHTML = region
-    ? `${swatch(region)}<a href="${BASE}regions/${region.slug}/"><strong>${esc(region.name)}</strong></a>`
+    ? `${swatch(region)}<a href="${pageHref(`regions/${region.slug}/`)}"><strong>${esc(region.name)}</strong></a>`
     : esc(loc.symbol || "Unknown");
   const head = `<p class="kg-big">${regionHTML}</p>
-    <p class="small">${esc(placeName)}${countryHTML}${loc.symbol ? ` · Köppen <a class="kg" href="${BASE}help/#koppen">${esc(loc.symbol)}</a>` : ""} · <a href="${BASE}#where">Change</a></p>
-    <div data-hz-live><p class="small muted">Hardiness zone: working it out…</p></div>`;
+    <p class="small">${esc(placeName)}${countryHTML}${loc.symbol ? ` · Köppen <a class="kg" href="${pageHref("help/#koppen")}">${esc(loc.symbol)}</a>` : ""} · <a href="${pageHref("#where")}">Change</a></p>
+    <div data-hz-live>${IS_ZIM ? "" : `<p class="small muted">Hardiness zone: working it out…</p>`}</div>`;
   boxes.forEach((b) => { b.innerHTML = head; });
   const lineBase = `Your climate: ${region ? esc(region.name) : esc(loc.symbol)}`;
+  if (IS_ZIM) { setLine(lineBase, true); return; }
   setLine(lineBase + " · Hardiness zone: working it out…", true);
   try {
     const h = await hardinessZone(loc.lat, loc.lon);
@@ -1265,16 +1302,16 @@ export function locationSearch(lat, lon, knownSlug) {
 }
 // Public URL for a guide record from the client index (legacy /guides/… pages redirect).
 export function guideHref(g) {
-  if (g && g.url) return `${BASE}${String(g.url).replace(/^\//, "")}`;
-  if (!g) return BASE;
-  return g.variety ? `${BASE}crops/${g.crop}/${g.variety}/${g.region}/` : `${BASE}crops/${g.crop}/${g.region}/`;
+  if (g && g.url) return pageHref(g.url);
+  if (!g) return pageHref("");
+  return pageHref(g.variety ? `crops/${g.crop}/${g.variety}/${g.region}/` : `crops/${g.crop}/${g.region}/`);
 }
 export function favGuideHref(id) {
-  return `${BASE}crops/${String(id).replace(/^\//, "")}/`;
+  return pageHref(`crops/${String(id).replace(/^\//, "")}/`);
 }
 
 export function locationHref(lat, lon, knownSlug) {
-  return `${BASE}${locationSearch(lat, lon, knownSlug)}`;
+  return pageHref(locationSearch(lat, lon, knownSlug));
 }
 
 // ---- Metric / Imperial unit preference (auto-defaults to imperial for US/LR/MM) ----
@@ -1339,7 +1376,7 @@ document.addEventListener("openfarm:location", applyUnits);
 applyUnits();
 
 // ---- Offline PWA Service Worker ----
-if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+if (!IS_ZIM && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register(`${BASE}sw.js`).catch(() => {});
   });

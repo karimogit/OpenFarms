@@ -21,6 +21,12 @@ jobs:
       - run: npm run validate
       - name: Install zim-tools (zimwriterfs & zimcheck)
         run: sudo apt-get update && sudo apt-get install -y zim-tools
+      - name: Cache bundled Wikimedia images
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/openfarms-zim-img
+          key: zim-img-${{ hashFiles('data/images.json') }}
+          restore-keys: zim-img-
       - name: Build and validate openfarms_en_all ZIM archive
         run: npm run build:zim
       - name: Upload ZIM artifact

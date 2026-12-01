@@ -1,5 +1,5 @@
 // Profile page: everything here lives in localStorage (see common.js) – nothing is sent anywhere.
-import { BASE, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS, markCurrentMonth } from "./common.js";
+import { BASE, pageHref, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS, markCurrentMonth } from "./common.js";
 import { icon } from "./icons.js";
 
 const CAT = JSON.parse(document.getElementById("of-catalog").textContent);
@@ -99,10 +99,10 @@ function render() {
   const loc = p.location, region = loc && (regionOf(loc.symbol) || REGION_BY[loc.region]);
   $("#profile-location").innerHTML = loc
     ? `<p><strong>${esc((loc.label || "").split(",")[0] || `${loc.lat}, ${loc.lon}`)}</strong><br><span class="small">${loc.lat}, ${loc.lon}</span></p>
-       ${region ? `<p>${swatch(region)}<a href="${BASE}regions/${region.slug}/">${esc(region.name)}</a> <a class="kg" href="${BASE}help/#koppen" title="Köppen climate class – see Help">${esc(loc.symbol || "")}</a></p>` : ""}
+       ${region ? `<p>${swatch(region)}<a href="${pageHref(`regions/${region.slug}/`)}">${esc(region.name)}</a> <a class="kg" href="${pageHref("help/#koppen")}" title="Köppen climate class – see Help">${esc(loc.symbol || "")}</a></p>` : ""}
        <div id="hz-box"></div>
-       <p class="small"><a data-share-loc href="${BASE}#where">Shareable link</a> · <a href="${BASE}#where">Change location</a></p>`
-    : `<p class="small">No location saved. <a href="${BASE}#where">Find your location</a> on the home page.</p>`;
+       <p class="small"><a data-share-loc href="${pageHref("#where")}">Shareable link</a> · <a href="${pageHref("#where")}">Change location</a></p>`
+    : `<p class="small">No location saved. <a href="${pageHref("#where")}">Find your location</a> on the home page.</p>`;
   if (loc) {
     hardinessZone(loc.lat, loc.lon).then((h) => { const b = $("#hz-box"); if (b) b.innerHTML = hardinessLine(h); }).catch(() => {});
     loadPlaces().then(() => {
@@ -119,12 +119,12 @@ function render() {
 
   const f = p.favourites;
   let h = "";
-  if (f.crops.length) h += `<h3 class="group">Crops</h3><ul class="crop-grid">${f.crops.map((s) => tile(`${BASE}crops/${s}/`, CROP[s]?.img, CROP[s]?.name || s, CROP[s]?.sci, `crop:${s}`)).join("")}</ul>`;
+  if (f.crops.length) h += `<h3 class="group">Crops</h3><ul class="crop-grid">${f.crops.map((s) => tile(pageHref(`crops/${s}/`), CROP[s]?.img, CROP[s]?.name || s, CROP[s]?.sci, `crop:${s}`)).join("")}</ul>`;
   if (f.varieties.length) h += `<h3 class="group">Varieties</h3><ul class="crop-grid">${f.varieties.map((id) => { const v = VAR[id], [c, s] = id.split("/");
-    return tile(`${BASE}crops/${c}/${s}/`, CROP[c]?.img, v?.name || s, v?.cultivarName || CROP[c]?.name, `variety:${id}`); }).join("")}</ul>`;
+    return tile(pageHref(`crops/${c}/${s}/`), CROP[c]?.img, v?.name || s, v?.cultivarName || CROP[c]?.name, `variety:${id}`); }).join("")}</ul>`;
   if (f.guides.length) h += `<h3 class="group">Guides</h3><ul class="crop-grid">${f.guides.map((id) => { const g = GUIDE[id], parts = id.split("/"), c = parts[0], r = parts.at(-1);
     return tile(favGuideHref(parts.join("/")), CROP[c]?.img, g?.title || id, REGION_BY[r]?.name, `guide:${id}`); }).join("")}</ul>`;
-  if (f.tools.length) h += `<h3 class="group">Tools</h3><ul class="crop-grid">${f.tools.map((s) => tile(`${BASE}tools/${s}/`, TOOL[s]?.img, TOOL[s]?.name || s.replace(/-/g, " "), "Tool", `tool:${s}`)).join("")}</ul>`;
+  if (f.tools.length) h += `<h3 class="group">Tools</h3><ul class="crop-grid">${f.tools.map((s) => tile(pageHref(`tools/${s}/`), TOOL[s]?.img, TOOL[s]?.name || s.replace(/-/g, " "), "Tool", `tool:${s}`)).join("")}</ul>`;
   $("#fav-list").innerHTML = h || `<p class="small muted">No favourites yet — use the heart on any crop, variety, guide or tool.</p>`;
 
   const mine = new Set([...f.crops, ...p.growing.map((g) => g.crop), ...f.varieties.map((x) => x.split("/")[0]), ...f.guides.map((x) => x.split("/")[0])]);
