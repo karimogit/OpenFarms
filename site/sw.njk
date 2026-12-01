@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 // Offline-first Service Worker for OpenFarms.
 // Pre-caches the app shell, Köppen climate grid, and GeoNames gazetteer;
 // caches visited same-origin pages and assets so guides work offline in the garden.
-const CACHE = "openfarms-v1";
+const CACHE = "openfarms-v2";
 const BASE = "{{ '/' | url }}";
 const SHELL = [
   BASE,
@@ -15,6 +15,7 @@ const SHELL = [
   BASE + "assets/css/style.css",
   BASE + "assets/favicon.svg",
   BASE + "assets/of-index.js",
+  BASE + "assets/zim-search.json",
   BASE + "assets/js/icons.js",
   BASE + "assets/js/common.js",
   BASE + "assets/js/home.js",

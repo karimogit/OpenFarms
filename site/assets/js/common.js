@@ -1171,6 +1171,7 @@ async function renderYourClimate(loc) {
 })();
 
 // ---- Offline catalog search (crops, varieties, guides, regions, problems, tools, zones, countries) ----
+const normPlace = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 let offlineSearchData = null, offlineSearchLoading = null;
 const KIND_BOOST = { crop: 8, region: 7, problem: 6, tool: 5, variety: 4, guide: 3, zone: 2, country: 1 };
 export async function loadOfflineSearch() {
@@ -1213,7 +1214,6 @@ export function searchOffline(q, limit = 30, kind = null) {
 
 // ---- Offline gazetteer (GeoNames cities15000, CC BY 4.0), lazy-loaded ----
 let placesData = null, placesLoading = null;
-const normPlace = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const CC_ALIAS = { uk: "gb", usa: "us", uae: "ae", holland: "nl" };
 export async function loadPlaces() {
   if (placesData) return placesData;
@@ -1229,51 +1229,63 @@ export function searchPlaces(q, limit = 8) {
   if (!placesData) return [];
   const raw = normPlace(q).trim();
   if (raw.length < 2) return [];
-  const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
-  const nq = parts[0] || raw;
-  const qual = parts.slice(1).join(" ").trim();
-  const qualAlias = CC_ALIAS[qual] || qual;
-  const nqAlias = CC_ALIAS[nq] || nq;
-  const hits = [];
-  if (!qual) {
-    for (const [cc, row] of Object.entries(placesData.countries || {})) {
-      const [name, capital, lat, lon] = row;
-      const nn = normPlace(name), ncc = normPlace(cc);
+  const runQuery = (nq, qual) => {
+    const qualAlias = CC_ALIAS[qual] || qual;
+    const nqAlias = CC_ALIAS[nq] || nq;
+    const hits = [];
+    if (!qual) {
+      for (const [cc, row] of Object.entries(placesData.countries || {})) {
+        const [name, capital, lat, lon] = row;
+        const nn = normPlace(name), ncc = normPlace(cc);
+        let score = 0;
+        if (nn === nq || ncc === nq || ncc === nqAlias) score = 100;
+        else if (nn.startsWith(nq)) score = 85;
+        else if (nn.includes(nq)) score = 50;
+        if (score && lat != null && lon != null) hits.push({ type: "country", name, cc, lat, lon, label: name, pop: row[4] || 0, score: score + 8 });
+      }
+    }
+    for (const c of placesData.cities || []) {
+      const [name, ascii, cc, admin, lat, lon, pop] = c;
       let score = 0;
-      if (nn === nq || ncc === nq || ncc === nqAlias) score = 100;
-      else if (nn.startsWith(nq)) score = 85;
-      else if (nn.includes(nq)) score = 50;
-      if (score && lat != null && lon != null) hits.push({ type: "country", name, cc, lat, lon, label: name, pop: row[4] || 0, score: score + 8 });
+      for (const nm of [name, ascii].filter(Boolean)) {
+        const nn = normPlace(nm);
+        if (nn === nq) score = Math.max(score, 100);
+        else if (nn.startsWith(nq)) score = Math.max(score, 80);
+        else if (nn.split(/[-'\s]/).some((w) => w.startsWith(nq))) score = Math.max(score, 65);
+        else if (nn.includes(nq)) score = Math.max(score, 40);
+      }
+      if (score && qual) {
+        const ncc = normPlace(cc);
+        const countryName = normPlace(placesData.countries?.[cc]?.[0] || "");
+        const adminName = normPlace(admin ? (placesData.admin1?.[`${cc}.${admin}`] || admin) : "");
+        const nadmin = normPlace(admin || "");
+        const qualOk = ncc === qualAlias || nadmin === qual || countryName.includes(qual) || adminName.includes(qual);
+        if (!qualOk) score = 0;
+        else score += 15;
+      }
+      if (score) {
+        const hit = { type: "city", name, ascii, cc, admin, lat, lon, pop, score: score + Math.log10((pop || 0) + 1) };
+        const keyed = placeIndex?.byCoord.get(`${lat},${lon},${cc}`);
+        if (keyed) hit.slug = keyed.slug;
+        hits.push(hit);
+      }
     }
+    hits.sort((a, b) => b.score - a.score || (b.pop || 0) - (a.pop || 0));
+    return hits.slice(0, limit);
+  };
+  const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
+  const first = parts[0] || raw;
+  const qual = parts.slice(1).join(" ").trim();
+  const primary = runQuery(first, qual);
+  if (primary.length || qual || !raw.includes(" ")) return primary;
+  // Support space-separated "City State/Country" queries without a comma (e.g. "London UK", "Portland Oregon").
+  const words = raw.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    const cityPart = words.slice(0, -1).join(" ");
+    const qualPart = words.at(-1);
+    if (cityPart.length >= 2) return runQuery(cityPart, qualPart);
   }
-  for (const c of placesData.cities || []) {
-    const [name, ascii, cc, admin, lat, lon, pop] = c;
-    let score = 0;
-    for (const nm of [name, ascii].filter(Boolean)) {
-      const nn = normPlace(nm);
-      if (nn === nq) score = Math.max(score, 100);
-      else if (nn.startsWith(nq)) score = Math.max(score, 80);
-      else if (nn.split(/[-'\s]/).some((w) => w.startsWith(nq))) score = Math.max(score, 65);
-      else if (nn.includes(nq)) score = Math.max(score, 40);
-    }
-    if (score && qual) {
-      const ncc = normPlace(cc);
-      const countryName = normPlace(placesData.countries?.[cc]?.[0] || "");
-      const adminName = normPlace(admin ? (placesData.admin1?.[`${cc}.${admin}`] || admin) : "");
-      const nadmin = normPlace(admin || "");
-      const qualOk = ncc === qualAlias || nadmin === qual || countryName.includes(qual) || adminName.includes(qual);
-      if (!qualOk) score = 0;
-      else score += 15;
-    }
-    if (score) {
-      const hit = { type: "city", name, ascii, cc, admin, lat, lon, pop, score: score + Math.log10((pop || 0) + 1) };
-      const keyed = placeIndex?.byCoord.get(`${lat},${lon},${cc}`);
-      if (keyed) hit.slug = keyed.slug;
-      hits.push(hit);
-    }
-  }
-  hits.sort((a, b) => b.score - a.score || (b.pop || 0) - (a.pop || 0));
-  return hits.slice(0, limit);
+  return primary;
 }
 export function placeLabel(hit) {
   if (!hit) return "";

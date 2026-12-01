@@ -35,7 +35,9 @@ if (form && input && resultsEl) {
     await Promise.all([loadOfflineSearch(), loadPlaces()]);
     if (seq !== searchSeq) return;
 
-    const catalogHits = activeKind === "place" ? [] : searchOffline(trimmed, 40, activeKind || null);
+    const catalogHits = activeKind === "place"
+      ? searchOffline(trimmed, 10, "country")
+      : searchOffline(trimmed, 40, activeKind || null);
     const placeHits = (!activeKind || activeKind === "place")
       ? searchPlaces(trimmed, activeKind === "place" ? 30 : 12).filter((p) => p.type === "city")
       : [];
@@ -75,17 +77,21 @@ if (form && input && resultsEl) {
     resultsEl.innerHTML = html;
   }
 
-  const debouncedRun = debounce((val) => {
+  function syncUrl(val) {
     try {
       const qs = val.trim() ? `?q=${encodeURIComponent(val.trim())}` : location.pathname;
       history.replaceState(null, "", qs);
     } catch {}
+  }
+  const debouncedRun = debounce((val) => {
+    syncUrl(val);
     runSearch(val);
   }, 150);
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     debouncedRun.cancel();
+    syncUrl(input.value);
     runSearch(input.value);
   });
   input.addEventListener("input", () => debouncedRun(input.value));
