@@ -5,7 +5,25 @@ permalink: /search/
 ---
 <h1>Search</h1>
 {% if isZim %}
-<p>You are browsing the offline OpenFarms ZIM archive. Use your ZIM reader's built-in search tool (e.g. Kiwix search) to find any crop, variety, guide, region, or garden problem.</p>
+<p class="muted">Offline search across all {{ db.stats.crops }} crops, {{ db.stats.varieties }} varieties, {{ db.stats.guides }} growing guides, {{ db.stats.regions }} climate regions, garden problems, tools, and 34,000+ cities.</p>
+<form id="offline-search-form" class="search-main" role="search">
+  <input id="offline-q" type="search" name="q" placeholder="Search crops, varieties, guides, problems, cities…" aria-label="Search OpenFarms offline" autofocus>
+  <button type="submit">Search</button>
+</form>
+<div id="offline-search-filters" class="chips offline-search-filters" role="group" aria-label="Filter results">
+  <button type="button" class="chip" data-kind="" aria-pressed="true">All</button>
+  <button type="button" class="chip" data-kind="crop" aria-pressed="false">Crops</button>
+  <button type="button" class="chip" data-kind="guide" aria-pressed="false">Guides</button>
+  <button type="button" class="chip" data-kind="variety" aria-pressed="false">Varieties</button>
+  <button type="button" class="chip" data-kind="region" aria-pressed="false">Regions</button>
+  <button type="button" class="chip" data-kind="problem" aria-pressed="false">Problems</button>
+  <button type="button" class="chip" data-kind="tool" aria-pressed="false">Tools</button>
+  <button type="button" class="chip" data-kind="place" aria-pressed="false">Places</button>
+</div>
+<p id="offline-search-status" class="small muted" role="status" aria-live="polite">Type at least 2 characters to search offline.</p>
+<div id="offline-search-results"></div>
+<p class="credit">Tip: you can also use your ZIM reader's built-in full-text search to search inside article body text.</p>
+<script type="module" src="{{ '/assets/js/offline-search.js' | url }}"></script>
 {% else %}
 <p class="muted">Full-text search over every crop, variety, guide, region and problem page – it runs entirely in your browser.</p>
 <link href="{{ '/pagefind/pagefind-ui.css' | url }}" rel="stylesheet">

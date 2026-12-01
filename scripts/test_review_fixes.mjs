@@ -117,6 +117,8 @@ const buildZim = read("scripts/build_zim.mjs");
 ok(buildZim.includes("assets/of-index.js") && buildZim.includes("of-catalog") && buildZim.includes('"-X"'),
   "build_zim.mjs rewrites of-index.js and #of-catalog images and checks external dependencies");
 ok(read("eleventy.config.js").includes("window.OPENFARM_ZIM = true;"), "eleventy.config.js sets window.OPENFARM_ZIM in ZIM builds");
+ok(Array.isArray(db.searchIndex) && db.searchIndex.length > 1000, `db.searchIndex covers the full catalog (${db.searchIndex?.length} items)`);
+ok(read("site/search.njk").includes("offline-search.js"), "search.njk renders interactive offline search in ZIM mode");
 
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");

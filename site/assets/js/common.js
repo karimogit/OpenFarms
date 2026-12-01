@@ -687,23 +687,13 @@ renderAll(getLocation());
     input.setAttribute("aria-activedescendant", o[active].id); o[active].scrollIntoView({ block: "nearest" });
   }
   function close() { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; }
-  function zimPages(q) {
-    const nq = q.toLowerCase();
-    const out = [], seen = new Set();
-    for (const r of INDEX.regions || []) {
-      if (r.name.toLowerCase().includes(nq) || r.slug.includes(nq)) {
-        out.push({ url: pageHref(`regions/${r.slug}/`), meta: { title: r.name }, excerpt: "Climate region" });
-      }
-    }
-    for (const g of INDEX.guides || []) {
-      if (seen.has(g.crop)) continue;
-      if (g.name.toLowerCase().includes(nq) || g.crop.includes(nq) || (g.sci && g.sci.toLowerCase().includes(nq))) {
-        seen.add(g.crop);
-        out.push({ url: pageHref(`crops/${g.crop}/`), meta: { title: g.name }, excerpt: g.sci || "Crop" });
-      }
-      if (out.length >= 6) break;
-    }
-    return out.slice(0, 6);
+  const KIND_LABEL = { crop: "Crop", variety: "Variety", guide: "Guide", region: "Climate region", problem: "Problem", tool: "Tool", zone: "Hardiness zone", country: "Country" };
+  function offlinePages(hits) {
+    return hits.map((it) => ({
+      url: pageHref(it.u),
+      meta: { title: it.t },
+      excerpt: esc([KIND_LABEL[it.k] || it.k, it.s].filter(Boolean).join(" · ")),
+    }));
   }
   function render(q, pages, localHits) {
     let i = 0;
@@ -733,8 +723,8 @@ renderAll(getLocation());
       } else if (q.length >= 3) {
         h += opt(`Find more places for “${esc(q)}” on OpenStreetMap…`, `data-places="1"`);
       }
-      h += opt(`All results for “${esc(q)}”`, `data-href="${pageHref(`search/?q=${encodeURIComponent(q)}`)}"`);
     }
+    h += opt(`All results for “${esc(q)}”`, `data-href="${pageHref(`search/?q=${encodeURIComponent(q)}`)}"`);
     box.innerHTML = h; box.hidden = false; input.setAttribute("aria-expanded", "true"); active = -1;
   }
   async function update() {
@@ -743,12 +733,14 @@ renderAll(getLocation());
     let pages = [], localHits = [];
     try { await loadPlaces(); localHits = searchPlaces(q, 8); } catch {}
     if (IS_ZIM) {
-      pages = zimPages(q);
+      try { await loadOfflineSearch(); pages = offlinePages(searchOffline(q, 6)); } catch {}
     } else {
       try {
         const s = await (await pagefind()).search(q);
         pages = await Promise.all(s.results.slice(0, 5).map((r) => r.data()));
-      } catch {}
+      } catch {
+        try { await loadOfflineSearch(); pages = offlinePages(searchOffline(q, 5)); } catch {}
+      }
     }
     if (my === seq) render(q, pages, localHits);
   }
@@ -1178,9 +1170,51 @@ async function renderYourClimate(loc) {
   });
 })();
 
+// ---- Offline catalog search (crops, varieties, guides, regions, problems, tools, zones, countries) ----
+let offlineSearchData = null, offlineSearchLoading = null;
+const KIND_BOOST = { crop: 8, region: 7, problem: 6, tool: 5, variety: 4, guide: 3, zone: 2, country: 1 };
+export async function loadOfflineSearch() {
+  if (offlineSearchData) return offlineSearchData;
+  if (!offlineSearchLoading) {
+    offlineSearchLoading = fetch(BASE + "assets/zim-search.json")
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => {
+        offlineSearchData = (Array.isArray(d) ? d : []).map((it) => ({
+          ...it,
+          _t: normPlace(it.t),
+          _all: normPlace(`${it.t} ${it.s || ""} ${it.x || ""} ${it.u || ""}`),
+        }));
+        return offlineSearchData;
+      })
+      .catch(() => { offlineSearchData = []; return offlineSearchData; });
+  }
+  return offlineSearchLoading;
+}
+export function searchOffline(q, limit = 30, kind = null) {
+  if (!offlineSearchData) return [];
+  const nq = normPlace(q).trim();
+  if (nq.length < 2) return [];
+  const tokens = nq.split(/\s+/).filter(Boolean);
+  const hits = [];
+  for (const it of offlineSearchData) {
+    if (kind && it.k !== kind) continue;
+    if (!tokens.every((tok) => it._all.includes(tok))) continue;
+    let score = 35;
+    if (it._t === nq) score = 120;
+    else if (it._t.startsWith(nq)) score = 95;
+    else if (it._t.split(/[-'\s(),/]+/).some((w) => w.startsWith(nq))) score = 75;
+    else if (it._t.includes(nq)) score = 60;
+    else if (tokens.every((tok) => it._t.includes(tok))) score = 55;
+    hits.push({ ...it, score: score + (KIND_BOOST[it.k] || 0) });
+  }
+  hits.sort((a, b) => b.score - a.score || a.t.localeCompare(b.t));
+  return hits.slice(0, limit);
+}
+
 // ---- Offline gazetteer (GeoNames cities15000, CC BY 4.0), lazy-loaded ----
 let placesData = null, placesLoading = null;
 const normPlace = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const CC_ALIAS = { uk: "gb", usa: "us", uae: "ae", holland: "nl" };
 export async function loadPlaces() {
   if (placesData) return placesData;
   if (!placesLoading) {
@@ -1193,17 +1227,24 @@ export async function loadPlaces() {
 }
 export function searchPlaces(q, limit = 8) {
   if (!placesData) return [];
-  const nq = normPlace(q);
-  if (nq.length < 2) return [];
+  const raw = normPlace(q).trim();
+  if (raw.length < 2) return [];
+  const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
+  const nq = parts[0] || raw;
+  const qual = parts.slice(1).join(" ").trim();
+  const qualAlias = CC_ALIAS[qual] || qual;
+  const nqAlias = CC_ALIAS[nq] || nq;
   const hits = [];
-  for (const [cc, row] of Object.entries(placesData.countries || {})) {
-    const [name, capital, lat, lon] = row;
-    const nn = normPlace(name), ncc = normPlace(cc);
-    let score = 0;
-    if (nn === nq || ncc === nq) score = 100;
-    else if (nn.startsWith(nq)) score = 85;
-    else if (nn.includes(nq)) score = 50;
-    if (score && lat != null && lon != null) hits.push({ type: "country", name, cc, lat, lon, label: name, pop: row[4] || 0, score: score + 8 });
+  if (!qual) {
+    for (const [cc, row] of Object.entries(placesData.countries || {})) {
+      const [name, capital, lat, lon] = row;
+      const nn = normPlace(name), ncc = normPlace(cc);
+      let score = 0;
+      if (nn === nq || ncc === nq || ncc === nqAlias) score = 100;
+      else if (nn.startsWith(nq)) score = 85;
+      else if (nn.includes(nq)) score = 50;
+      if (score && lat != null && lon != null) hits.push({ type: "country", name, cc, lat, lon, label: name, pop: row[4] || 0, score: score + 8 });
+    }
   }
   for (const c of placesData.cities || []) {
     const [name, ascii, cc, admin, lat, lon, pop] = c;
@@ -1214,6 +1255,15 @@ export function searchPlaces(q, limit = 8) {
       else if (nn.startsWith(nq)) score = Math.max(score, 80);
       else if (nn.split(/[-'\s]/).some((w) => w.startsWith(nq))) score = Math.max(score, 65);
       else if (nn.includes(nq)) score = Math.max(score, 40);
+    }
+    if (score && qual) {
+      const ncc = normPlace(cc);
+      const countryName = normPlace(placesData.countries?.[cc]?.[0] || "");
+      const adminName = normPlace(admin ? (placesData.admin1?.[`${cc}.${admin}`] || admin) : "");
+      const nadmin = normPlace(admin || "");
+      const qualOk = ncc === qualAlias || nadmin === qual || countryName.includes(qual) || adminName.includes(qual);
+      if (!qualOk) score = 0;
+      else score += 15;
     }
     if (score) {
       const hit = { type: "city", name, ascii, cc, admin, lat, lon, pop, score: score + Math.log10((pop || 0) + 1) };

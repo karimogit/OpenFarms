@@ -481,6 +481,28 @@ export default function () {
   clientIndex.countries = Object.fromEntries(countries.map((c) => [c.iso2, { name: c.name, url: c.url }]));
   clientIndex.placePages = Object.fromEntries(places.map((p) => [p.slug, p.url]));
 
+  // Compact offline search index (used by ZIM archives and offline fallback when Pagefind is unavailable).
+  const item = (k, t, u, s, x) => {
+    const o = { k, t, u };
+    if (s) o.s = s;
+    if (x) o.x = x;
+    return o;
+  };
+  const searchIndex = [
+    ...crops.map((c) => item("crop", c.name, `/crops/${c.slug}/`, c.scientific_name || TYPE_LABELS[c.type] || c.type,
+      [...(c.aliases || []), TYPE_LABELS[c.type] || c.type, c.family].filter(Boolean).join(" "))),
+    ...varieties.map((v) => item("variety", v.name, v.url, v.cropName,
+      [...(v.synonyms || []), v.cultivarName, v.group].filter(Boolean).join(" "))),
+    ...guides.map((g) => item("guide", g.title, g.url, regionBy[g.region]?.name || g.region,
+      [g.cropName, ...(g.koppen || [])].filter(Boolean).join(" "))),
+    ...regions.map((r) => item("region", r.name, `/regions/${r.slug}/`, (r.koppen || []).join(", "),
+      [r.subtitle, ...(r.examples || [])].filter(Boolean).join(" "))),
+    ...problems.map((p) => item("problem", p.name, `/problems/${p.slug}/`, p.kind || "problem",
+      [p.caused_by, ...(p.affects || [])].filter(Boolean).join(" "))),
+    ...tools.map((t) => item("tool", t.name, t.url, t.categoryLabel, (t.allCategories || []).join(" "))),
+    ...zoneHalf.map((z) => item("zone", z.label, z.url, `${z.min_c} to ${z.max_c} °C (${z.min_f} to ${z.max_f} °F)`, `hardiness ${z.slug}`)),
+    ...countries.map((c) => item("country", c.name, c.url, c.iso2, c.capital || "")),
+  ];
 
   const stats = {
     crops: crops.length, imported: crops.filter((c) => c.origin === "imported").length, curated: crops.filter((c) => c.origin === "curated").length,
@@ -497,5 +519,5 @@ export default function () {
     images: crops.filter((c) => c.image).length,
     countries: countries.length,
   };
-  return { catalog, crops, cropBy, varieties, groups, allVarietyRecords, varietyRedirects, guideRedirects, guides, regions, regionBy, problems, problemBy, companions, rotationGroups, rotationRules, seedSources, tools, toolBy, toolCategories, types, zones: zoneHalf, countries, countryBy, places, placeBySlug, placePageNote: PLACE_PAGE_NOTE, outlineAttribution: outlinesPack.attribution, climateAttribution: climatePack.attribution, kgToRegion: kg2region, clientIndex, stats, typeLabels: TYPE_LABELS };
+  return { catalog, searchIndex, crops, cropBy, varieties, groups, allVarietyRecords, varietyRedirects, guideRedirects, guides, regions, regionBy, problems, problemBy, companions, rotationGroups, rotationRules, seedSources, tools, toolBy, toolCategories, types, zones: zoneHalf, countries, countryBy, places, placeBySlug, placePageNote: PLACE_PAGE_NOTE, outlineAttribution: outlinesPack.attribution, climateAttribution: climatePack.attribution, kgToRegion: kg2region, clientIndex, stats, typeLabels: TYPE_LABELS };
 }
