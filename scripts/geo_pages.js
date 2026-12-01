@@ -153,5 +153,5 @@ export function selectPlacePageCities(cityHits, placesPack) {
 export const PLACE_PAGE_NOTE = (
   "City pages are published for each territory’s capital (when it appears in the GeoNames cities15000 list) " +
   "and for the up to 12 most populous cities already listed on the country page. " +
-  "Other GeoNames cities still work with ?place= links and search, but do not have a standing page."
+  "All 34,000+ GeoNames cities still work with ?place= links and offline search, and automatically link to the nearest city page in the same climate region."
 );

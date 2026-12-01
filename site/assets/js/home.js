@@ -1,5 +1,5 @@
 // Home page: the "your details" panel (location search, map, climate region) and the guide cards.
-import { BASE, IS_ZIM, pageHref, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, guideHref } from "./common.js";
+import { BASE, IS_ZIM, pageHref, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, nearestPlacePage, guideHref } from "./common.js";
 import { flagImg } from "./icons.js";
 import { attachClimateOverlay } from "./climate-overlay.js";
 import { CITY_ZOOM } from "./map-view.js";
@@ -98,11 +98,21 @@ async function choose(lat, lon, label, country, placeSlug) {
     { permanent: true, direction: "top", offset: [-14, -14], className: "region-tip" }).openTooltip();
   const place = (label || "").split(",")[0];
 
+  const directPage = slug && INDEX.placePages?.[slug] ? pageHref(INDEX.placePages[slug]) : null;
+  const nearPage = directPage ? null : await nearestPlacePage(lat, lon, kg.symbol);
+  if (seq !== chooseSeq) return;
+  const cityPageLine = directPage
+    ? `<p class="small">Full city page &amp; calendar: <a href="${esc(directPage)}"><strong>${esc(place || slug)}</strong></a></p>`
+    : nearPage
+      ? `<p class="small">Nearest city page in your climate: <a href="${esc(nearPage.url)}"><strong>${esc(nearPage.place.name)}</strong></a> (${Math.round(nearPage.km)} km · same climate)</p>`
+      : "";
+
   if ($("#climate-box")) $("#climate-box").hidden = false;
   $("#climate-box").innerHTML = `
     <p class="kg-big"><span class="swatch" style="background:${region.color}"></span>
       <a href="${pageHref(`regions/${region.slug}/`)}"><strong>${esc(region.name)}</strong></a></p>
     <p class="small">${place ? `${esc(place)} · ` : ""}Köppen <a class="kg" href="${pageHref("help/#koppen")}" title="Köppen ${kg.symbol}: ${esc(kg.name)}">${kg.symbol}</a> ${esc(kg.name)} – ${esc(kg.desc)}</p>
+    ${cityPageLine}
     <div id="hz-box">${IS_ZIM ? "" : `<p class="small muted">Hardiness zone: working it out…</p>`}</div>
     <p class="hint">${lat}, ${lon}${nearby && !nearby.near ? ` · nearest listed city ${esc(nearby.place.name)} (${Math.round(nearby.km)} km)` : ""}${kg.nearest ? " · nearest land cell used" : ""}. 0.5° grid (~50 km) – mountains and coasts can differ.</p>`;
   if (!IS_ZIM) {

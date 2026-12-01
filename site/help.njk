@@ -10,7 +10,8 @@ description: "How OpenFarms works: climate regions and Köppen codes, hardiness 
   <li><a class="chip" href="#koppen">Climate regions &amp; Köppen codes</a></li>
   <li><a class="chip" href="#hardiness">Hardiness zones</a></li>
   <li><a class="chip" href="#calendar">Planting calendar</a></li>
-  <li><a class="chip" href="#countries">Countries</a></li>
+  <li><a class="chip" href="#countries">Countries &amp; cities</a></li>
+  <li><a class="chip" href="#offline">Offline &amp; Kiwix ZIM</a></li>
   <li><a class="chip" href="#unreviewed">Unreviewed badge</a></li>
   <li><a class="chip" href="#profile">Your profile &amp; exports</a></li>
   <li><a class="chip" href="#notifications">Reminders</a></li>
@@ -38,12 +39,21 @@ The result is cached in this browser. Limits: a 25 km grid smooths out frost poc
 <p><strong>Plant ranges</strong> (e.g. “zones 5–9”) come from cited sources – currently the <a href="https://plants.ces.ncsu.edu/">NC State Extension Gardener Plant Toolbox</a>. Crops without a sourced range show none; we never estimate one. When your zone is outside a plant's range, its page shows a warning.</p>
 
 <h2 id="calendar">The planting calendar</h2>
-<p>A coloured month is a sourced window from that guide: sow indoors, sow outside, plant out, prune, or harvest. Hover or tap the month for a short note. When the guide already records them, the note adds sun and water for sowing outside, spacing for planting out, days to maturity for harvest, and up to two tools listed for that kind of job. It does not add advice the guide does not have.</p>
-<p>On a city page one month can hold more than one job, and the note names those jobs. A southern-hemisphere city shifts a northern guide by six months and says that the shift is unverified.</p>
+<p>A coloured month is a sourced window from that guide: sow indoors, sow outside, plant out, prune, or harvest. The current month is softly highlighted so you can scan what is active now, and setting your location on the home page shows a <em>What to do this month</em> summary strip. Hover or tap a coloured month for a short note (sun, water, spacing, days to maturity and listed tools when the guide records them).</p>
+<p>Major Southern Hemisphere regions (Mediterranean, temperate oceanic, and humid subtropical) include native Southern Hemisphere guides; where a crop only has a northern guide, southern locations shift the calendar by six months and clearly note that the shift is unverified.</p>
+<p>Use the <strong>Units</strong> button in the footer to switch between metric (°C / cm) and imperial (°F / in) at any time, and use your browser’s Print button (Ctrl/Cmd+P) on any guide or your Profile calendar for a clean, ink-friendly cheat sheet.</p>
 
-<h2 id="countries">Countries</h2>
+<h2 id="countries">Countries and cities</h2>
 <p>Each country and territory has a page at <a href="{{ '/countries/' | url }}">/countries/</a> (for example <a href="{{ '/countries/nl/' | url }}">/countries/nl/</a>) with a climate map (Leaflet, with a static SVG fallback), approximate climate-region coverage, a data-only “Grows well here” list of crops that have a sourced guide for those regions, major cities, and seed sources listed for that country. Climate shares are approximate area-weighted fractions of the 0.5° Beck et al. (2018) Köppen grid (CC BY 4.0) assigned with Natural Earth 50m boundaries (public domain). Map outlines are simplified from those Natural Earth boundaries (public domain). Tiny territories use a GeoNames city sample instead of an area share; the method is spelled out on the country page. Names and cities are from GeoNames (CC BY 4.0). Region pages list the countries they cover.</p>
-<p>Selected cities have their own page at <a href="{{ '/places/' | url }}">/places/&lt;slug&gt;/</a>, using the same slugs as <code>?place=</code> links (for example <a href="{{ '/places/amsterdam-nl/' | url }}">/places/amsterdam-nl/</a>). A city page has a map pin, the Köppen climate region at that point, a hardiness zone derived from Open-Meteo ERA5 1991–2020 (labelled as derived, not an official USDA map), a country link, the same data-only “Grows well here” rule, and a sowing and harvest calendar from sourced regional guides. Standing pages cover each territory’s capital (when it is in GeoNames cities15000) and the up to 12 most populous cities already listed on the country page; other cities still work with <code>?place=</code> and search.</p>
+<p>Selected cities have their own standing page at <a href="{{ '/places/' | url }}">/places/&lt;slug&gt;/</a>, using the same slugs as <code>?place=</code> links (for example <a href="{{ '/places/amsterdam-nl/' | url }}">/places/amsterdam-nl/</a>). Standing pages cover each territory’s capital (when it is in GeoNames cities15000) and the up to 12 most populous cities already listed on the country page. All <strong>34,000+ GeoNames cities</strong> work offline in search and with <code>?place=</code> links on the home page; when a city does not have its own standing page, OpenFarms matches its exact climate from the 0.5° grid and automatically links to the nearest city page in the same climate region.</p>
+
+<h2 id="offline">Offline use (PWA &amp; Kiwix ZIM)</h2>
+<p>OpenFarms is designed to work in the garden without an internet connection:</p>
+<ul>
+  <li><strong>Installable web app (PWA):</strong> visiting the website caches the app shell, the global Köppen climate grid, the 34,000+ city gazetteer, and the offline catalog search index in your browser. Visited crop and guide pages remain available offline, and your profile stays in <code>localStorage</code>.</li>
+  <li><strong>Offline Kiwix ZIM archive (<code>openfarms_en_all</code>):</strong> each tagged release builds a complete, self-contained <code>.zim</code> file for <a href="https://kiwix.org/">Kiwix</a> (desktop, Android, iOS, or Raspberry Pi) with bundled crop photos, offline Köppen climate maps, full offline catalog and city search, and local profile/calendar exports.</li>
+  <li><strong>What needs a connection:</strong> live 7-day weather forecasts and on-demand historical ERA5 hardiness calculations (Open-Meteo) require internet access and gracefully hide when offline. All growing guides, calendars, crop hardiness ranges, and climate lookups work 100% offline.</li>
+</ul>
 
 <h2 id="unreviewed">The “Unreviewed” badge</h2>
 <p>Some crop and variety pages come from the original OpenFarm's community data and have not been checked against sources yet. They carry a small <span class="badge unrev">Unreviewed</span> badge. Facts on these pages may be wrong – don't rely on them for edibility or safety, and don't treat wiki-derived spacing or companions as authoritative. Each one has an <em>Improve this page</em> link; once someone checks it against sources it loses the badge.</p>
