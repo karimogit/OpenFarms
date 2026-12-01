@@ -2,16 +2,15 @@
 
 *Growing guides for you.*
 
-**Free and open growing guides, matched to your climate. Find your place, get a
-calendar that fits, and share what you know.**
+**Free and open growing guides, matched to your climate.**
 
 👉 Live demo: **https://karimogit.github.io/OpenFarms/**
 
-Pick a place on the map (or search, or type lat/lon) → OpenFarms looks up its
+Pick a place on the map (or search 34,000+ offline cities, or type lat/lon) → OpenFarms looks up its
 **Köppen-Geiger climate class** in your browser and maps it to one of **15 climate regions**
 that together cover every place on Earth → you get the guides written for your climate region,
-a month-by-month calendar (hover a coloured month for spacing, sun, days or a listed tool, when the guide has them), a 7-day forecast with frost risk and soil temperature, varieties that
-suit your region and seed sources near you. No accounts, no backend, no tracking.
+a "What to do this month" summary, a month-by-month calendar (hover a coloured month for spacing, sun, days or a listed tool, when the guide has them), a 7-day forecast with frost risk and soil temperature, varieties that
+suit your region and seed sources near you. Works offline as a PWA or as a Kiwix `.zim` archive. No accounts, no backend, no tracking.
 
 | | | | |
 |---|---|---|---|
@@ -46,10 +45,11 @@ data/country-climates.json                    Derived country climate-region sha
 data/grin-edibility.json                      GRIN Taxonomy matches applied to crops (public domain; dump not shipped)
 scripts/validate.js                           Schemas + cross-references + region coverage (npm run validate)
 scripts/audit_pages.mjs                       Built HTML + guide coverage report (npm test, after Eleventy)
+scripts/build_zim.mjs                         Builds and validates openfarms_en_all_YYYY-MM.zim for Kiwix (npm run build:zim)
 scripts/backfill_guide_fields.mjs             Backfill spacing/depth/soil from prose or crop records (--write)
 scripts/import_rescue.js                      Imports the CC0 openfarm-crops-rescue dataset (npm run import:rescue)
 scripts/fetch_images.js                       Finds freely licensed Commons photos (npm run images)
-site/                                         Eleventy templates, CSS and small vanilla-JS modules (MIT)
+site/                                         Eleventy templates, PWA (sw.js), offline search, CSS and vanilla-JS modules (MIT)
 ```
 
 Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
@@ -58,16 +58,16 @@ Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
 - Growing guide: `/crops/<crop>/<region>/` (variety-specific: `/crops/<crop>/<variety>/<region>/`). Old `/guides/…` URLs redirect.
 - Tools: `/tools/<tool>/` and category pages `/tools/<category>/`
 - Climate region: `/regions/<region>/` · country: `/countries/<iso2>/` · city: `/places/<slug>/` (for example `/places/amsterdam-nl/`) · hardiness zone: `/zones/<zone>/` (1a–13b)
-- Readable location links: `?place=<city-slug>-<iso2>` (for example `?place=amsterdam-nl`) still work; the same slugs are used for city pages when one exists. The climate sidebar links the country page when a country code is known
+- Readable location links: `?place=<city-slug>-<iso2>` (for example `?place=amsterdam-nl`) work for all 34,214 GeoNames cities offline; cities without a standing page automatically link to the nearest city page in the same climate region.
 - JSON API: `/api/` (docs), `/api/all.json`, `/api/guides.json`, `/api/tools.json`, `/api/countries.json`, `/api/places.json`, `/crops/<crop>.json`, `/regions/<region>.json`, `/countries/<iso2>.json`, `/places/<slug>.json`, `/zones/<zone>.json`
 
 
 **Today:** 347 crops (84 curated, 263 imported; 208 with a sourced GRIN edible use), 194 varieties and
-16 variety groups, 306 sourced guides, 38 tools, 15 climate regions covering all 31 Köppen-Geiger
-classes, country pages for 252 GeoNames countries and territories, and hardiness-zone pages for
-USDA-style zones 1a–13b. 96 crops are fruit, fruit trees, berries or nuts. Twelve of the 15 regions
-currently have at least one guide (tropical rainforest has three). Subpolar oceanic, subtropical highland
-and tundra still have none.
+16 variety groups, 540 sourced guides (including 50 native Southern Hemisphere guides), 13 shared pest/disease
+problems, 38 tools, 15 climate regions covering all 31 Köppen-Geiger classes (with sourced guides across all
+major climate zones including subtropical highland, tundra, tropical rainforest, tropical savanna, and cold desert),
+country pages for 252 GeoNames countries and territories, 34,214 offline GeoNames cities, and hardiness-zone pages
+for USDA-style zones 1a–13b. 96 crops are fruit, fruit trees, berries or nuts.
 Curated guides cite public sources (RHS, University of Minnesota Extension, Colorado State
 University Extension, University of Arizona, Clemson HGIC, UC ANR, UF/IFAS, University of Hawaiʻi
 CTAHR, Jordbruksverket and others) and carry an honest `confidence` rating and `uncertainty` note.
@@ -264,17 +264,23 @@ We'd rather cooperate than compete:
 - [x] 263 crops imported from the CC0 rescue dataset; Commons photos; Pagefind search; Open-Meteo weather
 - [x] 179 regional guides from extension planting calendars (Arizona, Clemson, UF/IFAS, Iowa State, Colorado State, Alaska Fairbanks)
 - [x] Hardiness zones (Open-Meteo ERA5), tools, help page, profile export (JSON, CSV, .ics, Markdown)
-- [x] Starter guides for subtropical highland, tundra and other thin regions (see `scripts/seed_sparse_region_guides.mjs`)
+- [x] Starter & expanded guides for subtropical highland, tundra, tropical rainforest, tropical savanna, and cold desert (540 total guides across 15 regions)
+- [x] Public JSON export (`/api/all.json`, one JSON file per crop and region)
+- [x] Wikidata CC0 taxonomy for extra food crops and cultivar names (names only; no growing advice). OpenPlantDB's bulk file and the Wind River seed-catalogue compilation were reviewed and left out; see [SOURCES.md](SOURCES.md)
+- [x] Offline PWA (`sw.js`, `manifest.webmanifest`), print-friendly cheat sheets, Metric/Imperial toggle, dark mode, and "What to do this month" strip
+- [x] Native southern-hemisphere guides (50 native guides across Mediterranean, temperate oceanic, and humid subtropical Southern Hemisphere climates; other crops fall back to a clearly marked shifted calendar)
+- [x] **Offline ZIM for Kiwix (`openfarms_en_all`):** release-triggered GitHub Action builds a complete offline `.zim` archive (relative links, bundled Commons thumbnails with attribution, full offline catalog + 34,214-city search, offline Köppen maps, `zimwriterfs` + `zimcheck -X` validation) and attaches it to each GitHub release (Kiwix library submission in progress)
 - [ ] More sourced guides for `taxonomy_stub` species pages and subpolar oceanic (Cfc overlaps temperate-oceanic guides today)
 - [ ] Review imported crops one by one and promote them to `origin: curated`
 - [ ] Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0)
-- [ ] Native southern-hemisphere variants (instead of the shifted calendar)
-- [ ] 50 crops × major climate groups; regional reviewers per climate
+- [ ] Expand native southern-hemisphere guides beyond the initial 50; regional reviewers per climate
 - [ ] Translations (Dutch, Swedish, Spanish, …) – the structured format makes this easy
 - [ ] Frost-date and day-length hints; climate-change view (2041–2070 Köppen maps)
-- [x] Public JSON export (`/api/all.json`, one JSON file per crop and region)
-- [x] Wikidata CC0 taxonomy for extra food crops and cultivar names (names only; no growing advice). OpenPlantDB's bulk file and the Wind River seed-catalogue compilation were reviewed and left out; see [SOURCES.md](SOURCES.md)
-- [ ] **Offline ZIM for Kiwix:** for major tagged releases, a release-triggered GitHub Action will build an offline OpenFarms ZIM (relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, graceful offline behaviour for location, calendar and profile). The action will run zimwriterfs and zimcheck and attach the `.zim` to the GitHub release; a later step is to submit it to the Kiwix library.
+
+## Offline use (PWA & Kiwix ZIM)
+
+- **Web PWA:** Visiting the site caches the app shell, Köppen climate grid, 34,214-city gazetteer, and offline search index (`sw.js`), so previously opened guides, location lookups, and your local profile work offline.
+- **Kiwix ZIM (`openfarms_en_all_YYYY-MM.zim`):** Every published GitHub Release triggers `.github/workflows/build-zim.yml`, which builds a single self-contained ZIM archive with all bundled crop/tool thumbnails, offline Köppen climate maps, full offline catalog & city search, and zero external dependencies (`zimcheck -C -I -M -F -P -0 -U -X -L`). You can also build it locally with `npm run build:zim` (requires `zim-tools` or Docker).
 
 ## Sustainability
 
@@ -292,6 +298,8 @@ npm ci
 npm run validate        # check every content file against schema/ + cross-references
 npm run dev             # http://localhost:8080/OpenFarms/ (search needs a full build)
 npm run build           # validate + Eleventy + Pagefind search index into _site/
+npm test                # validate + full regression test suite + page coverage audit
+npm run build:zim       # build and validate offline openfarms_en_all_YYYY-MM.zim
 npm run import:rescue   # re-import the rescue dataset (never touches curated files)
 npm run images          # refresh data/images.json from Wikimedia Commons
 ```

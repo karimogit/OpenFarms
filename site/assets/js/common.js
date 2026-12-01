@@ -1356,6 +1356,26 @@ export function nearestPlace(lat, lon, maxKm = PLACE_NEAR_KM) {
   if (!best) return null;
   return { place: best, km: bestD, near: bestD <= maxKm };
 }
+/** Closest standing city page within maxKm that shares the same climate region. */
+export async function nearestPlacePage(lat, lon, symbol, maxKm = 250) {
+  const pages = INDEX.placePages || {};
+  if (!placeIndex?.bySlug || !Object.keys(pages).length) return null;
+  const targetRegion = symbol ? regionOf(symbol)?.slug : null;
+  const candidates = [];
+  for (const [slug, url] of Object.entries(pages)) {
+    const c = placeIndex.bySlug.get(slug);
+    if (!c) continue;
+    const km = haversineKm(lat, lon, c.lat, c.lon);
+    if (km <= maxKm) candidates.push({ place: c, km, url: pageHref(url) });
+  }
+  candidates.sort((a, b) => a.km - b.km);
+  if (!targetRegion) return candidates[0] || null;
+  for (const cand of candidates.slice(0, 15)) {
+    const kg = await lookup(cand.place.lat, cand.place.lon);
+    if (kg?.region?.slug === targetRegion) return { ...cand, sameClimate: true, symbol: kg.symbol };
+  }
+  return null;
+}
 export function locationSearch(lat, lon, knownSlug) {
   if (knownSlug) return `?place=${encodeURIComponent(knownSlug)}`;
   const n = nearestPlace(lat, lon);
