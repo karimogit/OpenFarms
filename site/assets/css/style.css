@@ -706,6 +706,22 @@ h1, h2, h3 { letter-spacing: -.015em; }
 
 .unit-toggle { font-size: inherit; color: var(--green); text-decoration: underline; padding: 0; border: 0; background: none; cursor: pointer; }
 
+/* ---- Offline search page (ZIM) ---- */
+.offline-search-filters { margin: .75rem 0; gap: .35rem; }
+.offline-search-filters .chip { cursor: pointer; font: inherit; font-size: .85rem; }
+.offline-search-filters .chip[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+.offline-search-list { list-style: none; padding: 0; margin: .5rem 0 1.25rem; display: grid; gap: .4rem; }
+.offline-search-list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .65rem;
+  padding: .6rem .8rem; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; color: inherit; text-decoration: none;
+}
+.offline-search-list a:hover { border-color: var(--green); }
+.os-badge {
+  font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
+  padding: .1rem .45rem; border-radius: 999px; background: var(--green-2); color: var(--green);
+}
+
 /* ---- Print cheat sheet (guides, crops, profile calendar) ---- */
 @media print {
   body { background: #fff !important; color: #000 !important; font-size: 11pt; }

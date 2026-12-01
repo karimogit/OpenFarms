@@ -162,14 +162,20 @@ $("#overlay").addEventListener("change", (e) => {
 $("#coords").addEventListener("submit", (e) => { e.preventDefault(); choose($("#lat").value, $("#lon").value); });
 $("#geo").addEventListener("click", () => navigator.geolocation?.getCurrentPosition((p) => choose(p.coords.latitude, p.coords.longitude, "Your location")));
 
-// Place search: offline GeoNames list first; Nominatim as a fallback if needed.
-$("#search").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const q = $("#q").value.trim(); if (!q) return;
-  const ul = $("#results"); ul.hidden = false; ul.innerHTML = "<li>Searching…</li>";
+// Place search: offline GeoNames gazetteer (34,000+ cities & 252 countries).
+let placeSearchSeq = 0, placeSearchTimer = 0;
+async function runPlaceSearch(q, showEmpty = true) {
+  const ul = $("#results");
+  const trimmed = q.trim();
+  if (trimmed.length < 2) { ul.hidden = true; ul.innerHTML = ""; return; }
+  const seq = ++placeSearchSeq;
+  ul.hidden = false;
+  if (showEmpty) ul.innerHTML = "<li>Searching…</li>";
   try {
     await loadPlaces();
-    const hits = searchPlaces(q, 8);
+    if (seq !== placeSearchSeq) return;
+    const hits = searchPlaces(trimmed, 8);
+    if (!hits.length && !showEmpty) { ul.hidden = true; ul.innerHTML = ""; return; }
     ul.innerHTML = hits.length ? "" : "<li>No matching cities in the offline list – try a bigger city, or coordinates below the map.</li>";
     for (const it of hits) {
       const label = placeLabel(it);
@@ -179,6 +185,15 @@ $("#search").addEventListener("submit", async (e) => {
       li.append(b); ul.append(li);
     }
   } catch { ul.innerHTML = "<li>Search unavailable – enter coordinates below the map.</li>"; }
+}
+$("#search").addEventListener("submit", (e) => {
+  e.preventDefault();
+  clearTimeout(placeSearchTimer);
+  runPlaceSearch($("#q").value, true);
+});
+$("#q").addEventListener("input", () => {
+  clearTimeout(placeSearchTimer);
+  placeSearchTimer = setTimeout(() => runPlaceSearch($("#q").value, false), 180);
 });
 
 const p = new URLSearchParams(location.search);
