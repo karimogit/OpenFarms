@@ -37,7 +37,7 @@ globalThis.CustomEvent = class CustomEvent { constructor(type, init = {}) { this
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
-const { completeLocation, zoneIndex, matchGuides, profileCSV } = await import("../site/assets/js/common.js");
+const { completeLocation, zoneIndex, matchGuides, profileCSV, thumbHTML, pageHref } = await import("../site/assets/js/common.js");
 const { flagImg } = await import("../site/assets/js/icons.js");
 const { default: buildDb } = await import("../site/_data/db.js");
 
@@ -83,6 +83,14 @@ const csv = profileCSV({
 });
 ok(csv.includes("\"'=SUM(A1)\"") && csv.includes("\"'+1\"") && csv.includes("\"'@cmd\""), "profileCSV neutralizes formula prefixes");
 
+// ZIM image resolution and dynamic pageHref helpers.
+ok(thumbHTML({ src: "assets/zim-img/abc.jpg", w: 250, h: 250 }).includes('src="/assets/zim-img/abc.jpg"'),
+  "thumbHTML prefixes ZIM-relative image paths with BASE");
+ok(thumbHTML({ src: "https://example.test/a.jpg", w: 250, h: 250 }).includes('src="https://example.test/a.jpg"'),
+  "thumbHTML keeps external HTTPS image URLs unchanged");
+ok(pageHref("regions/mediterranean/") === "/regions/mediterranean/",
+  "pageHref preserves clean directory URLs outside ZIM mode");
+
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const common = read("site/assets/js/common.js");
 const pick = common.slice(common.indexOf("async function pick"), common.indexOf("input.addEventListener(\"input\""));
@@ -105,6 +113,10 @@ ok(!read("site/assets/js/country-map.js").includes("esc(card.dataset.hzMin)"), "
 const guideTpl = read("site/guide.njk");
 ok(!guideTpl.includes("{{ g.hemisphere }}ern hemisphere{% if"), "guide.njk does not render 'anyern hemisphere'");
 ok(guideTpl.includes("{% if g.variety %}/{{ g.variety }}{% endif %}"), "guide.njk includes variety in data-grow");
+const buildZim = read("scripts/build_zim.mjs");
+ok(buildZim.includes("assets/of-index.js") && buildZim.includes("of-catalog") && buildZim.includes('"-X"'),
+  "build_zim.mjs rewrites of-index.js and #of-catalog images and checks external dependencies");
+ok(read("eleventy.config.js").includes("window.OPENFARM_ZIM = true;"), "eleventy.config.js sets window.OPENFARM_ZIM in ZIM builds");
 
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");
