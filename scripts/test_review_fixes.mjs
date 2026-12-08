@@ -12,7 +12,13 @@ const ls = {
   clear: () => store.clear(),
 };
 const listeners = {};
+const rootAttrs = {};
 const doc = {
+  documentElement: {
+    getAttribute: (k) => rootAttrs[k] ?? null,
+    setAttribute: (k, v) => { rootAttrs[k] = String(v); },
+    removeAttribute: (k) => { delete rootAttrs[k]; },
+  },
   getElementById: (id) => {
     if (id === "of-index") return { textContent: JSON.stringify({ regions: [{ slug: "temperate-oceanic", name: "Temperate oceanic", koppen: ["Cfb"], color: "#64ff50", similar: [] }], guides: [], varieties: [] }) };
     if (id === "of-koppen") return { textContent: JSON.stringify({ classes: [] }) };
@@ -37,7 +43,7 @@ globalThis.CustomEvent = class CustomEvent { constructor(type, init = {}) { this
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
-const { completeLocation, zoneIndex, matchGuides, profileCSV, thumbHTML, pageHref } = await import("../site/assets/js/common.js");
+const { completeLocation, zoneIndex, matchGuides, profileCSV, thumbHTML, pageHref, getTheme, setTheme, setUnits, getUnits } = await import("../site/assets/js/common.js");
 const { flagImg } = await import("../site/assets/js/icons.js");
 const { default: buildDb } = await import("../site/_data/db.js");
 
@@ -137,6 +143,18 @@ ok(db.problems.every((p) => typeof p.prevention === "string" && p.prevention.tri
 ok(db.cropBy.endive?.rotationGroup?.slug === "flexible" && db.cropBy.watermelon?.rotationGroup?.slug === "flexible",
   "cucurbit melons and chicory/endive salads inherit the flexible RHS rotation group");
 ok(base.includes('"/problems/"'), "base layout links to /problems/ in navigation and footer");
+
+// Theme defaults to light and toggles cleanly via setTheme without clobbering units.
+ok(getTheme() === "light" && doc.documentElement.getAttribute("data-theme") === null,
+  "theme defaults to light (white background) with no data-theme attribute");
+setUnits("imperial");
+setTheme("dark");
+ok(getTheme() === "dark" && doc.documentElement.getAttribute("data-theme") === "dark" && getUnits() === "imperial",
+  "setTheme('dark') enables dark theme while preserving saved units");
+setTheme("light");
+ok(getTheme() === "light" && doc.documentElement.getAttribute("data-theme") === null && getUnits() === "imperial",
+  "setTheme('light') restores default light theme");
+ok((base.match(/data-theme-toggle/g) || []).length >= 2, "base.njk exposes theme toggle in header and footer");
 
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");

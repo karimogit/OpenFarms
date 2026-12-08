@@ -979,7 +979,9 @@ async function renderHardinessWarning(loc) {
 // ---- Filters & labels panel (crop and guide card lists); remembered in localStorage ----
 (function cardFilters() {
   const KEY = "openfarm.ui";
-  let ui = {}; try { ui = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  const FILTER_KEYS = ["labels", "withGuide", "reviewed", "perennial", "edible", "flowers"];
+  const readUi = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  let ui = readUi();
   const apply = () => {
     document.body.classList.toggle("show-labels", !!ui.labels);
     let shown = 0, total = 0;
@@ -998,18 +1000,27 @@ async function renderHardinessWarning(loc) {
   };
   document.addEventListener("change", (e) => {
     const cb = e.target.closest("[data-ui]"); if (!cb) return;
-    ui[cb.dataset.ui] = cb.checked; try { localStorage.setItem(KEY, JSON.stringify(ui)); } catch {}
+    ui = readUi();
+    ui[cb.dataset.ui] = cb.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(ui)); } catch {}
     apply();
     flashSaved("Saved");
   });
   document.addEventListener("click", (e) => {
     if (!e.target.closest("[data-ui-reset]")) return;
-    ui = {}; try { localStorage.removeItem(KEY); } catch {} apply();
+    ui = readUi();
+    for (const k of FILTER_KEYS) delete ui[k];
+    document.querySelectorAll("[data-ui]").forEach((cb) => { delete ui[cb.dataset.ui]; });
+    try {
+      if (Object.keys(ui).length) localStorage.setItem(KEY, JSON.stringify(ui));
+      else localStorage.removeItem(KEY);
+    } catch {}
+    apply();
     flashSaved("Saved");
   });
   window.addEventListener("storage", (e) => {
     if (e.key !== KEY && e.key !== null) return;
-    try { ui = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { ui = {}; }
+    ui = readUi();
     apply();
   });
   apply();
@@ -1456,6 +1467,54 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("openfarm:location", applyUnits);
 applyUnits();
+
+// ---- Light / Dark theme preference (defaults to Light; opt-in Dark via toggle) ----
+export function getTheme() {
+  try {
+    const ui = JSON.parse(localStorage.getItem("openfarm.ui")) || {};
+    if (ui.theme === "dark") return "dark";
+  } catch {}
+  return "light";
+}
+export function applyTheme() {
+  const dark = getTheme() === "dark";
+  const root = document.documentElement;
+  if (root) {
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+  }
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    const label = dark ? "Switch to light theme" : "Switch to dark theme";
+    btn.title = label;
+    if (btn.classList?.contains("icon-btn")) {
+      btn.setAttribute("aria-label", label);
+      btn.innerHTML = `${icon(dark ? "sun" : "moon")}<span class="visually-hidden">${label}</span>`;
+    } else {
+      btn.textContent = dark ? "Theme: Dark" : "Theme: Light";
+    }
+  });
+}
+export function setTheme(theme) {
+  const next = theme === "dark" ? "dark" : "light";
+  try {
+    const ui = JSON.parse(localStorage.getItem("openfarm.ui")) || {};
+    ui.theme = next;
+    localStorage.setItem("openfarm.ui", JSON.stringify(ui));
+  } catch {}
+  applyTheme();
+  flashSaved(next === "dark" ? "Theme: Dark" : "Theme: Light");
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-theme-toggle]")) return;
+  setTheme(getTheme() === "dark" ? "light" : "dark");
+});
+window.addEventListener("storage", (e) => {
+  if (e.key !== "openfarm.ui" && e.key !== null) return;
+  applyTheme();
+  applyUnits();
+});
+applyTheme();
 
 // ---- Offline PWA Service Worker ----
 if (!IS_ZIM && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
