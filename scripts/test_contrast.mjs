@@ -44,5 +44,20 @@ ok(/<text class="hw-tc"[^>]*>Crop<\/text>/.test(hw) || /Crop<\/text>/.test(hw), 
 ok(hw.includes("15 climate regions") || /Climate regions/.test(hw), "diagram includes climate regions");
 ok(/Countries/.test(hw) && /Cities/.test(hw) && /Hardiness/.test(hw) && /JSON API/.test(hw), "diagram includes countries, places, zones and API");
 
+// Theme defaults to light (no automatic prefers-color-scheme: dark) and opt-in dark tokens meet WCAG AA.
+ok(!css.includes("prefers-color-scheme: dark"), "style.css does not auto-enable dark mode via prefers-color-scheme");
+ok(/html\s*\{[^}]*color-scheme:\s*light/.test(css), "html defaults to color-scheme: light");
+const darkBlock = css.match(/html\[data-theme="dark"\]\s*\{([^}]+)\}/)?.[1] || "";
+const dTok = (k) => darkBlock.match(new RegExp(`--${k}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+const dBg = dTok("bg"), dInk = dTok("ink"), dMuted = dTok("muted"), dGreen = dTok("green"), dGreen2 = dTok("green-2");
+ok(dBg && dInk && dMuted && dGreen && dGreen2, "opt-in dark theme defines hex color tokens");
+for (const [name, surface] of Object.entries({ "dark --bg": dBg, "dark card #1a231d": "#1a231d", "dark --green-2": dGreen2 })) {
+  if (!surface) continue;
+  ok(contrast(dInk, surface) >= 7, `dark --ink ${dInk} on ${name} ${surface} >= 7:1`);
+  ok(contrast(dMuted, surface) >= 4.5, `dark --muted ${dMuted} on ${name} ${surface} >= 4.5:1`);
+  ok(contrast(dGreen, surface) >= 4.5, `dark --green ${dGreen} on ${name} ${surface} >= 4.5:1`);
+}
+ok(contrast("#0e1610", dGreen) >= 4.5, `dark button text #0e1610 on --green ${dGreen} >= 4.5:1`);
+
 if (failed) { console.error(`\n${failed} contrast/diagram test(s) failed.`); process.exit(1); }
 console.log("✓ contrast and diagram tests passed");

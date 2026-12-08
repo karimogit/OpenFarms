@@ -6,6 +6,7 @@
   <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description or site.short }}">
   <meta name="theme-color" content="#2f6b3a">
+  <script>try{if(JSON.parse(localStorage.getItem("openfarm.ui")||"{}").theme==="dark")document.documentElement.setAttribute("data-theme","dark")}catch{}</script>
   <link rel="manifest" href="{{ '/manifest.webmanifest' | url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
@@ -66,6 +67,8 @@
       <button type="button" class="icon-btn search-toggle" data-search-toggle aria-controls="top-search" aria-expanded="false" title="Search">
         {% set icon = "search" %}{% include "icon.njk" %}<span class="visually-hidden">Search</span></button>
       <div class="top-icons">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" title="Switch to dark theme">
+          {% set icon = "moon" %}{% include "icon.njk" %}<span class="visually-hidden">Switch to dark theme</span></button>
         <button type="button" class="icon-btn bell" data-bell aria-haspopup="dialog" aria-expanded="false" aria-controls="bell-panel" title="Reminders">
           {% set icon = "bell" %}{% include "icon.njk" %}<span class="visually-hidden">Reminders</span><span class="count" data-bell-count hidden></span></button>
         <div id="bell-panel" class="bell-panel" role="dialog" aria-label="Reminders" hidden></div>
@@ -85,7 +88,8 @@
   <footer class="foot">
     <p><a href="{{ '/contribute/' | url }}">About</a> · <a href="{{ '/help/' | url }}">Help</a> · <a href="{{ '/problems/' | url }}">Pests &amp; protection</a> · <a href="{{ '/countries/' | url }}">Countries</a> · <a href="{{ '/places/' | url }}">Places</a> · <a href="{{ '/zones/' | url }}">Zones</a> · <a href="{{ '/crops/' | url }}#seed-sources">Seed sources</a> · <a href="{{ site.repo }}">GitHub</a>
       · © {{ site.attribution }} · <a href="{{ site.repo }}/blob/main/LICENSE">MIT</a> · content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-      · <button type="button" class="link-btn unit-toggle" data-unit-toggle title="Switch between metric (°C, cm) and imperial (°F, in)">Units: °C / cm</button></p>
+      · <button type="button" class="link-btn unit-toggle" data-unit-toggle title="Switch between metric (°C, cm) and imperial (°F, in)">Units: °C / cm</button>
+      · <button type="button" class="link-btn theme-toggle" data-theme-toggle aria-pressed="false" title="Switch to dark theme">Theme: Light</button></p>
   </footer>
   <script id="of-koppen" type="application/json">{{ koppen | json | safe }}</script>
   <script>window.OPENFARM_BASE = "{{ '/' | url }}"; window.OPENFARM_REPO = "{{ site.repo }}";</script>
