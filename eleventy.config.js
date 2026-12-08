@@ -58,6 +58,7 @@ const placeOut = (p) => ({
   country: { iso2: p.cc, name: p.countryName, url: p.countryUrl },
   admin: p.adminName || null, lat: p.lat, lon: p.lon, population: p.population || 0,
   climate: (p.kg && p.region) ? { koppen: p.kg.symbol, nearest: !!p.kg.nearest, region: p.region.slug, region_name: p.region.name } : null,
+  daylight: p.daylight || null,
   grows_well: (p.growsWell || []).flatMap((g) => g.crops.map((c) => ({ crop: c.slug, name: c.name, region: g.slug, guide: c.guideUrl, hardiness: c.hardiness || null }))),
   calendar_shifted: !!p.calendarShifted,
 });

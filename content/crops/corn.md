@@ -1,45 +1,44 @@
 ---
 slug: corn
 name: Corn
+aliases: [Maize, Sweetcorn]
 scientific_name: "Zea mays"
 family: Poaceae
 wikidata: Q11575
 type: grain
-origin: imported
+lifecycle: annual
+origin: curated
 sun: full
-sowing_method: Direct seed outdoors
-size:
-  spread_cm: 60
-  row_spacing_cm: 76
-  height_cm: 290
-rescue:
-  slug: corn
-  wayback_url: 'https://web.archive.org/web/20211127092140/https://openfarm.cc/en/crops/corn'
-  captured: '20211127'
-  taxon: Species
-  companions_unverified:
-    - geranium
-    - wine-cap-mushroom
+water: moderate
+propagation: [seed, transplant]
+temperature:
+  frost_tender: true
+  note: Warm-season frost-tender grass; sow or plant out only after frost danger has passed and soil has warmed, especially for supersweet cultivars (RHS / CSU Extension).
 edible: true
 edible_parts: [oil]
 toxic: true
-sources:
-  - usda-grin
-  - openfarm-rescue
-license: CC0-1.0
-imported: '2026-11-11'
-note: >-
-  Imported from the CC0 OpenFarm rescue dataset. These are community wiki facts, unverified – never use them
-  for edibility, foraging or plant-safety decisions. Improve them with a sourced pull request.
+field_sources:
+  edible: [usda-grin]
+  edible_parts: [usda-grin]
+  toxic: [usda-grin]
 seed_saving:
   pollination: wind
   cycle: annual
   isolation_m: [1610, 3220]
   min_plants: 100
   viability_years: 6
-  cross_note: "Seed matures 6\u20138 weeks after the eating stage."
+  cross_note: "Seed matures 6–8 weeks after the eating stage."
   sources:
     - seed-matters-chart
+sources:
+  - usda-grin
+  - rhs-sweetcorn
+  - csu-veg-planting-guide
+license: CC-BY-SA-4.0
+authors: [OpenFarms contributors]
+last_reviewed: '2026-12-08'
 tools: [hoe, wheel-hoe, garden-line, soil-thermometer]
 ---
-Corn is a large grain plant, or tall grass, first domesticated about 10,000 years ago by indigenous peoples in Southern Mexico. The leafy stalk produces ears after pollination. Depending on the variety, the corn can be eaten fresh, or dried and ground into cornmeal.
+Corn (maize / sweetcorn) is a tall, warm-season annual grass domesticated in southern Mexico and grown worldwide for fresh sweetcorn cobs, dry grain and cornmeal, or popping corn. Because corn is wind-pollinated rather than insect-pollinated, always plant in a square block of short rows rather than one single row so pollen falls evenly onto the silks—otherwise cobs fill sparsely.
+
+Keep supersweet sweetcorn isolated from standard sweetcorn, field maize, or popcorn (cross-pollination turns supersweet kernels starchy in the same season). Water thoroughly during tasselling, silking, and cob swell, and test fresh sweetcorn kernels when silks brown—harvest at the milky stage when sugar is highest.

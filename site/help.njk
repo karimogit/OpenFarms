@@ -8,7 +8,7 @@ description: "How OpenFarms works: climate regions and Köppen codes, hardiness 
 <h1>Help</h1>
 <nav class="toc" aria-label="On this page"><ul class="chips">
   <li><a class="chip" href="#koppen">Climate regions &amp; Köppen codes</a></li>
-  <li><a class="chip" href="#hardiness">Hardiness zones</a></li>
+  <li><a class="chip" href="#hardiness">Hardiness, frost &amp; daylight</a></li>
   <li><a class="chip" href="#calendar">Planting calendar</a></li>
   <li><a class="chip" href="#countries">Countries &amp; cities</a></li>
   <li><a class="chip" href="#offline">Offline &amp; Kiwix ZIM</a></li>
@@ -30,12 +30,13 @@ Every code on the site links to its region; hover it to see the full name.</p>
 {% for c in koppen.classes %}{% if c and db.kgToRegion[c[0]] %}<tr id="kg-{{ c[0] }}"><td><a class="kg" href="{{ ('/regions/' + db.kgToRegion[c[0]] + '/') | url }}" title="Köppen {{ c[0] }}: {{ c[1] }}">{{ c[0] }}</a></td><td>{{ c[1] }} <span class="small muted">– {{ c[2] }}</span></td><td><a href="{{ ('/regions/' + db.kgToRegion[c[0]] + '/') | url }}">{{ db.regionBy[db.kgToRegion[c[0]]].name }}</a></td></tr>{% endif %}{% endfor %}
 </tbody></table>
 
-<h2 id="hardiness">Hardiness zones</h2>
+<h2 id="hardiness">Hardiness zones, frost dates and daylight</h2>
 <p>Each zone from 1a to 13b has its own page, with the temperature range and every crop in this catalogue whose <em>sourced</em> range includes that half-zone: see <a href="{{ '/zones/' | url }}">Hardiness zones</a>. Crops with no sourced range are not listed on any zone page. A range given as a whole zone covers both halves.</p>
 <p>A plant hardiness zone (USDA-style) describes how cold winters get: it is based on the <strong>average yearly extreme minimum temperature</strong>.
 Zone 1 starts at −51.1 °C (−60 °F); each zone is 10 °F (about 5.6 °C) wide and split into a colder <em>a</em> and a warmer <em>b</em> half (for example 8b = −9.4 to −6.7 °C).</p>
-<p><strong>Your zone</strong> is worked out in your browser: OpenFarms asks the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo historical weather API</a> (ERA5 reanalysis, about 25 km grid, CC BY 4.0) for the daily minimum temperatures of 1991–2020 at your location, takes the coldest night of each year and averages them.
-The result is cached in this browser. Limits: a 25 km grid smooths out frost pockets, valleys and city heat, and reanalysis tends to be a little milder than station records in cold spots – treat the zone as a guide, not a guarantee.</p>
+<p><strong>Your zone and typical frost dates</strong> are worked out in your browser from one cached lookup: OpenFarms asks the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo historical weather API</a> (ERA5 reanalysis, about 25 km grid, CC BY 4.0) for the daily minimum temperatures of 1991–2020 at your location, averages each year’s coldest night for the hardiness zone, and takes the median last spring and first autumn frost (≤ 0 °C / 32 °F) and frost-free season length across those 30 years.
+Limits: a 25 km grid smooths out frost pockets, valleys and city heat, and reanalysis tends to be a little milder than station records in cold spots – treat both the zone and median frost dates as a guide, not a guarantee, and check the 7-day forecast before planting out tender crops.</p>
+<p><strong>Daylight and photoperiod hints</strong> (today’s daylight hours, summer solstice peak, winter solstice low, and whether your latitude has a <em>long-day summer</em>, <em>intermediate-day summer</em>, or <em>short-day year-round</em> regime) are computed offline in your browser directly from your latitude and the date. Photoperiod matters for bulbing onions (choosing long-day, intermediate, or short-day cultivars) and for bolting in spinach, radishes and brassicas during long midsummer days.</p>
 <p><strong>Plant ranges</strong> (e.g. “zones 5–9”) come from cited sources – currently the <a href="https://plants.ces.ncsu.edu/">NC State Extension Gardener Plant Toolbox</a>. Crops without a sourced range show none; we never estimate one. When your zone is outside a plant's range, its page shows a warning.</p>
 
 <h2 id="calendar">The planting calendar</h2>
@@ -51,8 +52,8 @@ The result is cached in this browser. Limits: a 25 km grid smooths out frost poc
 <p>OpenFarms is designed to work in the garden without an internet connection:</p>
 <ul>
   <li><strong>Installable web app (PWA):</strong> visiting the website caches the app shell, the global Köppen climate grid, the 34,000+ city gazetteer, and the offline catalog search index in your browser. Visited crop and guide pages remain available offline, and your profile stays in <code>localStorage</code>.</li>
-  <li><strong>Offline Kiwix ZIM archive (<code>openfarms_en_all</code>):</strong> browse and download the complete, self-contained <code>.zim</code> file in the <a href="https://browse.community.library.kiwix.org/#lang=&amp;q=openfarms">Kiwix Community Library</a> for <a href="https://kiwix.org/">Kiwix</a> (desktop, Android, iOS, or Raspberry Pi), with bundled crop photos, offline Köppen climate maps, full offline catalog and city search, and local profile/calendar exports.</li>
-  <li><strong>What needs a connection:</strong> live 7-day weather forecasts and on-demand historical ERA5 hardiness calculations (Open-Meteo) require internet access and gracefully hide when offline. All growing guides, calendars, crop hardiness ranges, and climate lookups work 100% offline.</li>
+  <li><strong>Offline Kiwix ZIM archive (<code>openfarms_en_all</code>):</strong> browse and download the complete, self-contained <code>.zim</code> file in the <a href="https://browse.community.library.kiwix.org/#lang=&amp;q=openfarms">Kiwix Community Library</a> for <a href="https://kiwix.org/">Kiwix</a> (desktop, Android, iOS, or Raspberry Pi), with bundled crop photos, offline Köppen climate maps, full offline catalog and city search, offline daylight/photoperiod hints, and local profile/calendar exports.</li>
+  <li><strong>What needs a connection:</strong> live 7-day weather forecasts and on-demand historical ERA5 hardiness/frost calculations (Open-Meteo) require internet access and gracefully hide when offline. All growing guides, calendars, crop hardiness ranges, daylight hints, and climate lookups work 100% offline.</li>
 </ul>
 
 <h2 id="unreviewed">The “Unreviewed” badge</h2>

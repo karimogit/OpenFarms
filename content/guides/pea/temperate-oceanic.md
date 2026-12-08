@@ -4,7 +4,6 @@ region: temperate-oceanic
 title: Pea in temperate oceanic climates
 koppen:
   - Cfb
-  - Cfc
 hemisphere: north
 reference_location: United Kingdom
 calendar:

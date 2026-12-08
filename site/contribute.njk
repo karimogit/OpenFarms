@@ -34,7 +34,7 @@ permalink: /contribute/
   <li><strong>Guide</strong> (file <code>content/guides/&lt;crop&gt;/&lt;region&gt;.md</code>, URL <code>/crops/&lt;crop&gt;/&lt;region&gt;/</code>) – how to grow one crop in one climate region: month calendar, spacing, suggested varieties, local problems. Old <code>/guides/…</code> URLs redirect here.</li>
   <li><strong>Climate regions</strong> – 15 regions grouping Köppen–Geiger classes (Beck et al. 2018). A place looks up its class in the browser and maps to one region.</li>
   <li><strong>Countries</strong> (<code>/countries/&lt;iso2&gt;/</code>) and <strong>cities / places</strong> (<code>/places/&lt;slug&gt;/</code>, or <code>?place=</code> on the home map) – climate share, maps, and “grows well here” lists derived only from sourced guides.</li>
-  <li><strong>Hardiness zones</strong> – derived for a place from Open-Meteo ERA5 1991–2020 and labelled with official USDA 5 °F bounds; not an official USDA map.</li>
+  <li><strong>Hardiness, frost dates and daylight</strong> – hardiness zones and median 1991–2020 frost windows are derived for a place from Open-Meteo ERA5 (labelled with official USDA 5 °F bounds; not an official USDA map), while daylight hours and photoperiod bands are computed offline from latitude.</li>
   <li><strong>Shared files</strong> – <a href="{{ '/problems/' | url }}">pests &amp; non-chemical protection</a>, <a href="{{ '/tools/' | url }}">tools</a>, companion pairs (with evidence level), rotation notes, and <a href="{{ '/crops/' | url }}#seed-sources">seed sources</a> are written once and reused when a source supports them.</li>
   <li><strong>Sources and API</strong> – every record names its sources and licence. Machine-readable JSON is published for each crop, region, country, place and zone, plus a dump at <a href="{{ '/api/all.json' | url }}">/api/all.json</a>. See the <a href="{{ '/api/' | url }}">API reference</a>.</li>
 </ul>
@@ -47,15 +47,6 @@ permalink: /contribute/
   Edible-part fields, when present, come from a cited authority and are for cultivated crops, not for identifying wild plants or foraging.
   Page credits come from git history (“Edited by”); the Sources list is published references only.
   The full policy, allowlist and exclusions are in <a href="{{ site.repo }}/blob/main/SOURCES.md">SOURCES.md</a>.</p>
-
-<h2 id="roadmap">Roadmap</h2>
-<ul class="roadmap">
-  <li>Expand sourced growing guides for remaining species pages and under-represented regions, from credible regional sources, without inventing values.</li>
-  <li>Review imported wiki-derived crop fields (spacing, sun, sowing, prose) against published sources and promote records to <code>origin: curated</code>.</li>
-  <li>Expand native southern-hemisphere guides beyond the initial 50, with regional reviewers per climate.</li>
-  <li>Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0).</li>
-  <li>Translations, frost-date and day-length hints, and a climate-change view using 2041–2070 Köppen maps.</li>
-</ul>
 
 <h2 id="credits">Data and credits</h2>
 <p>OpenFarms stands on other open work. Required attributions:</p>

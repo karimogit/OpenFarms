@@ -43,7 +43,7 @@ globalThis.CustomEvent = class CustomEvent { constructor(type, init = {}) { this
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
-const { completeLocation, zoneIndex, matchGuides, profileCSV, thumbHTML, pageHref, getTheme, setTheme, setUnits, getUnits } = await import("../site/assets/js/common.js");
+const { completeLocation, zoneIndex, matchGuides, profileCSV, thumbHTML, pageHref, getTheme, setTheme, setUnits, getUnits, dayLengthHours, photoperiodInfo, computeFrostWindow, frostLine } = await import("../site/assets/js/common.js");
 const { flagImg } = await import("../site/assets/js/icons.js");
 const { default: buildDb } = await import("../site/_data/db.js");
 
@@ -137,7 +137,7 @@ const oniGuide = db.guides.find((g) => g.crop === "onion" && g.region === "tempe
 const appGuide = db.guides.find((g) => g.crop === "apple" && g.region === "temperate-oceanic");
 ok(cabGuide?.problemList.some((p) => p.slug === "flea-beetles"), "cabbage guide inherits flea-beetles from crop problems");
 ok(oniGuide?.problemList.some((p) => p.slug === "onion-fly"), "onion guide inherits onion-fly from crop problems");
-ok(appGuide?.problemList.some((p) => p.slug === "codling-moth"), "apple guide inherits codling-moth from crop problems");
+ok(appGuide?.problemList.some((g) => g.slug === "codling-moth"), "apple guide inherits codling-moth from crop problems");
 ok(db.problems.every((p) => typeof p.prevention === "string" && p.prevention.trim().length > 10),
   `all ${db.problems.length} problems include a concise non-chemical prevention summary`);
 ok(db.cropBy.endive?.rotationGroup?.slug === "flexible" && db.cropBy.watermelon?.rotationGroup?.slug === "flexible",
@@ -155,6 +155,56 @@ setTheme("light");
 ok(getTheme() === "light" && doc.documentElement.getAttribute("data-theme") === null && getUnits() === "imperial",
   "setTheme('light') restores default light theme");
 ok((base.match(/data-theme-toggle/g) || []).length >= 2, "base.njk exposes theme toggle in header and footer");
+setUnits("metric");
+
+// All 15 climate regions have primary sourced guides (including subpolar-oceanic Cfc), and staple crops are curated.
+ok(db.stats.regionsWithGuides === 15 && db.regionBy["subpolar-oceanic"]?.guides.some((x) => x.primary),
+  `all 15 climate regions have primary sourced guides (subpolar-oceanic has ${db.regionBy["subpolar-oceanic"]?.guides.filter((x) => x.primary).length})`);
+ok(db.stats.curated >= 100 && ["onion", "pea", "basil", "parsley", "carrot", "lettuce", "cabbage", "broccoli"].every((s) => db.cropBy[s]?.origin === "curated"),
+  `core staple crops promoted to origin: curated (${db.stats.curated} curated total)`);
+ok(!read("README.md").includes("## Roadmap") && !read("site/contribute.njk").includes('id="roadmap"'),
+  "Roadmap section removed from README.md and About page");
+
+// Offline day-length / photoperiod hints & median 1991–2020 frost window calculations.
+const amsPhoto = photoperiodInfo(52.374, new Date("2026-06-21T12:00:00Z"));
+const eqPhoto = photoperiodInfo(0.0, new Date("2026-06-21T12:00:00Z"));
+const sydPhoto = photoperiodInfo(-33.868, new Date("2026-12-21T12:00:00Z"));
+ok(amsPhoto.summerH > 16.5 && amsPhoto.winterH < 8.1 && amsPhoto.band === "long-day summer",
+  `Amsterdam photoperiod is long-day summer (${amsPhoto.summerH.toFixed(1)}h / ${amsPhoto.winterH.toFixed(1)}h)`);
+ok(Math.abs(eqPhoto.summerH - 12.1) < 0.25 && eqPhoto.band === "short-day year-round",
+  `Equatorial photoperiod is short-day year-round (${eqPhoto.summerH.toFixed(2)}h)`);
+ok(sydPhoto.todayH > 14.2 && dayLengthHours(-33.868, 355) > dayLengthHours(-33.868, 172),
+  "Southern Hemisphere summer peak occurs in December");
+ok(db.placeBySlug["amsterdam-nl"]?.daylight?.band === "long-day summer",
+  "standing city pages precompute daylight bounds and photoperiod band");
+
+const mkSeries = (startYear, years, fn) => {
+  const times = [], mins = [];
+  for (let y = startYear; y < startYear + years; y++) {
+    for (let d = 0; d < 365; d++) {
+      const dt = new Date(Date.UTC(y, 0, 1 + d));
+      const iso = dt.toISOString().slice(0, 10);
+      times.push(iso);
+      mins.push(fn(dt.getUTCMonth() + 1, dt.getUTCDate()));
+    }
+  }
+  return { times, mins };
+};
+const nh = mkSeries(2000, 20, (m, d) => ((m < 4 || (m === 4 && d <= 15) || m > 10 || (m === 10 && d >= 20)) ? -2 : 8));
+const nhFrost = computeFrostWindow(nh.times, nh.mins, 52.37);
+ok(nhFrost?.kind === "window" && nhFrost.last === "Apr 15" && nhFrost.first === "Oct 20" && nhFrost.frostFreeDays > 180,
+  `Northern Hemisphere frost window extracted (${nhFrost?.last} .. ${nhFrost?.first}, ${nhFrost?.frostFreeDays}d)`);
+ok(frostLine({ frost: nhFrost }).includes("last ~Apr 15") && frostLine({ frost: nhFrost }).includes("first ~Oct 20"),
+  "frostLine formats spring and autumn median frost dates");
+
+const sh = mkSeries(2000, 22, (m, d) => ((m >= 6 && m <= 8 && !(m === 8 && d > 25)) ? -1.5 : 9));
+const shFrost = computeFrostWindow(sh.times, sh.mins, -43.53);
+ok(shFrost?.kind === "window" && shFrost.last === "Aug 25" && shFrost.first === "Jun 1" && shFrost.frostFreeDays > 270,
+  `Southern Hemisphere frost window crosses Jan cleanly (${shFrost?.last} .. ${shFrost?.first}, ${shFrost?.frostFreeDays}d)`);
+
+const trop = mkSeries(2000, 20, () => 22);
+ok(computeFrostWindow(trop.times, trop.mins, 1.35)?.kind === "rare",
+  "frost-free tropical series classifies as kind: rare");
 
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");

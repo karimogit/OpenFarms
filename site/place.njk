@@ -41,11 +41,16 @@ eleventyComputed:
   <p>No classified land cell was found on the 0.5° Beck et al. (2018) grid near this point. That is a data gap, not a claim that the place has no climate.</p>
   {% endif %}
 
+  {% if p.daylight %}
+  <div data-daylight="{{ p.lat }}">
+    <p class="small daylight-line"><strong>Daylight:</strong> summer peak {{ p.daylight.summer }} · winter low {{ p.daylight.winter }} <span class="muted">({{ p.daylight.band }})</span></p>
+  </div>
+  {% endif %}
   <div data-place-hardiness data-lat="{{ p.lat }}" data-lon="{{ p.lon }}">
-    <p class="small muted">Derived hardiness zone: working it out from Open-Meteo ERA5 (1991–2020)…</p>
+    <p class="small muted">Derived hardiness zone &amp; typical frost dates: working it out from Open-Meteo ERA5 (1991–2020)…</p>
   </div>
   <noscript>
-    <p class="small muted">The derived hardiness zone is the average of each year’s coldest night, 1991–2020, from Open-Meteo ERA5 reanalysis (CC BY 4.0), labelled with official USDA 5 °F half-zone bounds. It is computed in the browser from that existing method and needs JavaScript. It is not an official USDA zone map for this city.</p>
+    <p class="small muted">The derived hardiness zone and median 1991–2020 frost dates are computed from Open-Meteo ERA5 reanalysis (CC BY 4.0), labelled with official USDA 5 °F half-zone bounds. They are computed in the browser and need JavaScript. This is not an official USDA zone map for this city.</p>
   </noscript>
 
   {% set growsWell = p.growsWell %}

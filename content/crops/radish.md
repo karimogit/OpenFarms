@@ -5,27 +5,17 @@ scientific_name: "Raphanus sativus"
 family: Brassicaceae
 wikidata: Q7224565
 type: vegetable
-origin: imported
-sun: full
-sowing_method: Direct seed outdoors
-size:
-  spread_cm: 8
-  row_spacing_cm: 10
-  height_cm: 15
-rescue:
-  slug: radish
-  wayback_url: 'https://web.archive.org/web/20221006163825/https://openfarm.cc/en/crops/radish'
-  captured: '20221006'
-  taxon: Species
+lifecycle: annual
+origin: curated
+sun: full-partial
+water: moderate
+propagation: [seed]
+temperature:
+  frost_tender: false
+  note: Fast cool-season brassica; spring and autumn weather grows crisp mild roots, whereas midsummer heat and dry soil trigger bolting and pithy, pungent roots (RHS).
 edible: true
-sources:
-  - usda-grin
-  - openfarm-rescue
-license: CC0-1.0
-imported: '2026-11-11'
-note: >-
-  Imported from the CC0 OpenFarm rescue dataset. These are community wiki facts, unverified – never use them
-  for edibility, foraging or plant-safety decisions. Improve them with a sourced pull request.
+field_sources:
+  edible: [usda-grin]
 seed_saving:
   pollination: insect
   cycle: annual
@@ -35,6 +25,15 @@ seed_saving:
   cross_note: "Can cross with wild radish."
   sources:
     - seed-matters-chart
-tools: [broadfork, hoe, garden-line, stirrup-hoe]
+sources:
+  - usda-grin
+  - rhs-radishes
+  - csu-veg-planting-guide
+license: CC-BY-SA-4.0
+authors: [OpenFarms contributors]
+last_reviewed: '2026-12-08'
+tools: [broadfork, hoe, garden-line, stirrup-hoe, row-cover]
 ---
-Radishes are fast-growing cool season root vegetables in the Brassica family. Their taproots come in variety of shapes, sizes, and colors and have a sharp, spicy taste. They are usually eaten raw and added to salads. Radishes need cool weather and moist soil - they do not do well in hot, dry environments. More growing information is available in individual species entries.
+Radishes are fast-growing cool-season brassicas spanning two main groups: small **salad radishes**, which mature in 3–5 weeks from spring and late-summer sowings (making ideal catch crops and row markers), and larger **winter / daikon (mooli) radishes**, sown from midsummer onward in deeper soil for autumn and winter storage.
+
+Sow thinly straight into moist, weed-free soil so seedlings never crowd—crowded or drought-stressed radishes fail to bulb and bolt quickly—and cover young beds with fine insect mesh where flea beetles or root maggots are active.
