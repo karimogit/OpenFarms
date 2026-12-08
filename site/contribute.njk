@@ -14,6 +14,7 @@ permalink: /contribute/
   dry seasons, season length – not just winter cold like USDA zones. The {{ koppen.classes.length - 1 }} Köppen classes are
   grouped into {{ db.regions.length }} <a href="{{ '/regions/' | url }}">climate regions</a>, so every place on Earth gets one.
   Where a crop has no guide for your region yet, you see the guide from the most similar region, clearly labelled.</p>
+<p><strong>Works offline too:</strong> OpenFarms runs offline as an installable web app (PWA) and as a complete offline ZIM archive for <a href="https://kiwix.org/">Kiwix</a> – download it from the <a href="https://browse.community.library.kiwix.org/#lang=&amp;q=openfarms">Kiwix Community Library</a>.</p>
 {% include "how-it-works.njk" %}
 
 <h2>Contribute</h2>
@@ -34,7 +35,7 @@ permalink: /contribute/
   <li><strong>Climate regions</strong> – 15 regions grouping Köppen–Geiger classes (Beck et al. 2018). A place looks up its class in the browser and maps to one region.</li>
   <li><strong>Countries</strong> (<code>/countries/&lt;iso2&gt;/</code>) and <strong>cities / places</strong> (<code>/places/&lt;slug&gt;/</code>, or <code>?place=</code> on the home map) – climate share, maps, and “grows well here” lists derived only from sourced guides.</li>
   <li><strong>Hardiness zones</strong> – derived for a place from Open-Meteo ERA5 1991–2020 and labelled with official USDA 5 °F bounds; not an official USDA map.</li>
-  <li><strong>Shared files</strong> – <a href="{{ '/problems/' | url }}">pests &amp; diseases</a>, <a href="{{ '/tools/' | url }}">tools</a>, companion pairs (with evidence level), rotation notes, and <a href="{{ '/crops/' | url }}#seed-sources">seed sources</a> are written once and reused when a source supports them.</li>
+  <li><strong>Shared files</strong> – <a href="{{ '/problems/' | url }}">pests &amp; non-chemical protection</a>, <a href="{{ '/tools/' | url }}">tools</a>, companion pairs (with evidence level), rotation notes, and <a href="{{ '/crops/' | url }}#seed-sources">seed sources</a> are written once and reused when a source supports them.</li>
   <li><strong>Sources and API</strong> – every record names its sources and licence. Machine-readable JSON is published for each crop, region, country, place and zone, plus a dump at <a href="{{ '/api/all.json' | url }}">/api/all.json</a>. See the <a href="{{ '/api/' | url }}">API reference</a>.</li>
 </ul>
 
@@ -49,12 +50,11 @@ permalink: /contribute/
 
 <h2 id="roadmap">Roadmap</h2>
 <ul class="roadmap">
-  <li>Fill growing guides for climate regions that still have few or none, from credible regional sources, without inventing values.</li>
+  <li>Expand sourced growing guides for remaining species pages and under-represented regions, from credible regional sources, without inventing values.</li>
   <li>Review imported wiki-derived crop fields (spacing, sun, sowing, prose) against published sources and promote records to <code>origin: curated</code>.</li>
-  <li>A richer rotation and neighbours view, as those features land.</li>
-  <li>Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0), and add native southern-hemisphere calendars.</li>
-  <li>Translations, frost-date and day-length hints, and a climate-change view using later Köppen maps.</li>
-  <li><strong>Offline ZIM for Kiwix.</strong> For major tagged releases, a release-triggered GitHub Action will build an offline OpenFarms ZIM: relative links, small bundled Commons images with attribution, Kiwix search instead of Pagefind, and graceful offline behaviour for location, calendar and profile. The action will run zimwriterfs and zimcheck, then attach the <code>.zim</code> to the GitHub release. A later step is to submit it to the Kiwix library.</li>
+  <li>Expand native southern-hemisphere guides beyond the initial 50, with regional reviewers per climate.</li>
+  <li>Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0).</li>
+  <li>Translations, frost-date and day-length hints, and a climate-change view using 2041–2070 Köppen maps.</li>
 </ul>
 
 <h2 id="credits">Data and credits</h2>
