@@ -4,6 +4,7 @@ name: Blossom end rot
 kind: disorder
 caused_by: Local calcium shortage in the fruit, almost always due to irregular watering
 affects: [tomato, eggplant, bell-pepper, chili-pepper]
+prevention: Water regularly and consistently (and mulch beds) so the root zone never dries out unevenly, especially in pots and growing bags.
 sources: [rhs-blossom-end-rot]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

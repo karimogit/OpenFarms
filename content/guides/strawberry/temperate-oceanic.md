@@ -48,7 +48,7 @@ last_reviewed: '2026-11-11'
 soil:
   ericaceous: true
   drainage: free-draining
-  notes: '- Fertile, well-drained, slightly acidic soil in a sheltered, sunny spot away from frost pockets.'
+  notes: 'Fertile, well-drained, slightly acidic soil in a sheltered, sunny spot away from frost pockets.'
 sowing_depth_cm:
   - 0
   - 0.5

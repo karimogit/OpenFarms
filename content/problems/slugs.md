@@ -23,7 +23,11 @@ affects:
   - basil
   - cucumber
   - zucchini
+  - endive
+  - chicory
+  - radicchio
 conditions: 'Damp, mild nights, heavy mulch, and newly emerged seedlings or transplants.'
+prevention: 'Raise vulnerable crops in modules before planting out, water in the morning, hand-pick on damp evenings, and encourage frogs, birds, and ground beetles.'
 sources:
   - rhs-slugs
 license: CC-BY-SA-4.0

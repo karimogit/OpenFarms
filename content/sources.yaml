@@ -474,5 +474,80 @@ nsw-dpi-central-west:
   license: all-rights-reserved
   use: citation
   note: "Southern hemisphere vegetable growing seasons for Central West New South Wales (Cfb/Cfa), Australia. Checked 30 November 2026."
-
-
+rhs-flea-beetles:
+  title: "Flea beetles on brassicas and allied plants"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/flea-beetles-on-brassicas-and-allied-plants
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+umn-flea-beetles:
+  title: "Flea beetles"
+  publisher: University of Minnesota Extension
+  url: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/flea-beetles
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-glasshouse-whitefly:
+  title: "Glasshouse whitefly"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/glasshouse-whitefly
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-cabbage-whitefly:
+  title: "Cabbage whitefly"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/cabbage-whitefly
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-spider-mite:
+  title: "Glasshouse red spider mite"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/glasshouse-red-spider-mite
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+umn-spider-mites:
+  title: "Twospotted spider mites in home gardens"
+  publisher: University of Minnesota Extension
+  url: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-codling-moth:
+  title: "Codling moth"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/codling-moth
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+umn-codling-moth:
+  title: "Codling moths in home orchards"
+  publisher: University of Minnesota Extension
+  url: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/codling-moths
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-onion-fly:
+  title: "Onion fly"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/biodiversity/onion-fly
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+umn-root-maggots:
+  title: "Cabbage and onion maggots"
+  publisher: University of Minnesota Extension
+  url: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/root-maggots
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-biological-control:
+  title: "Biological control in the garden"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/prevention-protection/biological-control-garden
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."

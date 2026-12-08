@@ -1,8 +1,40 @@
 ---
 layout: base.njk
-title: Pests, diseases and disorders
+title: Pests, diseases and non-chemical protection
 permalink: /problems/
+description: "Sourced pest, disease, and disorder pages plus core non-chemical crop protection and grower techniques."
 ---
-<h1>Pests, diseases and disorders</h1>
-<p>Shared problem pages, linked from every crop and guide they affect – written once, reused everywhere.</p>
-<ul class="guide-list">{% for p in db.problems %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a> <span class="muted">{{ p.kind }} · {% for c in p.affects %}{{ db.cropBy[c].name }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>{% endfor %}</ul>
+<article class="prose" data-pagefind-body>
+<h1>Pests, diseases &amp; non-chemical protection</h1>
+<p>Shared problem pages linked from every crop and growing guide they affect, focused on cultural, physical, and biological management rather than routine chemical sprays.</p>
+
+<nav class="toc" aria-label="On this page"><ul class="chips">
+  <li><a class="chip" href="#pests">Insect &amp; mollusc pests</a></li>
+  <li><a class="chip" href="#diseases">Diseases</a></li>
+  <li><a class="chip" href="#disorders">Disorders</a></li>
+  <li><a class="chip" href="#techniques">Non-chemical techniques</a></li>
+</ul></nav>
+
+<h2 id="pests">Insect &amp; mollusc pests</h2>
+<ul class="guide-list">{% for p in db.problems %}{% if p.kind == "pest" %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a>{% if p.prevention %}: {{ p.prevention }}{% endif %} <span class="small muted">({% for c in p.affects %}{{ db.cropBy[c].name }}{% if not loop.last %}, {% endif %}{% endfor %})</span></li>{% endif %}{% endfor %}</ul>
+
+<h2 id="diseases">Diseases</h2>
+<ul class="guide-list">{% for p in db.problems %}{% if p.kind == "disease" %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a>{% if p.prevention %}: {{ p.prevention }}{% endif %} <span class="small muted">({% for c in p.affects %}{{ db.cropBy[c].name }}{% if not loop.last %}, {% endif %}{% endfor %})</span></li>{% endif %}{% endfor %}</ul>
+
+<h2 id="disorders">Physiological disorders</h2>
+<ul class="guide-list">{% for p in db.problems %}{% if p.kind == "disorder" %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a>{% if p.prevention %}: {{ p.prevention }}{% endif %} <span class="small muted">({% for c in p.affects %}{{ db.cropBy[c].name }}{% if not loop.last %}, {% endif %}{% endfor %})</span></li>{% endif %}{% endfor %}</ul>
+
+<section id="techniques" class="rotation-box">
+  <h2>Core non-chemical protection &amp; growing techniques</h2>
+  <p class="small">Most field and garden pest pressure is prevented before it starts by combining rotation, physical exclusion, watering habits, and predator habitat.</p>
+  <ul>
+    <li><strong>Physical exclusion (mesh, netting &amp; fleece):</strong> Use fine insect-proof mesh (0.8–1.4 mm) or lightweight <a href="{{ '/tools/row-cover/' | url }}">row covers</a> sealed to the soil from sowing to block <a href="{{ '/problems/carrot-fly/' | url }}">carrot fly</a>, <a href="{{ '/problems/onion-fly/' | url }}">onion fly</a>, and <a href="{{ '/problems/flea-beetles/' | url }}">flea beetles</a>; use 4–7 mm butterfly netting held clear of leaves on hoops for <a href="{{ '/problems/cabbage-caterpillars/' | url }}">cabbage caterpillars</a>. Always rotate beds before covering so overwintering pests do not emerge underneath, and uncover insect-pollinated crops at flowering.</li>
+    <li><strong>Crop rotation:</strong> Move plant families between beds each year (every crop and guide page shows its RHS rotation group) to starve soil-borne pests and diseases such as <a href="{{ '/problems/club-root/' | url }}">club root</a>, <a href="{{ '/problems/onion-fly/' | url }}">onion fly</a>, and <a href="{{ '/problems/carrot-fly/' | url }}">carrot fly</a>.</li>
+    <li><strong>Watering &amp; airflow:</strong> Water at the base early in the morning so foliage dries before nightfall, and space or prune crops for air movement—reducing <a href="{{ '/problems/downy-mildew/' | url }}">downy mildew</a>, <a href="{{ '/problems/powdery-mildew/' | url }}">powdery mildew</a>, <a href="{{ '/problems/grey-mould/' | url }}">grey mould</a>, <a href="{{ '/problems/late-blight/' | url }}">late blight</a>, and overnight <a href="{{ '/problems/slugs/' | url }}">slug</a> activity.</li>
+    <li><strong>Mulching &amp; steady moisture:</strong> Organic mulch (straw, compost, leaf mould) evens out root-zone moisture to prevent <a href="{{ '/problems/blossom-end-rot/' | url }}">blossom end rot</a> and drought-driven <a href="{{ '/problems/spider-mites/' | url }}">spider mites</a>, and keeps ripening fruit off wet soil.</li>
+    <li><strong>Sturdy transplants, timing &amp; sanitation:</strong> Raise vulnerable seedlings in modules before planting out so they withstand <a href="{{ '/problems/slugs/' | url }}">slugs</a>, <a href="{{ '/problems/flea-beetles/' | url }}">flea beetles</a>, and <a href="{{ '/problems/club-root/' | url }}">club root</a>; incorporate fresh manure or green manure 3–4 weeks ahead of planting alliums; clear fallen orchard leaves and diseased crop debris promptly.</li>
+    <li><strong>Predators &amp; targeted biological controls:</strong> Tolerate light <a href="{{ '/problems/aphids/' | url }}">aphid</a> or <a href="{{ '/problems/whitefly/' | url }}">whitefly</a> numbers so ladybirds, hoverflies, lacewings, ground beetles, birds, and native parasitoid wasps establish. Under glass, targeted biological controls (<em>Encarsia formosa</em> for glasshouse whitefly, <em>Phytoseiulus persimilis</em> for spider mites, or soil nematodes for vine weevil) work best when broad-spectrum sprays are avoided.</li>
+  </ul>
+  <p class="small muted">Summarised from <a href="https://www.rhs.org.uk/vegetables/crop-rotation">RHS Crop rotation</a>, <a href="https://www.rhs.org.uk/prevention-protection/biological-control-garden">RHS Biological control</a>, <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/flea-beetles">UMN Extension Flea beetles</a>, and <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/root-maggots">UMN Extension Cabbage &amp; onion maggots</a>.</p>
+</section>
+</article>

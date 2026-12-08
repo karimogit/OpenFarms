@@ -46,7 +46,8 @@ eleventyComputed:
     {% endif %}
     {% if g.problemList.length %}
     <h2>Watch out for</h2>
-    <ul>{% for p in g.problemList %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}">{{ p.name }}</a>{% if p.conditions %} – <span class="small">{{ p.conditions }}</span>{% endif %}</li>{% endfor %}</ul>
+    <ul class="problem-tips">{% for p in g.problemList %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a>{% if p.prevention %} – <span class="small">{{ p.prevention }}</span>{% elif p.conditions %} – <span class="small">{{ p.conditions }}</span>{% endif %}</li>{% endfor %}</ul>
+    <p class="small muted">More <a href="{{ '/problems/#techniques' | url }}">non-chemical protection &amp; grower techniques</a>.</p>
     {% endif %}
 
     {% include "rotation.njk" %}

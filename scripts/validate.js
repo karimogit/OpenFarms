@@ -171,11 +171,26 @@ for (const g of guides) {
   if (g.data.confidence === "high" && !(age <= 3)) warn(g.file, `confidence "high" last_reviewed is older than 3 years (review and update last_reviewed)`);
 }
 
+const RAW_MD = /(^|\n)\s*(#{1,6}\s|[-*]\s)|\*\*/;
+const checkPlainText = (file, field, val) => {
+  if (typeof val === "string" && RAW_MD.test(val)) {
+    fail(file, `${field} is rendered as plain text and must not contain raw Markdown headings, bullets, or **bold**`);
+  }
+};
+for (const g of guides) {
+  checkPlainText(g.file, "watering_note", g.data.watering_note);
+  checkPlainText(g.file, "soil.notes", g.data.soil?.notes);
+  checkPlainText(g.file, "seed_saving_note", g.data.seed_saving_note);
+  checkPlainText(g.file, "uncertainty", g.data.uncertainty);
+}
+
 // Problems, seed sources, companions
 for (const p of problems) {
   if (!check(V.problem, p.data, p.file)) continue;
   if (p.data.slug !== p.slug) fail(p.file, `slug must equal file name "${p.slug}"`);
   for (const c of p.data.affects) if (!cropSlugs.has(c)) fail(p.file, `unknown crop "${c}"`);
+  checkPlainText(p.file, "conditions", p.data.conditions);
+  checkPlainText(p.file, "prevention", p.data.prevention);
   checkSources(p.file, p.data.sources);
 }
 const seedSources = loadSeedSources();

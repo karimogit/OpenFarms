@@ -144,7 +144,7 @@ export default function () {
       examplePlaces: region.examplePlaces, exampleCountries: exampleCountriesOf(region.examplePlaces), examplesText: region.examples,
       sources: resolveSources(d.sources, registry),
       varietyList: (d.varieties || []).map((s) => varieties.find((v) => v.crop === d.crop && v.slug === s)),
-      problemList: (d.problems || []).map((s) => problemBy[s]),
+      problemList: [],
       // Other climate regions this guide's Köppen classes reach into.
       alsoRegions: [...new Set(d.koppen.map((k) => kg2region[k]).filter((r) => r !== d.region))].map((r) => regionBy[r]),
     };
@@ -164,7 +164,15 @@ export default function () {
   }
 
   for (const p of problems) for (const c of p.affects) cropBy[c]?.problemList.push(p);
-  for (const c of crops) for (const s of c.problems || []) if (!c.problemList.includes(problemBy[s])) c.problemList.push(problemBy[s]);
+  for (const c of crops) for (const s of c.problems || []) if (problemBy[s] && !c.problemList.includes(problemBy[s])) c.problemList.push(problemBy[s]);
+  for (const g of guides) {
+    const seen = new Set();
+    const merged = [];
+    for (const p of [...(g.problems || []).map((s) => problemBy[s]), ...(cropBy[g.crop]?.problemList || [])]) {
+      if (p && !seen.has(p.slug)) { seen.add(p.slug); merged.push(p); }
+    }
+    g.problemList = merged;
+  }
   const companions = loadCompanions().map((c) => ({ ...c, sources: resolveSources(c.sources, registry) }));
   for (const c of companions) {
     const [a, b] = c.crops;
@@ -496,9 +504,9 @@ export default function () {
     ...guides.map((g) => item("guide", g.title, g.url, regionBy[g.region]?.name || g.region,
       [g.cropName, ...(g.koppen || [])].filter(Boolean).join(" "))),
     ...regions.map((r) => item("region", r.name, `/regions/${r.slug}/`, (r.koppen || []).join(", "),
-      [r.subtitle, ...(r.examples || [])].filter(Boolean).join(" "))),
+      [r.subtitle, r.examples].filter(Boolean).join(" "))),
     ...problems.map((p) => item("problem", p.name, `/problems/${p.slug}/`, p.kind || "problem",
-      [p.caused_by, ...(p.affects || [])].filter(Boolean).join(" "))),
+      [p.caused_by, p.prevention, ...(p.affects || [])].filter(Boolean).join(" "))),
     ...tools.map((t) => item("tool", t.name, t.url, t.categoryLabel, (t.allCategories || []).join(" "))),
     ...zoneHalf.map((z) => item("zone", z.label, z.url, `${z.min_c} to ${z.max_c} °C (${z.min_f} to ${z.max_f} °F)`, `hardiness ${z.slug}`)),
     ...countries.map((c) => item("country", c.name, c.url, c.iso2, c.capital || "")),

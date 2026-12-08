@@ -40,9 +40,9 @@ groups:
     sources: [rhs-crop-rotation]
   - slug: flexible
     name: Grown where convenient
-    crops: [cucumber, zucchini, pumpkin, squash, lettuce, corn]
+    crops: [cucumber, zucchini, pumpkin, squash, cantaloupe, honeydew-melon, watermelon, lettuce, endive, chicory, radicchio, corn]
     notes: >-
-      The RHS says cucurbits (courgettes, pumpkins, squashes, cucumbers), salads (endive,
+      The RHS says cucurbits (courgettes, pumpkins, squashes, cucumbers, melons), salads (endive,
       lettuce and chicory) and sweetcorn can be grown wherever convenient, merely avoiding
       growing them too often in the same place. They are not in the three-year potato/brassica
       sequence. Perennial vegetables such as rhubarb and asparagus do not fit into the rotation.

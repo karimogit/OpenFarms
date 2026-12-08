@@ -13,6 +13,7 @@ eleventyComputed:
   <h1>{{ p.name }} {% if p.scientific_name %}<em class="sci">{{ p.scientific_name }}</em>{% endif %}</h1>
   <p class="sci-line">{{ p.kind | capitalize }}{% if p.caused_by %} · {{ p.caused_by }}{% endif %}</p>
   {% if p.conditions %}<p><strong>When:</strong> {{ p.conditions }}</p>{% endif %}
+  {% if p.prevention %}<p><strong>Non-chemical protection:</strong> {{ p.prevention }}</p>{% endif %}
   <p><strong>Affects:</strong> {% for c in p.affects %}<a href="{{ ('/crops/' + c + '/') | url }}">{{ db.cropBy[c].name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   <div class="body">{{ p.html | safe }}</div>
   <h2>Sources</h2>

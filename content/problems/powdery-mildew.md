@@ -18,6 +18,7 @@ affects:
   - black-currant
   - lettuce
 conditions: 'Dry soil at the roots combined with humid, still air around crowded foliage.'
+prevention: 'Keep roots evenly watered and mulched in dry spells, space or prune for airflow, and choose resistant varieties.'
 sources:
   - rhs-powdery-mildews
 license: CC-BY-SA-4.0

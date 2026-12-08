@@ -17,6 +17,7 @@ affects:
   - turnip
   - radish
 conditions: 'Warm, sunny weather from late spring through early autumn when adults lay eggs on brassica leaves.'
+prevention: 'Cover brassicas with 4–7 mm butterfly netting held clear of foliage on hoops; check leaf undersides weekly and rub off eggs.'
 sources:
   - rhs-cabbage-caterpillars
 license: CC-BY-SA-4.0

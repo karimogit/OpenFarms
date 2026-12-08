@@ -42,9 +42,9 @@ authors:
 last_reviewed: '2026-11-11'
 soil:
   drainage: free-draining
-  notes: |-
-    Choose a sunny, sheltered spot that is not prone to
-    late frosts, which damage the blossom, in fertile soil that drains freely.
+  notes: >-
+    Choose a sunny, sheltered spot that is not prone to late frosts, which damage the blossom,
+    in fertile soil that drains freely.
 tools:
   - trowel
   - pruning-shears

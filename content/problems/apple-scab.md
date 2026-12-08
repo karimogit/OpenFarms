@@ -6,6 +6,7 @@ kind: disease
 caused_by: Fungus
 affects: [apple]
 conditions: Spreads by airborne and rain-splashed spores from mid-spring; overwinters on fallen leaves and infected twigs.
+prevention: Choose scab-resistant varieties and clear fallen leaves in autumn to cut next spring's spores.
 sources: [rhs-apple-scab]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

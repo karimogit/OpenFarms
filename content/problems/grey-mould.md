@@ -6,6 +6,7 @@ kind: disease
 caused_by: Fungus
 affects: [strawberry]
 conditions: Prolonged cool, wet weather during flowering; flowers wet for more than 12 hours.
+prevention: Space plants in full sun, water at ground level early in the day, mulch under fruit with straw, and pick off rotting berries promptly.
 sources: [umn-strawberries, rhs-grey-mould]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

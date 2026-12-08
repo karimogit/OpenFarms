@@ -21,6 +21,7 @@ affects:
   - rhubarb
   - radish
 conditions: 'Prolonged leaf wetness, cool damp nights, and crowded foliage.'
+prevention: 'Water at the base in the morning, space plants for airflow, rotate susceptible beds, and clear infected debris.'
 sources:
   - rhs-downy-mildews
 license: CC-BY-SA-4.0
