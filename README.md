@@ -63,15 +63,16 @@ Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
 - JSON API: `/api/` (docs), `/api/all.json`, `/api/guides.json`, `/api/tools.json`, `/api/countries.json`, `/api/places.json`, `/crops/<crop>.json`, `/regions/<region>.json`, `/countries/<iso2>.json`, `/places/<slug>.json`, `/zones/<zone>.json`
 
 
-**Today:** 347 crops (84 curated, 263 imported; 208 with a sourced GRIN edible use), 194 varieties and
-16 variety groups, 540 sourced guides (including 50 native Southern Hemisphere guides), 18 shared pest/disease
-problems, 38 tools, 15 climate regions covering all 31 Köppen-Geiger classes (with sourced guides across all
-major climate zones including subtropical highland, tundra, tropical rainforest, tropical savanna, and cold desert),
+**Today:** 347 crops (100 curated, 247 imported; 208 with a sourced GRIN edible use), 194 varieties and
+16 variety groups, 548 sourced guides (including 50 native Southern Hemisphere guides), 18 shared pest/disease
+problems with non-chemical prevention, 38 tools, primary sourced guides across **all 15 climate regions** covering all
+31 Köppen-Geiger classes (including subpolar oceanic, subtropical highland, tundra, tropical rainforest, tropical savanna,
+and cold desert), offline daylight/photoperiod hints, derived ERA5 hardiness zones and median 1991–2020 frost windows,
 country pages for 252 GeoNames countries and territories, 34,214 offline GeoNames cities, and hardiness-zone pages
 for USDA-style zones 1a–13b. 96 crops are fruit, fruit trees, berries or nuts.
 Curated guides cite public sources (RHS, University of Minnesota Extension, Colorado State
-University Extension, University of Arizona, Clemson HGIC, UC ANR, UF/IFAS, University of Hawaiʻi
-CTAHR, Jordbruksverket and others) and carry an honest `confidence` rating and `uncertainty` note.
+University Extension, University of Arizona, Clemson HGIC, UC ANR, UF/IFAS, University of Alaska Fairbanks Extension,
+University of Hawaiʻi CTAHR, Jordbruksverket and others) and carry an honest `confidence` rating and `uncertainty` note.
 
 ### Climate regions
 
@@ -115,12 +116,13 @@ Every guide has a `confidence` of `high`, `medium` or `low` in its frontmatter (
 
 `npm run validate` enforces the mechanical part: `high` fails with fewer than two distinct publishers or a review older than three years. Whether a source is regional is checked in review. Confidence is not shown on the public site (cards, overviews or guide pages).
 
-## Hardiness zones
+## Hardiness zones, frost dates and daylight
 
 USDA-style zones (average yearly extreme minimum temperature; zone 1 starts at −60 °F, 10 °F per zone, a/b halves).
-The visitor's zone is computed in the browser from the [Open-Meteo historical weather API](https://open-meteo.com/en/docs/historical-weather-api)
-(ERA5 reanalysis, ~25 km, CC BY 4.0): the coldest daily minimum of each year 1991–2020, averaged, cached in localStorage.
-Limits: the coarse grid smooths frost pockets, valleys and urban heat, and reanalysis is often slightly milder than station data in cold spots.
+The visitor's zone and typical frost window are computed in the browser from a single cached [Open-Meteo historical weather API](https://open-meteo.com/en/docs/historical-weather-api)
+lookup (ERA5 reanalysis, ~25 km, CC BY 4.0): the coldest daily minimum of each year 1991–2020 is averaged for the hardiness zone, while median last spring and first autumn frost dates (≤ 0 °C) and frost-free season length are derived from the same 30-year series.
+Daylight hours (today, summer solstice peak, winter solstice low) and photoperiod regime (*long-day summer*, *intermediate-day summer*, or *short-day year-round*) are computed offline directly from latitude.
+Limits: the coarse ERA5 grid smooths frost pockets, valleys and urban heat, and reanalysis is often slightly milder than station data in cold spots.
 Crop ranges (`hardiness: {min, max, sources}`) come only from cited sources (currently NC State Extension's Plant Toolbox,
 filled by `scripts/fetch_hardiness.py`, which only accepts a page whose heading names the same species). No zones are estimated.
 Each half-zone page lists every catalogue crop whose sourced range includes that half-zone. Crops with no sourced range are left off. A whole-zone number such as 8 covers both 8a and 8b.
@@ -168,7 +170,7 @@ Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (fav
 - **Regions are data, not code.** Region names, colours, Köppen classes and fallback order
   live in `content/regions/`, so they can be reviewed and changed like any other content, and
   CI checks that every Köppen class belongs to exactly one region.
-- **Imported data is marked.** The 263 crops imported from the rescue dataset keep their CC0
+- **Imported data is marked.** The 247 crops remaining from the rescue dataset keep their CC0
   license, an `origin: imported` flag and the raw rescue fields, and are shown as unreviewed
   until someone curates them (`origin: curated`). The importer never overwrites curated files.
   Wiki-derived rescue fields (spacing, prose, sun, sowing) are not treated as an authority.
@@ -193,8 +195,9 @@ Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (fav
   `?place=` links. Standing pages cover each territory’s capital (when it is in GeoNames
   cities15000) and the up to 12 most populous cities already listed on the country page; other
   GeoNames cities still work with `?place=` and search. A city page has a map pin, the Köppen
-  region at that point (Beck et al. 2018, CC BY 4.0), a hardiness zone *derived* from Open-Meteo
-  ERA5 1991–2020 (CC BY 4.0; official USDA 5 °F half-zone bounds; not an official USDA map), a
+  region at that point (Beck et al. 2018, CC BY 4.0), offline daylight/photoperiod bounds, a
+  hardiness zone and median frost window *derived* from Open-Meteo ERA5 1991–2020 (CC BY 4.0;
+  official USDA 5 °F half-zone bounds; not an official USDA map), a
   country link, the same data-only “Grows well here” rule, and a sowing/harvest calendar taken
   from sourced regional guides.
 
@@ -204,7 +207,7 @@ Exports on the Profile page: **JSON** (full backup, re-importable), **CSV** (fav
 crop: potato
 region: temperate-oceanic
 title: Potatoes in mild oceanic climates (Netherlands, UK, Belgium)
-koppen: [Cfb, Cfc]
+koppen: [Cfb]
 hemisphere: north
 reference_location: Netherlands / UK lowlands
 calendar: { plant: [3, 4, 5], harvest: [6, 7, 8, 9, 10] }
@@ -254,29 +257,6 @@ We'd rather cooperate than compete:
   for food gardeners that shares openly licensed crop data. Great for tracking plantings
   and harvests.
 - **[OpenPlantDB](https://github.com/cwfrazier1/openplantdb)** – a machine-readable garden-plant dataset whose repository licence is CC0. The bulk file (39,124 records, checked 12 November 2026) was not imported: every source URL points at a seed shop or nursery, and the other rows do not link the number or sentence. See [SOURCES.md](SOURCES.md).
-
-## Roadmap
-
-- [x] Guide format, JSON Schema and CI validation
-- [x] Offline location → Köppen lookup, monthly calendar, mobile-friendly static site
-- [x] First 19 sourced guides across 5 crops and 4 climate groups
-- [x] All 31 Köppen classes in 15 climate regions, with nearest-region fallback
-- [x] Crop → variety → guide data model; seeds, problems, companions and seed sources as shared files
-- [x] 263 crops imported from the CC0 rescue dataset; Commons photos; Pagefind search; Open-Meteo weather
-- [x] 179 regional guides from extension planting calendars (Arizona, Clemson, UF/IFAS, Iowa State, Colorado State, Alaska Fairbanks)
-- [x] Hardiness zones (Open-Meteo ERA5), tools, help page, profile export (JSON, CSV, .ics, Markdown)
-- [x] Starter & expanded guides for subtropical highland, tundra, tropical rainforest, tropical savanna, and cold desert (540 total guides across 15 regions)
-- [x] Public JSON export (`/api/all.json`, one JSON file per crop and region)
-- [x] Wikidata CC0 taxonomy for extra food crops and cultivar names (names only; no growing advice). OpenPlantDB's bulk file and the Wind River seed-catalogue compilation were reviewed and left out; see [SOURCES.md](SOURCES.md)
-- [x] Offline PWA (`sw.js`, `manifest.webmanifest`), print-friendly cheat sheets, Metric/Imperial toggle, dark mode, and "What to do this month" strip
-- [x] Native southern-hemisphere guides (50 native guides across Mediterranean, temperate oceanic, and humid subtropical Southern Hemisphere climates; other crops fall back to a clearly marked shifted calendar)
-- [x] **Offline ZIM for Kiwix (`openfarms_en_all`):** release-triggered GitHub Action builds a complete offline `.zim` archive (relative links, bundled Commons thumbnails with attribution, full offline catalog + 34,214-city search, offline Köppen maps, `zimwriterfs` + `zimcheck -X` validation), attaches it to each GitHub release, and publishes it to the [Kiwix Community Library](https://browse.community.library.kiwix.org/#lang=&q=openfarms)
-- [ ] More sourced guides for `taxonomy_stub` species pages and subpolar oceanic (Cfc overlaps temperate-oceanic guides today)
-- [ ] Review imported crops one by one and promote them to `origin: curated`
-- [ ] Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0)
-- [ ] Expand native southern-hemisphere guides beyond the initial 50; regional reviewers per climate
-- [ ] Translations (Dutch, Swedish, Spanish, …) – the structured format makes this easy
-- [ ] Frost-date and day-length hints; climate-change view (2041–2070 Köppen maps)
 
 ## Offline use (PWA & Kiwix ZIM)
 

@@ -453,6 +453,29 @@ export default function () {
     }
     const bbox = citySourceBbox(c.lat, c.lon);
     const mapView = mapViewFromBbox(bbox, CITY_BBOX_PAD);
+    const dayH = (doy) => {
+      const rad = Math.PI / 180;
+      const dec = 23.44 * rad * Math.sin((2 * Math.PI * (284 + doy)) / 365);
+      const phi = Math.max(-89.9, Math.min(89.9, Number(c.lat) || 0)) * rad;
+      const cosH = (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+      if (cosH <= -1) return 24;
+      if (cosH >= 1) return 0;
+      return (2 * Math.acos(cosH)) / (15 * rad);
+    };
+    const fmtH = (h) => {
+      if (h >= 23.99) return "24h";
+      if (h <= 0.01) return "0h";
+      const mins = Math.round(h * 60);
+      return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
+    };
+    const summerH = dayH(south ? 355 : 172), winterH = dayH(south ? 172 : 355);
+    const daylight = {
+      summer: fmtH(summerH),
+      winter: fmtH(winterH),
+      summerHours: Math.round(summerH * 100) / 100,
+      winterHours: Math.round(winterH * 100) / 100,
+      band: summerH >= 14.2 ? "long-day summer" : summerH >= 13.0 ? "intermediate-day summer" : "short-day year-round",
+    };
     return {
       slug: c.slug, name: c.name, ascii: c.ascii, cc: c.cc, admin: c.admin,
       adminName: placesPack.admin1[`${c.cc}.${c.admin}`] || null,
@@ -463,6 +486,7 @@ export default function () {
       isCapital: !!(country && country.capitalPlace && country.capitalPlace.slug === c.slug),
       kg: kg && kg.symbol ? { symbol: kg.symbol, nearest: !!kg.nearest, code: kg.code } : null,
       region: region ? { slug: region.slug, name: region.name, color: region.color, url: `/regions/${region.slug}/` } : null,
+      daylight,
       growsWell,
       calendarRows,
       calendarShifted,

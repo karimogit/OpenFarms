@@ -1,5 +1,5 @@
 // Profile page: everything here lives in localStorage (see common.js) – nothing is sent anywhere.
-import { BASE, pageHref, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS, markCurrentMonth } from "./common.js";
+import { BASE, pageHref, INDEX, REGION_BY, regionOf, $, esc, loadProfile, saveProfile, clearProfile, validateProfile, matchGuides, thumbHTML, swatch, addGrowing, downloadICS, myCropGuides, hardinessZone, hardinessLine, daylightLine, exportCSV, exportMarkdown, exportProfile, nextGrowTask, growStatus, GROW_STATUS_LABEL, debounce, loadPlaces, locationHref, guideHref, favGuideHref, MONTHS, markCurrentMonth } from "./common.js";
 import { icon } from "./icons.js";
 
 const CAT = JSON.parse(document.getElementById("of-catalog").textContent);
@@ -100,6 +100,7 @@ function render() {
   $("#profile-location").innerHTML = loc
     ? `<p><strong>${esc((loc.label || "").split(",")[0] || `${loc.lat}, ${loc.lon}`)}</strong><br><span class="small">${loc.lat}, ${loc.lon}</span></p>
        ${region ? `<p>${swatch(region)}<a href="${pageHref(`regions/${region.slug}/`)}">${esc(region.name)}</a> <a class="kg" href="${pageHref("help/#koppen")}" title="Köppen climate class – see Help">${esc(loc.symbol || "")}</a></p>` : ""}
+       ${daylightLine(loc.lat)}
        <div id="hz-box"></div>
        <p class="small"><a data-share-loc href="${pageHref("#where")}">Shareable link</a> · <a href="${pageHref("#where")}">Change location</a></p>`
     : `<p class="small">No location saved. <a href="${pageHref("#where")}">Find your location</a> on the home page.</p>`;

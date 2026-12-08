@@ -4,7 +4,6 @@ region: temperate-oceanic
 title: Kale in temperate oceanic climates
 koppen:
   - Cfb
-  - Cfc
 hemisphere: north
 reference_location: Netherlands / UK lowlands
 calendar:

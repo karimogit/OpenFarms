@@ -551,3 +551,108 @@ rhs-biological-control:
   license: all-rights-reserved
   use: citation
   note: "Checked 8 December 2026."
+uaf-southeast-alaska:
+  title: "Gardening in Southeast Alaska (HGA-00237)"
+  publisher: University of Alaska Fairbanks Cooperative Extension Service
+  url: https://www.uaf.edu/ces/publications/database/gardening/gardening-in-southeast-alaska.php
+  license: all-rights-reserved
+  use: citation
+  note: "Cool maritime subpolar/oceanic coastal Alaska vegetable growing guide (drainage, long-day bolting, row covers, spacing). Checked 8 December 2026."
+uaf-easy-steps-alaska:
+  title: "16 Easy Steps to Gardening in Alaska"
+  publisher: University of Alaska Fairbanks Cooperative Extension Service
+  url: https://www.uaf.edu/ces/publications/database/gardening/easy-steps-gardening-alaska.php
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-beetroot:
+  title: "How to grow beetroot"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/beetroot/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-turnips:
+  title: "How to grow turnips"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/turnips/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-cauliflower:
+  title: "How to grow cauliflower"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/cauliflower/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-chard:
+  title: "How to grow chard"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/chard/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-parsley:
+  title: "How to grow parsley"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/herbs/parsley/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-basil:
+  title: "How to grow basil"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/herbs/basil/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-spinach:
+  title: "How to grow spinach"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/spinach/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-courgettes:
+  title: "How to grow courgettes"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/courgettes/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-radishes:
+  title: "How to grow radishes"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/radishes/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-broccoli:
+  title: "How to grow broccoli"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/broccoli/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-calabrese:
+  title: "How to grow calabrese"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/calabrese/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-sweetcorn:
+  title: "How to grow sweetcorn"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/sweetcorn/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."
+rhs-kale:
+  title: "How to grow kale"
+  publisher: Royal Horticultural Society (RHS)
+  url: https://www.rhs.org.uk/vegetables/kale/grow-your-own
+  license: all-rights-reserved
+  use: citation
+  note: "Checked 8 December 2026."

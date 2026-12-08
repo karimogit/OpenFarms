@@ -1,5 +1,5 @@
 // Home page: the "your details" panel (location search, map, climate region) and the guide cards.
-import { BASE, IS_ZIM, pageHref, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, nearestPlacePage, guideHref } from "./common.js";
+import { BASE, IS_ZIM, pageHref, INDEX, $, esc, lookup, matchGuides, addGuideUrl, setLocation, getLocation, swatch, thumbHTML, MONTHS, hardinessZone, hardinessLine, daylightLine, loadPlaces, searchPlaces, placeLabel, resolvePlace, locationSearch, locationHref, nearestPlace, nearestPlacePage, guideHref } from "./common.js";
 import { flagImg } from "./icons.js";
 import { attachClimateOverlay } from "./climate-overlay.js";
 import { CITY_ZOOM } from "./map-view.js";
@@ -113,7 +113,8 @@ async function choose(lat, lon, label, country, placeSlug) {
       <a href="${pageHref(`regions/${region.slug}/`)}"><strong>${esc(region.name)}</strong></a></p>
     <p class="small">${place ? `${esc(place)} · ` : ""}Köppen <a class="kg" href="${pageHref("help/#koppen")}" title="Köppen ${kg.symbol}: ${esc(kg.name)}">${kg.symbol}</a> ${esc(kg.name)} – ${esc(kg.desc)}</p>
     ${cityPageLine}
-    <div id="hz-box">${IS_ZIM ? "" : `<p class="small muted">Hardiness zone: working it out…</p>`}</div>
+    ${daylightLine(lat)}
+    <div id="hz-box">${IS_ZIM ? "" : `<p class="small muted">Hardiness &amp; frost dates: working it out…</p>`}</div>
     <p class="hint">${lat}, ${lon}${nearby && !nearby.near ? ` · nearest listed city ${esc(nearby.place.name)} (${Math.round(nearby.km)} km)` : ""}${kg.nearest ? " · nearest land cell used" : ""}. 0.5° grid (~50 km) – mountains and coasts can differ.</p>`;
   if (!IS_ZIM) {
     hardinessZone(lat, lon).then((h) => { if (seq !== chooseSeq) return; const b = $("#hz-box"); if (b) b.innerHTML = h ? hardinessLine(h) : ""; })

@@ -5,38 +5,21 @@ scientific_name: "Pisum sativum"
 family: Fabaceae
 wikidata: Q25237
 type: legume
-origin: imported
+lifecycle: annual
+origin: curated
 sun: full
-sowing_method: direct
-size:
-  spread_cm: 3
-  row_spacing_cm: 30
-  height_cm: 60
-rescue:
-  slug: pea
-  wayback_url: 'https://web.archive.org/web/20211027163823/https://www.openfarm.cc/en/crops/pea'
-  captured: '20211027'
-  companions_unverified:
-    - coriander
-    - french-breakfast-radish
-    - oat
-    - orange
-    - red-danjou-pear
-    - tangerine
-  growing_degree_days_as_recorded: 10
-  tags:
-    - Markerbse
+water: moderate
+propagation: [seed]
+temperature:
+  frost_tender: false
+  note: Cool-season legume; hardy seedlings tolerate light spring frosts, while hot summer weather above ~27 °C checks flowering and pod set (RHS / CSU Extension).
 edible: true
 edible_parts: [seed]
 toxic: true
-sources:
-  - usda-grin
-  - openfarm-rescue
-license: CC0-1.0
-imported: '2026-11-11'
-note: >-
-  Imported from the CC0 OpenFarm rescue dataset. These are community wiki facts, unverified – never use them
-  for edibility, foraging or plant-safety decisions. Improve them with a sourced pull request.
+field_sources:
+  edible: [usda-grin]
+  edible_parts: [usda-grin]
+  toxic: [usda-grin]
 seed_saving:
   pollination: self
   cycle: annual
@@ -50,6 +33,15 @@ seed_saving:
     - seed-matters-chart
     - osu-seed-saving-chart
     - umn-saving-seeds
+sources:
+  - usda-grin
+  - rhs-peas
+  - csu-veg-planting-guide
+license: CC-BY-SA-4.0
+authors: [OpenFarms contributors]
+last_reviewed: '2026-12-08'
 tools: [hoe, wheel-hoe, trellis, garden-line, soil-thermometer]
 ---
+Peas are cool-season, nitrogen-fixing annual legumes grown as shelling (garden) peas, flat-podded snow peas (mangetout), and crisp-podded snap peas. Because they resent root disturbance and thrive in cool temperatures, they are usually sown directly into well-drained ground in spring (or autumn in mild-winter climates) so flowering finishes before midsummer heat.
 
+Even dwarf cultivars crop cleaner and pick easier with low twiggy sticks or mesh support, while tall vines climb netting or trellis up to 1.8 m. Water thoroughly once flowers open and pods begin to swell, and pick pods regularly to keep plants setting new flowers.

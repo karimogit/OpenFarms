@@ -5,31 +5,19 @@ scientific_name: "Spinacia oleracea"
 family: Amaranthaceae
 wikidata: Q81464
 type: vegetable
-origin: imported
-sun: full
-sowing_method: 'Direct seed outdoors, thin to 15cm when seedlings are 3cm high'
-size:
-  spread_cm: 20
-  row_spacing_cm: 30
-  height_cm: 15
-rescue:
-  slug: spinach
-  wayback_url: 'https://web.archive.org/web/20250317235108/https://openfarm.cc/en/crops/spinach'
-  captured: '20250317'
-  taxon: Species
-  growing_degree_days_as_recorded: 40
-  tags:
-    - vegetable
+lifecycle: annual
+origin: curated
+sun: full-partial
+water: moderate
+propagation: [seed, transplant]
+temperature:
+  frost_tender: false
+  note: Cool-season annual thriving around 15–20 °C; long summer daylight combined with heat and dry roots rapidly triggers bolting (RHS).
 edible: true
 toxic: true
-sources:
-  - usda-grin
-  - openfarm-rescue
-license: CC0-1.0
-imported: '2026-11-11'
-note: >-
-  Imported from the CC0 OpenFarm rescue dataset. These are community wiki facts, unverified – never use them
-  for edibility, foraging or plant-safety decisions. Improve them with a sourced pull request.
+field_sources:
+  edible: [usda-grin]
+  toxic: [usda-grin]
 seed_saving:
   pollination: wind
   cycle: annual
@@ -39,7 +27,15 @@ seed_saving:
   cross_note: "Separate male and female plants."
   sources:
     - seed-matters-chart
+sources:
+  - usda-grin
+  - rhs-spinach
+  - csu-veg-planting-guide
+license: CC-BY-SA-4.0
+authors: [OpenFarms contributors]
+last_reviewed: '2026-12-08'
 tools: [garden-line, row-cover, cloche]
-
 ---
-Spinach is an annual plant whose deep green leaves are eaten as a vegetable. It grows best in cooler weather. It can be eaten raw or cooked.
+Spinach is a fast-growing, cold-hardy leafy annual prized for tender raw baby leaves and rich cooked greens. Because long summer days and high temperatures induce rapid bolting (flower-stalk formation), spinach is primarily a spring and autumn crop—or an overwintered crop under fleece or cloches in mild-winter regions.
+
+Sow little and often into fertile, moisture-retentive soil so growth never stalls from drought, water at the base in the morning to limit downy mildew and slugs, and switch to slow-bolting flat-leaved cultivars (or Swiss chard) as days lengthen toward summer.

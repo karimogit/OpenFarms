@@ -157,7 +157,7 @@ export function saveProfile(p, { silent = false, announce = true } = {}) {
   return p;
 }
 export function clearProfile() {
-  try { localStorage.removeItem(PKEY); localStorage.removeItem(OLD_LOCATION_KEY); localStorage.removeItem("openfarm.reminders"); sessionStorage.clear(); } catch {}
+  try { localStorage.removeItem(PKEY); localStorage.removeItem(OLD_LOCATION_KEY); localStorage.removeItem("openfarm.reminders"); localStorage.removeItem("openfarm.hardiness"); localStorage.removeItem("openfarm.hardiness.v2"); sessionStorage.clear(); } catch {}
   document.dispatchEvent(new CustomEvent("openfarm:profile", { detail: emptyProfile() }));
   document.dispatchEvent(new CustomEvent("openfarm:location", { detail: null }));
   flashSaved("Cleared");
@@ -658,6 +658,10 @@ export function markCurrentMonth(root = document) {
   });
 }
 markCurrentMonth();
+document.querySelectorAll("[data-daylight]").forEach((el) => {
+  const raw = el.dataset.daylight;
+  if (raw !== "" && Number.isFinite(+raw)) el.innerHTML = daylightLine(+raw);
+});
 
 let hardinessSeq = 0, climateSeq = 0;
 function renderAll(loc) { renderWeather(loc); renderYourRegion(loc); renderVarietyRegionHint(loc); renderSeedSources(loc); renderYourClimate(loc); renderHardinessWarning(loc); ensureClimate(loc); }
@@ -919,12 +923,88 @@ export function downloadICS() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Plant hardiness zone (USDA-style): average of the yearly extreme minimum temperature, 1991–2020,
-// from the Open-Meteo historical weather API (ERA5 reanalysis, ~25 km grid, CC BY 4.0).
-// Zone 1 starts at −60 °F; every zone is 10 °F wide and split into a (colder) and b (warmer) halves.
-// Cached per 0.1° cell in localStorage, so the 30-year request is made once per place.
+// Offline day-length (photoperiod) + ERA5 1991–2020 plant hardiness zone & typical frost dates.
+// Day length is computed offline from latitude and date; hardiness & median frost dates share
+// one cached 30-year Open-Meteo ERA5 daily-minimum lookup per 0.1° cell (CC BY 4.0).
 // ---------------------------------------------------------------------------------------------
-const HZ_KEY = "openfarm.hardiness";
+export function dayLengthHours(lat, dayOfYear) {
+  const rad = Math.PI / 180;
+  const dec = 23.44 * rad * Math.sin((2 * Math.PI * (284 + dayOfYear)) / 365);
+  const phi = Math.max(-89.9, Math.min(89.9, Number(lat) || 0)) * rad;
+  const cosH = (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+  if (cosH <= -1) return 24;
+  if (cosH >= 1) return 0;
+  return (2 * Math.acos(cosH)) / (15 * rad);
+}
+export function fmtDaylight(hours) {
+  if (hours >= 23.99) return "24h";
+  if (hours <= 0.01) return "0h";
+  const mins = Math.round(hours * 60);
+  return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
+}
+export function photoperiodInfo(lat, now = new Date()) {
+  const start = Date.UTC(now.getUTCFullYear(), 0, 0);
+  const doy = Math.max(1, Math.min(365, Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - start) / 864e5)));
+  const south = Number(lat) < 0;
+  const todayH = dayLengthHours(lat, doy);
+  const summerH = dayLengthHours(lat, south ? 355 : 172);
+  const winterH = dayLengthHours(lat, south ? 172 : 355);
+  const band = summerH >= 14.2 ? "long-day summer" : summerH >= 13.0 ? "intermediate-day summer" : "short-day year-round";
+  return { todayH, summerH, winterH, band };
+}
+export function daylightLine(lat, now = new Date()) {
+  if (!Number.isFinite(+lat)) return "";
+  const d = photoperiodInfo(+lat, now);
+  return `<p class="small daylight-line"><strong>Daylight:</strong> ${esc(fmtDaylight(d.todayH))} today <span class="muted">(summer peak ${esc(fmtDaylight(d.summerH))} · winter low ${esc(fmtDaylight(d.winterH))} · ${esc(d.band)})</span></p>`;
+}
+
+export function computeFrostWindow(times, mins, lat) {
+  const south = Number(lat) < 0;
+  const seasons = {};
+  for (let i = 0; i < times.length; i++) {
+    const day = times[i], val = mins[i];
+    if (!day || val == null) continue;
+    const y = +day.slice(0, 4), m = +day.slice(5, 7), d = +day.slice(8, 10);
+    let sy = y, sDay;
+    if (!south) {
+      sDay = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5);
+    } else {
+      if (m < 7) sy = y - 1;
+      sDay = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(sy, 6, 0)) / 864e5);
+    }
+    const rec = (seasons[sy] ||= { count: 0, froze: false, lastSpring: null, firstAutumn: null });
+    rec.count++;
+    if (val <= 0) {
+      rec.froze = true;
+      if (sDay <= 200) rec.lastSpring = rec.lastSpring == null ? sDay : Math.max(rec.lastSpring, sDay);
+      else rec.firstAutumn = rec.firstAutumn == null ? sDay : Math.min(rec.firstAutumn, sDay);
+    }
+  }
+  const full = Object.values(seasons).filter((s) => s.count >= 330);
+  if (full.length < 15) return null;
+  const frozeCount = full.filter((s) => s.froze).length;
+  if (frozeCount / full.length < 0.25) return { kind: "rare" };
+  const median = (arr) => {
+    if (!arr.length) return null;
+    const sorted = [...arr].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)];
+  };
+  const medLast = median(full.map((s) => s.lastSpring).filter((x) => x != null));
+  const medFirst = median(full.map((s) => s.firstAutumn).filter((x) => x != null));
+  if (medLast != null && medFirst != null && medFirst - medLast < 25) return { kind: "anytime" };
+  const fmtSeasonDay = (sDay) => {
+    if (sDay == null) return null;
+    const base = south ? Date.UTC(2001, 6, 0) : Date.UTC(2001, 0, 0);
+    const dt = new Date(base + sDay * 864e5);
+    return `${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`;
+  };
+  const last = fmtSeasonDay(medLast);
+  const first = fmtSeasonDay(medFirst);
+  const frostFreeDays = (medLast != null && medFirst != null) ? Math.max(0, medFirst - medLast - 1) : null;
+  return { kind: "window", last, first, frostFreeDays };
+}
+
+const HZ_KEY = "openfarm.hardiness.v2";
 export const zoneIndex = (z) => { const m = /^(\d+)([ab]?)$/.exec(String(z)); return m ? (+m[1]) * 2 + (m[2] === "b" ? 1 : 0) : null; };
 export function zoneFromC(minC) {
   const f = minC * 9 / 5 + 32;
@@ -945,12 +1025,25 @@ export async function hardinessZone(lat, lon) {
   t.forEach((day, i) => { const y = day.slice(0, 4); if (v[i] != null && (mins[y] == null || v[i] < mins[y])) mins[y] = v[i]; });
   const years = Object.values(mins); if (years.length < 20) return null;
   const avg = years.reduce((a, b) => a + b, 0) / years.length;
-  const res = { zone: zoneFromC(avg), minC: Math.round(avg * 10) / 10, years: years.length };
+  const frost = computeFrostWindow(t, v, lat);
+  const res = { zone: zoneFromC(avg), minC: Math.round(avg * 10) / 10, years: years.length, frost };
   cache[key] = res; try { localStorage.setItem(HZ_KEY, JSON.stringify(cache)); } catch {}
   return res;
 }
+export function frostLine(h) {
+  const f = h?.frost;
+  if (!f) return "";
+  if (f.kind === "rare") return `<p class="small frost-line"><strong>Typical frosts:</strong> Frost-free in most years <span class="muted">(≤ ${fmtTemp(0)}, 1991–2020)</span></p>`;
+  if (f.kind === "anytime") return `<p class="small frost-line"><strong>Typical frosts:</strong> Frost possible in any month <span class="muted">(≤ ${fmtTemp(0)}, 1991–2020)</span></p>`;
+  const parts = [];
+  if (f.last) parts.push(`last ~${esc(f.last)}`);
+  if (f.first) parts.push(`first ~${esc(f.first)}`);
+  if (!parts.length) return "";
+  const span = f.frostFreeDays != null ? `~${f.frostFreeDays} frost-free days, ` : "";
+  return `<p class="small frost-line"><strong>Typical frosts:</strong> ${parts.join(" · ")} <span class="muted">(${span}1991–2020)</span></p>`;
+}
 export const hardinessLine = (h) => h
-  ? `<p class="hz"><strong>Hardiness zone: ${esc(h.zone)}</strong> <span class="small muted">(average yearly coldest night ${fmtTemp(h.minC, 1)}, 1991–2020)</span></p>`
+  ? `<p class="hz"><strong>Hardiness zone: ${esc(h.zone)}</strong> <span class="small muted">(average yearly coldest night ${fmtTemp(h.minC, 1)}, 1991–2020)</span></p>${frostLine(h)}`
   : "";
 
 // Crop / variety pages: warn when the saved location is outside the plant's hardiness range.
@@ -1051,7 +1144,8 @@ async function renderYourClimate(loc) {
     : esc(loc.symbol || "Unknown");
   const head = `<p class="kg-big">${regionHTML}</p>
     <p class="small">${esc(placeName)}${countryHTML}${loc.symbol ? ` · Köppen <a class="kg" href="${pageHref("help/#koppen")}">${esc(loc.symbol)}</a>` : ""} · <a href="${pageHref("#where")}">Change</a></p>
-    <div data-hz-live>${IS_ZIM ? "" : `<p class="small muted">Hardiness zone: working it out…</p>`}</div>`;
+    ${daylightLine(loc.lat)}
+    <div data-hz-live>${IS_ZIM ? "" : `<p class="small muted">Hardiness &amp; frost dates: working it out…</p>`}</div>`;
   boxes.forEach((b) => { b.innerHTML = head; });
   const lineBase = `Your climate: ${region ? esc(region.name) : esc(loc.symbol)}`;
   if (IS_ZIM) { setLine(lineBase, true); return; }
