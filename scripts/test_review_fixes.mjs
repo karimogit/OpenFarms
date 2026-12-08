@@ -120,5 +120,23 @@ ok(read("eleventy.config.js").includes("window.OPENFARM_ZIM = true;"), "eleventy
 ok(Array.isArray(db.searchIndex) && db.searchIndex.length > 1000, `db.searchIndex covers the full catalog (${db.searchIndex?.length} items)`);
 ok(read("site/search.njk").includes("offline-search.js"), "search.njk renders interactive offline search in ZIM mode");
 
+// Region searchIndex entries must index example cities as words, not spread character-by-character.
+const tropRegion = db.searchIndex.find((x) => x.k === "region" && x.u === "/regions/tropical-rainforest/");
+ok(tropRegion && tropRegion.x.includes("Singapore") && !tropRegion.x.includes("S i n g a p o r e"),
+  "region searchIndex keeps example city names intact");
+
+// Guides inherit crop-level problems (e.g. new non-chemical pest pages) without duplicating slugs.
+const cabGuide = db.guides.find((g) => g.crop === "cabbage" && g.region === "temperate-oceanic");
+const oniGuide = db.guides.find((g) => g.crop === "onion" && g.region === "temperate-oceanic");
+const appGuide = db.guides.find((g) => g.crop === "apple" && g.region === "temperate-oceanic");
+ok(cabGuide?.problemList.some((p) => p.slug === "flea-beetles"), "cabbage guide inherits flea-beetles from crop problems");
+ok(oniGuide?.problemList.some((p) => p.slug === "onion-fly"), "onion guide inherits onion-fly from crop problems");
+ok(appGuide?.problemList.some((p) => p.slug === "codling-moth"), "apple guide inherits codling-moth from crop problems");
+ok(db.problems.every((p) => typeof p.prevention === "string" && p.prevention.trim().length > 10),
+  `all ${db.problems.length} problems include a concise non-chemical prevention summary`);
+ok(db.cropBy.endive?.rotationGroup?.slug === "flexible" && db.cropBy.watermelon?.rotationGroup?.slug === "flexible",
+  "cucurbit melons and chicory/endive salads inherit the flexible RHS rotation group");
+ok(base.includes('"/problems/"'), "base layout links to /problems/ in navigation and footer");
+
 if (failed) { console.error(`\n${failed} review-fix test(s) failed.`); process.exit(1); }
 console.log("✓ review-fix tests passed");

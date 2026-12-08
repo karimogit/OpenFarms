@@ -86,7 +86,8 @@ eleventyComputed:
 
     {% if crop.problemList.length %}
     <h2 id="problems">Pests, diseases and disorders</h2>
-    <ul>{% for p in crop.problemList %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}">{{ p.name }}</a> <small class="muted">{{ p.kind }}</small></li>{% endfor %}</ul>
+    <ul class="problem-tips">{% for p in crop.problemList %}<li><a href="{{ ('/problems/' + p.slug + '/') | url }}"><strong>{{ p.name }}</strong></a> <small class="muted">({{ p.kind }})</small>{% if p.prevention %} – <span class="small">{{ p.prevention }}</span>{% endif %}</li>{% endfor %}</ul>
+    <p class="small muted">See all <a href="{{ '/problems/' | url }}">pests, diseases &amp; non-chemical protection techniques</a>.</p>
     {% endif %}
 
     {% include "rotation.njk" %}

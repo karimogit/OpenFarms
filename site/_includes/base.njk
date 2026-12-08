@@ -25,6 +25,7 @@
         <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-crops" aria-label="Open crops menu">{% set icon = "chevron-down" %}{% include "icon.njk" %}</button>
         <ul id="nav-crops" class="nav-menu" role="menu" hidden>
           <li role="none"><a role="menuitem" href="{{ '/crops/' | url }}"{% if u == "/crops/" %} aria-current="page"{% endif %}>All crops</a></li>
+          <li role="none"><a role="menuitem" href="{{ '/problems/' | url }}"{% if u.indexOf("/problems/") == 0 %} aria-current="page"{% endif %}>Pests &amp; protection</a></li>
           {% for t in db.types %}
           <li role="none"><a role="menuitem" href="{{ ('/crops/type/' + t.slug + '/') | url }}"{% if u == "/crops/type/" + t.slug + "/" %} aria-current="page"{% endif %}>{{ t.label }}</a></li>
           {% endfor %}
@@ -82,7 +83,7 @@
   </main>
   <div id="save-status" class="save-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
   <footer class="foot">
-    <p><a href="{{ '/contribute/' | url }}">About</a> · <a href="{{ '/help/' | url }}">Help</a> · <a href="{{ '/countries/' | url }}">Countries</a> · <a href="{{ '/places/' | url }}">Places</a> · <a href="{{ '/zones/' | url }}">Zones</a> · <a href="{{ '/crops/' | url }}#seed-sources">Seed sources</a> · <a href="{{ site.repo }}">GitHub</a>
+    <p><a href="{{ '/contribute/' | url }}">About</a> · <a href="{{ '/help/' | url }}">Help</a> · <a href="{{ '/problems/' | url }}">Pests &amp; protection</a> · <a href="{{ '/countries/' | url }}">Countries</a> · <a href="{{ '/places/' | url }}">Places</a> · <a href="{{ '/zones/' | url }}">Zones</a> · <a href="{{ '/crops/' | url }}#seed-sources">Seed sources</a> · <a href="{{ site.repo }}">GitHub</a>
       · © {{ site.attribution }} · <a href="{{ site.repo }}/blob/main/LICENSE">MIT</a> · content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
       · <button type="button" class="link-btn unit-toggle" data-unit-toggle title="Switch between metric (°C, cm) and imperial (°F, in)">Units: °C / cm</button></p>
   </footer>

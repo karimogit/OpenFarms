@@ -12,6 +12,7 @@ affects:
   - parsley
   - fennel
 conditions: 'Low-flying adult flies active from late spring to autumn, especially after thinning.'
+prevention: 'Cover crops from sowing with 0.8–1.4 mm insect-proof mesh or a 60 cm barrier, sow thinly, thin on still evenings, and rotate beds.'
 sources:
   - rhs-carrot-fly
 license: CC-BY-SA-4.0

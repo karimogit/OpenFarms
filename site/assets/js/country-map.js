@@ -152,6 +152,10 @@ function observeMaps() {
 async function fillPlaceHardiness() {
   const el = document.querySelector("[data-place-hardiness]");
   if (!el) return;
+  if (IS_ZIM) {
+    el.innerHTML = `<p class="small muted">Live derived hardiness zone lookup is unavailable in the offline ZIM archive. Recorded crop hardiness ranges are still shown on each crop page.</p>`;
+    return;
+  }
   const lat = +el.dataset.lat, lon = +el.dataset.lon;
   const fail = () => {
     el.innerHTML = `<p class="small muted">Derived hardiness zone unavailable right now. It is computed from Open-Meteo ERA5 reanalysis, 1991–2020 (CC BY 4.0), using official USDA 5 °F half-zone bounds, and is not an official USDA zone map for this city.</p>`;

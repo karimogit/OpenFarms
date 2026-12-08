@@ -48,10 +48,8 @@ license: CC-BY-SA-4.0
 authors:
   - OpenFarms contributors
 last_reviewed: '2026-11-11'
-watering_note: |-
-  ## Care
-
-  - Water regularly and deeply; irregular watering causes blossom-end rot and split fruit.
+watering_note: >-
+  Water regularly and deeply; irregular watering causes blossom-end rot and split fruit.
 sowing_depth_cm:
   - 0.5
   - 1

@@ -6,6 +6,7 @@ kind: disease
 caused_by: Soil-dwelling micro-organism related to slime moulds
 affects: [kale, cabbage, cauliflower, broccoli, turnip, radish, kohlrabi, collard-greens]
 conditions: Moist, warm soil – most new infections from mid-summer to late autumn.
+prevention: Rotate brassicas, start plants in 9 cm pots before planting out on infected ground, and avoid moving soil on tools or boots.
 sources: [rhs-club-root]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

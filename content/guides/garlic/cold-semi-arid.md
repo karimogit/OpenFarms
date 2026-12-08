@@ -41,9 +41,7 @@ sowing_depth_cm:
   - 10
 soil:
   drainage: free-draining
-  notes: |-
-    Plant pointed end up,
-      **5–10 cm deep**, **10–15 cm** apart in rows **30 cm** apart, in sunny, well-drained soil with compost.
+  notes: 'Sunny, well-drained soil enriched with compost.'
 watering_note: Water during active spring leaf growth; stop watering as tops yellow before harvest.
 days_to_maturity:
   - 180

@@ -44,6 +44,10 @@
     "conditions": {
       "type": "string"
     },
+    "prevention": {
+      "type": "string",
+      "description": "One-line plain-text summary of key non-chemical prevention or management steps, shown inline on crop and guide pages."
+    },
     "sources": {
       "type": "array",
       "minItems": 1,

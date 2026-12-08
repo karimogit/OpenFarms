@@ -5,6 +5,7 @@ scientific_name: Otiorhynchus sulcatus
 kind: pest
 caused_by: Beetle – the larvae eat roots, the adults notch leaf edges
 affects: [strawberry]
+prevention: 'Inspect container-grown roots and apply biological nematodes when larvae are active; ground-grown plants are less severely affected.'
 sources: [rhs-vine-weevil, rhs-strawberries]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

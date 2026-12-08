@@ -6,6 +6,7 @@ kind: disease
 caused_by: Oomycete (fungus-like organism)
 affects: [tomato, potato]
 conditions: Warm, wet weather; spreads on wind-blown spores, mostly from other gardens and potato crops.
+prevention: Choose blight-resistant varieties, water at the base, space plants (or grow tomatoes under cover), keep potatoes and tomatoes apart, and remove infected foliage promptly.
 sources: [rhs-tomato-blight, rhs-potato-blight]
 license: CC-BY-SA-4.0
 authors: [OpenFarms contributors]

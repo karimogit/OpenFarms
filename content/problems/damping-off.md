@@ -18,6 +18,7 @@ affects:
   - onion
   - leek
 conditions: 'Cool, soggy, overcrowded seed trays with poor ventilation.'
+prevention: 'Use clean trays, fresh seed compost, and clean tap water; sow thinly, avoid waterlogging, and ventilate as soon as seedlings emerge.'
 sources:
   - rhs-damping-off
 license: CC-BY-SA-4.0

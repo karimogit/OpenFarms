@@ -17,6 +17,8 @@ affects:
   - spinach
   - tomato
   - capsicum
+  - bell-pepper
+  - chili-pepper
   - potato
   - apple
   - pear
@@ -26,6 +28,7 @@ affects:
   - black-currant
   - red-currant
 conditions: 'Mild spring and summer weather; soft, lush nitrogen-rich shoot tips.'
+prevention: 'Encourage ladybirds, hoverflies, and lacewings; dislodge heavy clusters with water or pinch out infested broad-bean shoot tips, and avoid excess nitrogen.'
 sources:
   - rhs-aphids
 license: CC-BY-SA-4.0

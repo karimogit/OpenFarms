@@ -42,10 +42,8 @@ license: CC-BY-SA-4.0
 authors:
   - OpenFarms contributors
 last_reviewed: '2026-11-11'
-watering_note: |-
-  ## Care
-
-  - Mulch to save water, keep moisture even (reducing blossom-end rot) and limit early-blight splash.
+watering_note: >-
+  Mulch to save water, keep moisture even (reducing blossom-end rot), and limit soil-splash early blight.
 sowing_depth_cm:
   - 0.5
   - 1
