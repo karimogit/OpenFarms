@@ -5,6 +5,7 @@
 **Free and open growing guides, matched to your climate.**
 
 👉 Live demo: **https://karimogit.github.io/OpenFarms/**
+📦 Offline Kiwix ZIM: **https://browse.community.library.kiwix.org/#lang=&q=openfarms**
 
 Pick a place on the map (or search 34,000+ offline cities, or type lat/lon) → OpenFarms looks up its
 **Köppen-Geiger climate class** in your browser and maps it to one of **15 climate regions**
@@ -63,7 +64,7 @@ Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
 
 
 **Today:** 347 crops (84 curated, 263 imported; 208 with a sourced GRIN edible use), 194 varieties and
-16 variety groups, 540 sourced guides (including 50 native Southern Hemisphere guides), 13 shared pest/disease
+16 variety groups, 540 sourced guides (including 50 native Southern Hemisphere guides), 18 shared pest/disease
 problems, 38 tools, 15 climate regions covering all 31 Köppen-Geiger classes (with sourced guides across all
 major climate zones including subtropical highland, tundra, tropical rainforest, tropical savanna, and cold desert),
 country pages for 252 GeoNames countries and territories, 34,214 offline GeoNames cities, and hardiness-zone pages
@@ -269,7 +270,7 @@ We'd rather cooperate than compete:
 - [x] Wikidata CC0 taxonomy for extra food crops and cultivar names (names only; no growing advice). OpenPlantDB's bulk file and the Wind River seed-catalogue compilation were reviewed and left out; see [SOURCES.md](SOURCES.md)
 - [x] Offline PWA (`sw.js`, `manifest.webmanifest`), print-friendly cheat sheets, Metric/Imperial toggle, dark mode, and "What to do this month" strip
 - [x] Native southern-hemisphere guides (50 native guides across Mediterranean, temperate oceanic, and humid subtropical Southern Hemisphere climates; other crops fall back to a clearly marked shifted calendar)
-- [x] **Offline ZIM for Kiwix (`openfarms_en_all`):** release-triggered GitHub Action builds a complete offline `.zim` archive (relative links, bundled Commons thumbnails with attribution, full offline catalog + 34,214-city search, offline Köppen maps, `zimwriterfs` + `zimcheck -X` validation) and attaches it to each GitHub release (Kiwix library submission in progress)
+- [x] **Offline ZIM for Kiwix (`openfarms_en_all`):** release-triggered GitHub Action builds a complete offline `.zim` archive (relative links, bundled Commons thumbnails with attribution, full offline catalog + 34,214-city search, offline Köppen maps, `zimwriterfs` + `zimcheck -X` validation), attaches it to each GitHub release, and publishes it to the [Kiwix Community Library](https://browse.community.library.kiwix.org/#lang=&q=openfarms)
 - [ ] More sourced guides for `taxonomy_stub` species pages and subpolar oceanic (Cfc overlaps temperate-oceanic guides today)
 - [ ] Review imported crops one by one and promote them to `origin: curated`
 - [ ] Upgrade climate data to Beck et al. (2023) 1991–2020 at 0.1° (also CC BY 4.0)
@@ -280,7 +281,7 @@ We'd rather cooperate than compete:
 ## Offline use (PWA & Kiwix ZIM)
 
 - **Web PWA:** Visiting the site caches the app shell, Köppen climate grid, 34,214-city gazetteer, and offline search index (`sw.js`), so previously opened guides, location lookups, and your local profile work offline.
-- **Kiwix ZIM (`openfarms_en_all_YYYY-MM.zim`):** Every published GitHub Release triggers `.github/workflows/build-zim.yml`, which builds a single self-contained ZIM archive with all bundled crop/tool thumbnails, offline Köppen climate maps, full offline catalog & city search, and zero external dependencies (`zimcheck -C -I -M -F -P -0 -U -X -L`). You can also build it locally with `npm run build:zim` (requires `zim-tools` or Docker).
+- **Kiwix ZIM (`openfarms_en_all_YYYY-MM.zim`):** Browse and download the ready-to-use offline archive in the **[Kiwix Community Library](https://browse.community.library.kiwix.org/#lang=&q=openfarms)**. Every published GitHub Release triggers `.github/workflows/build-zim.yml`, which builds a single self-contained ZIM archive with all bundled crop/tool thumbnails, offline Köppen climate maps, full offline catalog & city search, and zero external dependencies (`zimcheck -C -I -M -F -P -0 -U -X -L`). You can also build it locally with `npm run build:zim` (requires `zim-tools` or Docker).
 
 ## Sustainability
 
