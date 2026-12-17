@@ -18,8 +18,7 @@ field_sources:
 license: CC-BY-SA-4.0
 authors:
   - OpenFarms contributors
-last_reviewed: '2026-11-12'
-taxonomy_stub: true
+last_reviewed: '2026-12-17'
 ---
 
 Lemon verbena is a tender perennial shrub grown for its lemon-scented leaves. This page names the species; winter protection belongs in a regional guide.

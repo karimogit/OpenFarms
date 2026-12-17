@@ -64,8 +64,8 @@ Public URLs (the site is served under `/OpenFarms/` on GitHub Pages):
 - JSON API: `/api/` (docs), `/api/all.json`, `/api/guides.json`, `/api/tools.json`, `/api/countries.json`, `/api/places.json`, `/crops/<crop>.json`, `/regions/<region>.json`, `/countries/<iso2>.json`, `/places/<slug>.json`, `/zones/<zone>.json`
 
 
-**Today:** 347 crops (100 curated, 247 imported; 208 with a sourced GRIN edible use), 194 varieties and
-16 variety groups, 548 sourced guides (including 50 native Southern Hemisphere guides), 18 shared pest/disease
+**Today:** 351 crops (104 curated, 247 imported; 208 with a sourced GRIN edible use), 194 varieties and
+16 variety groups, 555 sourced guides (including 57 native Southern Hemisphere guides), 18 shared pest/disease
 problems with non-chemical prevention, 38 tools, primary sourced guides across **all 15 climate regions** covering all
 31 Köppen-Geiger classes (including subpolar oceanic, subtropical highland, tundra, tropical rainforest, tropical savanna,
 and cold desert), offline daylight/photoperiod hints, derived ERA5 hardiness zones and median 1991–2020 frost windows,

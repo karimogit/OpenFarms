@@ -833,6 +833,21 @@
   "file": "Matadecacao.jpg",
   "article": "https://en.wikipedia.org/wiki/Theobroma_cacao"
  },
+ "crop:calendula": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Calendula_January_2008-1_filtered.jpg/960px-Calendula_January_2008-1_filtered.jpg",
+  "width": 640,
+  "height": 848,
+  "orig_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Calendula_January_2008-1_filtered.jpg",
+  "orig_width": 1949,
+  "orig_height": 2582,
+  "author": "Alvesgaspar",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Calendula_January_2008-1_filtered.jpg",
+  "file": "Calendula_January_2008-1_filtered.jpg",
+  "image_type": "photo",
+  "article": "https://en.wikipedia.org/wiki/Calendula"
+ },
  "crop:cantaloupe": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Meloen_vrucht_met_bloem.jpg",
   "width": 640,
@@ -1882,6 +1897,22 @@
   "file": "Linum usitatissimum 001.JPG",
   "found_by": "Commons search for \"Linum usitatissimum\"",
   "image_type": "photo"
+ },
+ "crop:french-marigold": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Tagetes_patula_Flower_1.jpg/960px-Tagetes_patula_Flower_1.jpg",
+  "width": 640,
+  "height": 427,
+  "orig_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tagetes_patula_Flower_1.jpg",
+  "orig_width": 5000,
+  "orig_height": 3333,
+  "author": "Dolon Prova",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tagetes_patula_Flower_1.jpg",
+  "file": "Tagetes patula Flower 1.jpg",
+  "image_type": "photo",
+  "article": "https://en.wikipedia.org/wiki/Tagetes_patula",
+  "found_by": "Commons search for \"Tagetes patula\""
  },
  "crop:galangal": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Gardenology.org-IMG_7562_qsbg11mar.jpg",
@@ -3149,6 +3180,21 @@
   "orig_width": 1536,
   "orig_height": 2048,
   "image_type": "photo"
+ },
+ "crop:nasturtium": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Tropaeolum_majus_2005_G1.jpg/960px-Tropaeolum_majus_2005_G1.jpg",
+  "width": 640,
+  "height": 585,
+  "orig_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Tropaeolum_majus_2005_G1.jpg",
+  "orig_width": 2100,
+  "orig_height": 1920,
+  "author": "George Chernilevsky",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Tropaeolum_majus_2005_G1.jpg",
+  "file": "Tropaeolum_majus_2005_G1.jpg",
+  "image_type": "photo",
+  "article": "https://en.wikipedia.org/wiki/Tropaeolum_majus"
  },
  "crop:nectarine": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Nectarine_Fruit_Development.jpg/960px-Nectarine_Fruit_Development.jpg",
@@ -4689,6 +4735,21 @@
   "file": "(MHNT) Brassica napus - Habit.jpg",
   "found_by": "Commons search for \"Brassica napus\"",
   "image_type": "photo"
+ },
+ "crop:sweet-alyssum": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Smagliczka_nadmorska_1.jpg/960px-Smagliczka_nadmorska_1.jpg",
+  "width": 640,
+  "height": 480,
+  "orig_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Smagliczka_nadmorska_1.jpg",
+  "orig_width": 4608,
+  "orig_height": 3456,
+  "author": "w0zny",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Smagliczka_nadmorska_1.jpg",
+  "file": "Smagliczka_nadmorska_1.jpg",
+  "image_type": "photo",
+  "article": "https://en.wikipedia.org/wiki/Lobularia_maritima"
  },
  "crop:sweet-potato": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/960px-Ipomoea_batatas_006.JPG",

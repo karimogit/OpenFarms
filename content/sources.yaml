@@ -656,3 +656,52 @@ rhs-kale:
   license: all-rights-reserved
   use: citation
   note: "Checked 8 December 2026."
+gardenate-borage-au-temperate:
+  title: "Growing Borage (Burrage, Bugloss) in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Borage?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+gardenate-calendula-au-temperate:
+  title: "Growing Calendula (Garden marigold) in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Calendula?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+gardenate-french-marigold-au-temperate:
+  title: "Growing Marigold, French in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Marigold%2C%2BFrench?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+gardenate-nasturtium-au-temperate:
+  title: "Growing Nasturtium (Indian cress) in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Nasturtium?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+gardenate-sunflower-au-temperate:
+  title: "Growing Sunflower (Helianthus) in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Sunflower?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+gardenate-alyssum-au-temperate:
+  title: "Growing Alyssum (Sweet Alice) in Australia - temperate climate"
+  publisher: Gardenate
+  url: https://gardenate.com/plant/Alyssum?zone=2
+  license: all-rights-reserved
+  use: citation
+  note: "Australia temperate zone calendar (covers Melbourne). Cited, not imported. Checked 17 December 2026."
+yates-lemon-verbena:
+  title: "How to Grow Lemon Verbena"
+  publisher: Yates Australia
+  url: https://www.yates.com.au/how-to-grow/lemon-verbena/
+  license: all-rights-reserved
+  use: citation
+  note: "Broad timing only; no month-level calendar. Cited, not imported. Checked 17 December 2026."
